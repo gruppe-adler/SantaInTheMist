@@ -1,0 +1,41 @@
+GenericEntity {
+ ID "5C2A91E04B7D3F22"
+ components {
+  GRAD_SITM_DeliveryComponent "{5C2A91E04B7D3F23}" {
+   m_bIsFinal 1
+  }
+  RplComponent "{5C2A91E04B7D3F70}" {
+  }
+  ActionsManagerComponent "{5C2A91E04B7D3F71}" {
+   ActionContexts {
+    UserActionContext "{5C2A91E04B7D3F72}" {
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F73}" {
+      Name "Final delivery point"
+     }
+     ContextName "world"
+     Position PointInfo "{5C2A91E04B7D3F74}" {
+      Offset 0 1 0
+     }
+     Radius 4
+    }
+   }
+   additionalActions {
+    GRAD_SITM_DeliveryAction "{5C2A91E04B7D3F75}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F76}" {
+      Name "Deliver the last present"
+     }
+     Duration 5
+    }
+   }
+  }
+ }
+ {
+  GenericEntity : "{FB94BD14D9992F8D}Prefabs/Structures/Christmas_Market/Market_Stall_01.et" {
+   ID "5C2A91E04B7D3F41"
+   coords 0 0 0
+  }
+ }
+}

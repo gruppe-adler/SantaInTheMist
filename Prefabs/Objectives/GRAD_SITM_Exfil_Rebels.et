@@ -1,0 +1,8 @@
+GenericEntity {
+ ID "5C2A91E04B7D3F28"
+ components {
+  GRAD_SITM_ExfilComponent "{5C2A91E04B7D3F29}" {
+   m_eSide REBELS
+  }
+ }
+}

@@ -1,0 +1,150 @@
+AudioClass {
+ sounds {
+  SoundClass "2057" {
+   id 2057
+   name "SITM_Song3"
+   version 5
+   tl -96 -128
+   ins {
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "3090:65" {
+       id 3090
+       port 65
+      }
+     }
+    }
+   }
+   volume_dB -4
+   outState 6155
+   outStatePort 79879
+   noInAudible 0
+   transformation Offset
+  }
+ }
+ mixers {
+  MixerClass "6155" {
+   id 6155
+   name "OutputState 7"
+   version 4
+   tl 109.286 -90
+   res "{B764D803219C775E}Sounds/FinalMix.afm"
+   ins {
+    ConnectionsClass "con:79879" {
+     id 79879
+     links {
+      ConnectionClass "2057:65" {
+       id 2057
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    8192 0
+   }
+   inputs {
+   }
+   visiblePorts {
+    79879
+   }
+  }
+ }
+ shaders {
+  ShaderClass "3090" {
+   id 3090
+   name "Shader 3"
+   version 5
+   tl -306.714 -138
+   ins {
+    ConnectionsClass "con:0" {
+     id 0
+     links {
+      ConnectionClass "4124:65" {
+       id 4124
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:1" {
+     id 1
+     links {
+      ConnectionClass "1043:65" {
+       id 1043
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:2" {
+     id 2
+     links {
+      ConnectionClass "5141:65" {
+       id 5141
+       port 65
+      }
+     }
+    }
+    ConnectionsClass "con:64" {
+     id 64
+     links {
+      ConnectionClass "7172:65" {
+       id 7172
+       port 65
+      }
+     }
+    }
+   }
+   pi {
+    7 0
+   }
+  }
+ }
+ amplitudes {
+  AmplitudeClass "1043" {
+   id 1043
+   name "Amplitude 5"
+   version 5
+   tl -576 -64
+   curve SCurve
+   innerRange 30
+   outerRange 300
+  }
+ }
+ frequency {
+  FrequencyClass "5141" {
+   id 5141
+   name "Frequency 6"
+   version 5
+   tl -576 16
+  }
+ }
+ banks_local {
+  BankLocalClass "7172" {
+   id 7172
+   name "Song3"
+   version 7
+   "Fade in time" 1500
+   "Termination Fade Out" 1500
+   "Loop count" 255
+   "Infinite loop" 1
+   tl -578.714 -218
+   Samples {
+    AudioBankSampleClass "Santa_Song3.wav" {
+     Filename "{5C2A91E0B0000012}Sounds/Music/Santa_Song3.wav"
+     Index 0
+    }
+   }
+  }
+ }
+ spatialities {
+  SpatialityClass "4124" {
+   id 4124
+   name "Spatiality 4"
+   version 5
+   tl -576 -144
+   spatialFactor 1
+  }
+ }
+ version 2
+}

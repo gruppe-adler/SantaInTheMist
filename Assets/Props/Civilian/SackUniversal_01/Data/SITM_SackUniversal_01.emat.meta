@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{B895AF326B35CD7B}Assets/Props/Civilian/SackUniversal_01/Data/SITM_SackUniversal_01.emat"
+ Configurations {
+  EMATResourceClass PC {
+  }
+  EMATResourceClass XBOX_ONE : PC {
+  }
+  EMATResourceClass XBOX_SERIES : PC {
+  }
+  EMATResourceClass PS4 : PC {
+  }
+  EMATResourceClass PS5 : PC {
+  }
+  EMATResourceClass HEADLESS : PC {
+  }
+ }
+}

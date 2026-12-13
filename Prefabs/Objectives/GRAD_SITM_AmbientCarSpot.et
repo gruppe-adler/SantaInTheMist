@@ -1,0 +1,7 @@
+GenericEntity {
+ ID "5C2A91E04B7D3F50"
+ components {
+  GRAD_SITM_AmbientCarSpotComponent "{5C2A91E04B7D3F51}" {
+  }
+ }
+}

@@ -1,0 +1,8 @@
+GenericEntity {
+ ID "5C2A91E04B7D3F26"
+ components {
+  GRAD_SITM_ExfilComponent "{5C2A91E04B7D3F27}" {
+   m_eSide MAFIA
+  }
+ }
+}

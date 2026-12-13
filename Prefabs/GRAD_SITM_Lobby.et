@@ -1,0 +1,7 @@
+COA_Gamemode : "{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et" {
+ ID "5C2A91E04B7D3F18"
+ components {
+  GRAD_SITM_GameModeComponent "{5C2A91E04B7D3F19}" {
+  }
+ }
+}

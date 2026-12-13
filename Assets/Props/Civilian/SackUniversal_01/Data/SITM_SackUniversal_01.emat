@@ -1,0 +1,43 @@
+MatPBRMulti {
+ Color 0.926 1 0 1
+ UVSrcGlobalMaps "UV set 2"
+ MaskMap "{918038942B8F04C0}Assets/Props/Civilian/SackUniversal_01/Data/SackUniversal_01_MASK.edds"
+ Enabled_4 1
+ Color_4 0.489 0.606 0.797 1
+ BCR_4 "{0FDD8E566DC8812C}Assets/_SharedData/Dirt/ST_Clay_Rough01_1m_BCR.edds"
+ NMO_4 "{F7510040E0FDBA84}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_NMO.edds"
+ MaskSharpness_4 0.316
+ MaskOffset_4 0.054
+ Mask_4 "{DE18086A9CA88FBA}Assets/_SharedData/DetailMask/ST_Dirt_04_Mask1.edds"
+ UVTransform_4 MatUVTransform "{52CD304D43CA21A3}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+ Enabled_3 1
+ Color_3 0.667 0.598 0.456 1
+ BCR_3 "{CF89BBD2398AE81A}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_BCR.edds"
+ NMO_3 "{F7510040E0FDBA84}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_NMO.edds"
+ MaskSharpness_3 1.087
+ MaskOffset_3 0.307
+ Mask_3 "{A074608E879A25CB}Assets/_SharedData/DetailMask/ST_Dirt_01_Mask1.edds"
+ UVTransform_3 MatUVTransform "{52CD304D4B143742}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+ Metalness_3 0
+ Enabled_2 1
+ Color_2 1 0.942 0.803 1
+ BCR_2 "{6D8FCF72B491F7C5}Assets/_SharedData/Fabric/ST_Rope_BW_BCR.edds"
+ NMO_2 "{555774E06DE6A55B}Assets/_SharedData/Fabric/ST_Rope_BW_NMO.edds"
+ UVTransform_2 MatUVTransform "{5274CE6AC1EC3881}" {
+  TilingU 10
+  TilingV 10
+ }
+ Color_1 0.396 0.332 0.222 1
+ BCR_1 "{CF89BBD2398AE81A}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_BCR.edds"
+ NMO_1 "{F7510040E0FDBA84}Assets/_SharedData/Fabric/ST_Fabric_RoughAligned01_1m_NMO.edds"
+ UVTransform_1 MatUVTransform "{52CD304CB2B9705E}" {
+  TilingU 1.5
+  TilingV 1.5
+ }
+}

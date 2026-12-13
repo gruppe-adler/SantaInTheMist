@@ -1,0 +1,1357 @@
+00:15:24.791 SCRIPT       : [AC] '#AR-MapLocation_Provins' deactivated.
+00:15:24.788 SCRIPT       : [AC] '#AR-MapLocation_Industrial' deactivated.
+00:15:24.786 SCRIPT       : [AC] '#AR-MapLocation_Montignac' deactivated.
+00:15:24.778 SCRIPT       : [AC] '#AR-MapLocation_Farm' deactivated.
+00:15:22.276 NETWORK      : Total number of players: 0
+00:15:22.275 NETWORK      : Player disconnected: connectionID=0
+00:15:22.248 RPL          : Server L2 connection slot free (identity=0x00000000, slots=0/56)
+00:15:22.244  DEFAULT      : BattlEye Server: 'Player #0 nomisum disconnected'
+00:15:22.244  DEFAULT      : BattlEye Server: Disconnect player identity=0x00000000
+00:15:22.244  RPL          : Server event Disconnected (identity=0x00000000, group=1, reason=9)
+00:15:22.244 WORLD        : UpdateEntities
+00:15:22.217 RPL          : Server L2 recv Disconnect (identity=0x00000000, group=1, reason=9)
+00:15:00.749 BACKEND      : SAVE PLAYER - Requested [1]
+00:14:50.876 SCRIPT       : GRAD_SITM: head start over, the hunt begins (3600 s, 1 sides with living players).
+00:14:50.876 SCRIPT       : GRAD_SITM message: HEAD_START_END (0): The hunt is on!
+00:14:50.876 SCRIPT       : GRAD_SITM Markers: signals started.
+00:14:47.577   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:47.577  RPL          : rpl::Pip::ProcessNetToGame
+00:14:47.577 WORLD        : UpdateEntities
+00:14:47.445   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:47.445  RPL          : rpl::Pip::ProcessNetToGame
+00:14:47.445 WORLD        : UpdateEntities
+00:14:47.311   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:47.311  RPL          : rpl::Pip::ProcessNetToGame
+00:14:47.311 WORLD        : UpdateEntities
+00:14:47.145   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:47.145  RPL          : rpl::Pip::ProcessNetToGame
+00:14:47.145 WORLD        : UpdateEntities
+00:14:47.011   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:47.011  RPL          : rpl::Pip::ProcessNetToGame
+00:14:47.011 WORLD        : UpdateEntities
+00:14:46.845   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:46.845  RPL          : rpl::Pip::ProcessNetToGame
+00:14:46.845 WORLD        : UpdateEntities
+00:14:46.411   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:46.411  RPL          : rpl::Pip::ProcessNetToGame
+00:14:46.411 WORLD        : UpdateEntities
+00:14:46.312   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:46.312  RPL          : rpl::Pip::ProcessNetToGame
+00:14:46.312 WORLD        : UpdateEntities
+00:14:46.178   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:46.178  RPL          : rpl::Pip::ProcessNetToGame
+00:14:46.178 WORLD        : UpdateEntities
+00:14:46.045   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:46.045  RPL          : rpl::Pip::ProcessNetToGame
+00:14:46.045 WORLD        : UpdateEntities
+00:14:45.745   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:45.745  RPL          : rpl::Pip::ProcessNetToGame
+00:14:45.745 WORLD        : UpdateEntities
+00:14:44.978   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:44.978  RPL          : rpl::Pip::ProcessNetToGame
+00:14:44.978 WORLD        : UpdateEntities
+00:14:44.611   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:44.611  RPL          : rpl::Pip::ProcessNetToGame
+00:14:44.611 WORLD        : UpdateEntities
+00:14:44.011   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:44.011  RPL          : rpl::Pip::ProcessNetToGame
+00:14:44.011 WORLD        : UpdateEntities
+00:14:43.845   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:43.845  RPL          : rpl::Pip::ProcessNetToGame
+00:14:43.845 WORLD        : UpdateEntities
+00:14:43.711   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:43.711  RPL          : rpl::Pip::ProcessNetToGame
+00:14:43.711 WORLD        : UpdateEntities
+00:14:43.578   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:43.578  RPL          : rpl::Pip::ProcessNetToGame
+00:14:43.578 WORLD        : UpdateEntities
+00:14:43.411   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:43.411  RPL          : rpl::Pip::ProcessNetToGame
+00:14:43.411 WORLD        : UpdateEntities
+00:14:43.211   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:43.211  RPL          : rpl::Pip::ProcessNetToGame
+00:14:43.211 WORLD        : UpdateEntities
+00:14:41.978   SCRIPT       : GRAD_SITM Shout: server got suppress request from player 1 (on 1, exhausted 0, Santa is 1, suppressing 0, cooldown 0).
+00:14:41.978  RPL          : rpl::Pip::ProcessNetToGame
+00:14:41.978 WORLD        : UpdateEntities
+00:14:41.378   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:41.378  RPL          : rpl::Pip::ProcessNetToGame
+00:14:41.378 WORLD        : UpdateEntities
+00:14:41.211   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:41.211  RPL          : rpl::Pip::ProcessNetToGame
+00:14:41.211 WORLD        : UpdateEntities
+00:14:41.012   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:41.012  RPL          : rpl::Pip::ProcessNetToGame
+00:14:41.011 WORLD        : UpdateEntities
+00:14:40.911   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:40.911  RPL          : rpl::Pip::ProcessNetToGame
+00:14:40.911 WORLD        : UpdateEntities
+00:14:40.711   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:40.711  RPL          : rpl::Pip::ProcessNetToGame
+00:14:40.711 WORLD        : UpdateEntities
+00:14:40.610   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:40.610  RPL          : rpl::Pip::ProcessNetToGame
+00:14:40.610 WORLD        : UpdateEntities
+00:14:40.411   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:40.411  RPL          : rpl::Pip::ProcessNetToGame
+00:14:40.411 WORLD        : UpdateEntities
+00:14:40.178   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:40.178  RPL          : rpl::Pip::ProcessNetToGame
+00:14:40.178 WORLD        : UpdateEntities
+00:14:37.544   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:37.544  RPL          : rpl::Pip::ProcessNetToGame
+00:14:37.544 WORLD        : UpdateEntities
+00:14:35.143 SCRIPT       : GRAD_SITM Village cars: done, 0 cars in 0 village cells (0 with a single car), 6000 tries.
+00:14:08.844   SCRIPT       : GRAD_SITM Shout: server got shout-now request from player 1 (Santa is 1, cooldown 0).
+00:14:08.844  RPL          : rpl::Pip::ProcessNetToGame
+00:14:08.844 WORLD        : UpdateEntities
+00:13:59.447   SCRIPT       : GRAD_SITM Sack: state after the drop request: ON_GROUND, carrier -1.
+00:13:59.447   SCRIPT       : GRAD_SITM message: SACK_DROPPED (0): The sack was dropped.
+00:13:59.446   SCRIPT       : GRAD_SITM Sack: server got drop request from player 1 (state CARRIED, carrier 1).
+00:13:59.446  RPL          : rpl::Pip::ProcessNetToGame
+00:13:59.446 WORLD        : UpdateEntities
+00:13:50.882 SCRIPT       : GRAD_SITM message: HEAD_START_BEGIN (0): Head start: the hunt begins in 60 seconds.
+00:13:50.882 SCRIPT       : GRAD_SITM: sack given to player 1 (Santa).
+00:13:50.881 SCRIPT       : GRAD_SITM: 0 of 0 ambient cars spawned.
+00:13:50.881 SCRIPT       : GRAD_SITM Village cars: looking for villages, target 60 cars.
+00:13:50.881 SCRIPT       : GRAD_SITM Delivery: picked 6 side points and 1 final point, 7 unused huts hidden.
+00:13:50.881 SCRIPT       : GRAD_SITM Delivery: final point (closed until the 4th delivery) at <1293.06,37.601,6030.74>
+00:13:50.881 SCRIPT       : GRAD_SITM Delivery: OPEN side point 6 at <6356.74,5.773,9647.64>
+00:13:50.881 SCRIPT       : GRAD_SITM Delivery: OPEN side point 5 at <5520.71,95.702,6019.78>
+00:13:50.880 SCRIPT       : GRAD_SITM Delivery: OPEN side point 4 at <4479.43,56.282,6167.98>
+00:13:50.879 SCRIPT       : GRAD_SITM Delivery: OPEN side point 3 at <4881.76,35.361,9119.37>
+00:13:50.879 SCRIPT       : GRAD_SITM Delivery: OPEN side point 2 at <4152.68,40.202,7749.15>
+00:13:50.878 SCRIPT       : GRAD_SITM Delivery: OPEN side point 1 at <5756.9,217.699,7064.71>
+00:13:50.877 SCRIPT       : GRAD_SITM Shout: started, a shout every 60 s.
+00:13:50.877 SCRIPT       : GRAD_SITM: head start begins (60 s).
+00:13:24.836 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.835 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.834 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.832 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.831 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.830 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.828 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.827 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.826 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.825 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.824 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.823 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.800    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.800   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.800  ENTITY       : Create entity @"ENTITY:4611686018427389135" ('SCR_AIGroup') at <5093.959961 172.808563 7150.145996> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.800 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.792    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.792   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.792  ENTITY       : Create entity @"ENTITY:4611686018427389123" ('SCR_AIGroup') at <5188.100586 173.500000 7062.119629> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.792 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.785    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.784   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.784  ENTITY       : Create entity @"ENTITY:4611686018427389111" ('SCR_AIGroup') at <4717.496582 160.070374 7143.981445> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.784 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.778    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.778   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.778  ENTITY       : Create entity @"ENTITY:4611686018427389099" ('SCR_AIGroup') at <4856.345703 169.239807 7077.781250> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.778 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.340 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.339 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.339 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.338 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.337 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.336 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.335 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.334 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.333 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.329 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.328 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.327 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.326 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.326 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.325 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.324 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.323 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.322 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.321 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.320 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.319 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.318 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.317 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.317 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:24.301    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.301   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.301  ENTITY       : Create entity @"ENTITY:4611686018427389077" ('SCR_AIGroup') at <4755.664551 162.116760 7127.952148> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.301 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.293    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.293   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.293  ENTITY       : Create entity @"ENTITY:4611686018427389065" ('SCR_AIGroup') at <4839.555176 170.365723 6965.406250> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.293 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.287    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.287   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.287  ENTITY       : Create entity @"ENTITY:4611686018427389050" ('SCR_AIGroup') at <4684.254883 157.735107 7168.332520> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.287 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.280    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.280   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.280  ENTITY       : Create entity @"ENTITY:4611686018427389036" ('SCR_AIGroup') at <4790.746582 161.875000 7179.975586> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.280 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.273    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.273   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.273  ENTITY       : Create entity @"ENTITY:4611686018427389021" ('SCR_AIGroup') at <4759.513184 165.528137 6955.261230> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.273 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.266    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.266   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.266  ENTITY       : Create entity @"ENTITY:4611686018427389007" ('SCR_AIGroup') at <4766.770508 164.215057 7093.668945> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.266 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.251    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.251   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.251  ENTITY       : Create entity @"ENTITY:4611686018427388993" ('SCR_AIGroup') at <4844.825684 163.937500 7137.999023> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.251 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.244    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:24.244   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:24.244  ENTITY       : Create entity @"ENTITY:4611686018427388978" ('SCR_AIGroup') at <4843.337891 164.729309 7192.199219> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:24.244 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.774 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.773 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.773 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.771 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.771 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.770 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.769 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.768 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.767 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.765 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.764 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.763 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.762 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.761 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.760 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.759 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.758 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.758 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.756 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.755 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.755 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.753 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.753 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.752 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:23.736    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.736   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.736  ENTITY       : Create entity @"ENTITY:4611686018427388963" ('SCR_AIGroup') at <4551.086426 156.187500 6890.805664> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.735 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.725    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.725   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.725  ENTITY       : Create entity @"ENTITY:4611686018427388951" ('SCR_AIGroup') at <4532.489258 156.187500 6910.923828> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.725 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.714    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.713   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.713  ENTITY       : Create entity @"ENTITY:4611686018427388936" ('SCR_AIGroup') at <4432.115234 148.947205 6915.840820> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.713 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.706    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.706   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.706  ENTITY       : Create entity @"ENTITY:4611686018427388923" ('SCR_AIGroup') at <5465.225098 95.960541 6101.008301> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.705 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.692    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.692   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.692  ENTITY       : Create entity @"ENTITY:4611686018427388911" ('SCR_AIGroup') at <5553.934570 95.781250 6088.587891> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.691 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.663    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.663   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.663  ENTITY       : Create entity @"ENTITY:4611686018427388898" ('SCR_AIGroup') at <5500.044434 96.374298 6124.222168> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.663 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.653    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.653   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.653  ENTITY       : Create entity @"ENTITY:4611686018427388886" ('SCR_AIGroup') at <5501.331055 96.629028 6140.531738> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.653 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.644    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:13:23.644   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:13:23.643  ENTITY       : Create entity @"ENTITY:4611686018427388874" ('SCR_AIGroup') at <5117.440430 174.102234 7128.191895> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.643 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:13:23.044 SCRIPT       : [AC] '#AR-MapLocation_Provins' activated (4 civilians queued).
+00:13:23.044 SCRIPT       : [AC] '#AR-MapLocation_Industrial' activated (3 civilians queued).
+00:13:23.044 SCRIPT       : [AC] '#AR-MapLocation_Montignac' activated (10 civilians queued).
+00:13:23.044 SCRIPT       : [AC] '#AR-MapLocation_Farm' activated (3 civilians queued).
+00:13:17.947   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 25 (qualifies: 0)
+00:13:17.947  WORLD        : Frame
+00:13:17.947 WORLD        : UpdateEntities
+00:13:17.812 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:17.811 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:17.810 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:13:17.783   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 25 (qualifies: 0)
+00:13:17.783   SCRIPT       : INFO: Faction: player nomisum (playerID = 1 | UUID = 899f1ee9-b282-4226-8364-706206c7319c) has switched from faction Spectator (SPEC) to faction #AR-Faction_CIV (CIV).
+00:13:17.783  WORLD        : Frame
+00:13:17.783 WORLD        : UpdateEntities
+00:13:17.681     GUI       (E): ImageWidget 'm_Background': Can't load mask texture 'Common/Postprocess/HDR/HDR_MeasureArea_01_Mask.edds'
+00:13:17.681    GUI          : WidgetManager: CrateWidgets @"{0AF7559B6D2A1B2C}UI/layouts/Menus/Common/Loading_Character.layout"
+00:13:17.681   GUI          : Creating menu 'COA_CharacterLoading'
+00:13:17.673   SCRIPT       : [AC_V] Started - 0 routes discovered.
+00:13:17.673   SCRIPT    (E): [AC_V] ERROR: No AIWorld found. Cannot build routes.
+00:13:17.673  RPL          : rpl::Pip::ProcessNetToGame
+00:13:17.673 WORLD        : UpdateEntities
+00:13:16.150   SCRIPT       : [AC] Started - 73 zones discovered.
+00:13:14.078   SCRIPT       : [AC] Applied 6 default type configs.
+00:13:14.078   SCRIPT       : SCR_BaseGameMode::OnGameStateChanged = GAME
+00:13:14.078   SCRIPT       : GRAD_SITM: COALITION state GAME, waiting for the freeze time to end.
+00:13:14.078  RPL          : rpl::Pip::ProcessNetToGame
+00:13:14.078 WORLD        : UpdateEntities
+00:13:11.945   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 25 (qualifies: 0)
+00:13:11.945  RPL          : rpl::Pip::ProcessNetToGame
+00:13:11.945 WORLD        : UpdateEntities
+00:13:09.629     SCRIPT    (E): string s =    '[Chat] 7 chat channel styles are not configured.'
+00:13:09.628     GUI       (E): ImageWidget 'Separator': Can't load mask texture 'UI/Textures/ProgressMasks/ProgressMaskVertical_256x1.edds'
+00:13:09.628     SCRIPT    (W): EditBoxFilterComponent used on invalid widget type.
+00:13:09.549     GUI       (E): ImageWidget 'FadeGradient': Can't load mask texture 'UI/Textures/Common/gradientTexture_Dither_down_512.edds'
+00:13:09.549     GUI       (E): ImageWidget 'FadeGradient': Can't load mask texture 'UI/Textures/Common/gradientTexture_Dither_down_512.edds'
+00:13:09.548     GUI       (E): ImageWidget 'FadeGradient': Can't load mask texture 'UI/Textures/Common/gradientTexture_Dither_down_512.edds'
+00:13:09.548     GUI       (E): ImageWidget 'FadeGradient': Can't load mask texture 'UI/Textures/Common/gradientTexture_Dither_down_512.edds'
+00:13:09.548    GUI          : WidgetManager: CrateWidgets @"{FAADCD3D5A12A93B}UI/Phases/Slotting.layout"
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_DirectChannelStyle' at offset 1315(0x523)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_LocalChannelStyle' at offset 1189(0x4a5)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_VehicleChannelStyle' at offset 1062(0x426)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_FactionChannelStyle' at offset 933(0x3a5)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_GroupChannelStyle' at offset 806(0x326)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_GlobalChannelStyle' at offset 680(0x2a8)
+00:13:09.531          GUI       (E): Unknown keyword/data 'm_RadioProtocolStyle' at offset 546(0x222)
+00:13:09.530          GUI       (E): Unknown keyword/data 'm_SystemChannelStyle' at offset 419(0x1a3)
+00:13:09.530         GUI          : Layout load @"{28C54D576A8997CF}UI/layouts/HUD/Chat/ChatPanel.layout"
+00:13:09.530        RESOURCES    : GetResourceObject @"{28C54D576A8997CF}UI/layouts/HUD/Chat/ChatPanel.layout"
+00:13:09.530       GUI          : Layout load @"{D89BBA18F99053D6}UI/layouts/HUD/Chat/ChatHud.layout"
+00:13:09.530      RESOURCES    : GetResourceObject @"{D89BBA18F99053D6}UI/layouts/HUD/Chat/ChatHud.layout"
+00:13:09.530     GUI          : Layout load @"{FAADCD3D5A12A93B}UI/Phases/Slotting.layout"
+00:13:09.530    RESOURCES    : GetResourceObject @"{FAADCD3D5A12A93B}UI/Phases/Slotting.layout"
+00:13:09.530   GUI          : Creating menu 'COA_SlottingMenu'
+00:13:09.530  RPL          : rpl::Pip::ProcessNetToGame
+00:13:09.530 WORLD        : UpdateEntities
+00:13:09.512   SCRIPT       : GRAD_SITM Shout: stopped.
+00:13:09.512  RPL          : rpl::Pip::ProcessNetToGame
+00:13:09.512 WORLD        : UpdateEntities
+00:13:01.955      SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'WEAPONS_TRIPOD' but there is no catalog with that type for faction ''
+00:13:01.954      SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'VEHICLE' but there is no catalog with that type for faction ''
+00:13:01.953      SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'CHARACTER' but there is no catalog with that type for faction ''
+00:13:01.952      SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'GROUP' but there is no catalog with that type for faction ''
+00:13:01.952     ENTITY       : EntityPrefabUse @"{59EF8ECAE1DCD417}Prefabs/Editor/Modes/EditorModeEdit.et"
+00:13:01.952    ENTITY       : Create entity @"ENTITY:4611686018427388841" ('SCR_EditorModeEntity') at <0.000000 0.000000 0.000000>
+00:13:01.952   ENTITY       : SpawnEntityPrefab @"{59EF8ECAE1DCD417}Prefabs/Editor/Modes/EditorModeEdit.et"
+00:13:01.952  RPL          : rpl::Pip::ProcessNetToGame
+00:13:01.952 WORLD        : UpdateEntities
+00:13:01.951      SCRIPT       : [SHS DriveBy] Vehicle GM attributes registered: 7 checkboxes on the vehicle pane (category stolen from Fuel).
+00:13:01.951      SCRIPT       : [SHS DriveBy] Global GM settings registered (master enable + friendly fire).
+00:13:01.951     ENTITY       : EntityPrefabUse @"{59EF8ECAE1DCD417}Prefabs/Editor/Modes/EditorModeEdit.et"
+00:13:01.951    ENTITY       : Create entity @"ENTITY:4611686018427388841" ('SCR_EditorModeEntity') at <0.000000 0.000000 0.000000>
+00:13:01.951   ENTITY       : SpawnEntityPrefab @"{59EF8ECAE1DCD417}Prefabs/Editor/Modes/EditorModeEdit.et"
+00:13:01.945   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 25 (qualifies: 0)
+00:13:01.945   NETWORK      : Player 'nomisum' signed in as server admin.
+00:13:01.945  RPL          : rpl::Pip::ProcessNetToGame
+00:13:01.945 WORLD        : UpdateEntities
+00:12:57.513 SCRIPT    (E): 'SCR_ExtendedIdentityComponent' given type (CHARACTER) and index bio group: -1 and bio index: -1 are invalid!
+00:12:57.512 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:12:57.511 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:12:57.510 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:12:57.490   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 0 (qualifies: 0)
+00:12:57.490   SCRIPT       : INFO: Faction: player nomisum (playerID = 1 | UUID = 899f1ee9-b282-4226-8364-706206c7319c) has joined faction Spectator (SPEC)
+00:12:57.490  WORLD        : Frame
+00:12:57.490 WORLD        : UpdateEntities
+00:12:57.488      AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:12:57.488     ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:12:57.488    ENTITY       : Create entity @"ENTITY:4611686018427388839" ('SCR_AIGroup') at <0.000000 0.000000 0.000000> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:12:57.488   ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:12:57.488  WORLD        : Frame
+00:12:57.488 WORLD        : UpdateEntities
+00:12:57.315   NETWORK      : Players connected: 1 / 1
+00:12:57.315   NETWORK      : Players connecting: 0
+00:12:57.315   NETWORK      : ### Updating player: PlayerId=1, Name=nomisum, rplIdentity=0x00000000, IdentityId=899f1ee9-b282-4226-8364-706206c7319c
+00:12:57.313   SCRIPT       : [Coalition Lobby] Tactical camera: role modes for player 1 -> 0 (qualifies: 0)
+00:12:57.313  RPL          : rpl::Pip::ProcessNetToGame
+00:12:57.313 WORLD        : UpdateEntities
+00:12:56.986     SCRIPT    (W): Can't open config file ""
+00:12:56.985      SCRIPT    (W): Notification data in 'SCR_NotificationsLogDisplay' has duplicate notification info key: 'EDITOR_PERCEIVED_FACTION_TYPE_DISABLED'. There should only be one of each key!
+00:12:56.985      SCRIPT    (W): Notification data in 'SCR_NotificationsLogDisplay' has duplicate notification info key: 'EDITOR_PERCEIVED_FACTION_PUNISHMENT_KILLING_SET'. There should only be one of each key!
+00:12:56.985     ENTITY       : EntityPrefabUse @"{4E5DAC62A374950F}Prefabs/!Systems/!Characters/Core/COA_PlayerController.et"
+00:12:56.985    ENTITY       : Create entity @"ENTITY:4611686018427388826" ('COA_PlayerController') at <0.000000 0.000000 0.000000>
+00:12:56.985   ENTITY       : SpawnEntityPrefab @"{4E5DAC62A374950F}Prefabs/!Systems/!Characters/Core/COA_PlayerController.et"
+00:12:56.985  RPL          : rpl::Pip::ProcessNetToGame
+00:12:56.985 WORLD        : UpdateEntities
+00:12:56.978   NETWORK      : ### Creating player: PlayerId=1, Name=nomisum
+00:12:56.978  RPL          : rpl::Pip::ProcessNetToGame
+00:12:56.978 WORLD        : UpdateEntities
+00:12:56.843 NETWORK      : ### Connecting player: connectionID=0, Name=
+00:12:56.843 NETWORK      : Player connected: connectionID=0
+00:12:42.977 DEFAULT      : BattlEye Server: 'Connected to BE Master'
+00:12:42.878  DEFAULT      : BattlEye Server: 'Player #0 nomisum - BE GUID: f3fe3b58a26b2cd52fef306017c5fbeb'
+00:12:42.878  DEFAULT      : BattlEye Server: Setting GUID for player identity=0x00000000, GUID=76561197992511162
+00:12:42.878  DEFAULT      : BattlEye Server: 'Player #0 nomisum (93.214.168.232:57416) connected'
+00:12:42.878  DEFAULT      : BattlEye Server: Adding player identity=0x00000000, name='nomisum'
+00:12:42.878  RPL          : Server event Connected (identity=0x00000000)
+00:12:42.878 WORLD        : UpdateEntities
+00:12:42.551 RPL          : Server L2 connection authentication passed (identity=0x00000000)
+00:12:42.547 BACKEND      : Authenticated player: rplIdentity=0x00000000 identityId=899f1ee9-b282-4226-8364-706206c7319c name=nomisum
+00:12:42.365 RPL          : Server L2 authenticating connection (identity=0x00000000, endpoint=93.214.168.232:57416, slots=1/56)
+00:11:14.313 SCRIPT    (W): [COA_GearCheck] ERROR INDFOR MEDIC: Kit needs about 5.7 L of storage but the worn clothing holds at most 5.4 L - items will be lost at spawn
+00:11:14.313 SCRIPT       : [COA_GearCheck] Gearscript check finished: 1 error(s), 0 warning(s), 0 note(s)
+00:11:08.635  SCRIPT       : ScenarioFramework: Available tasks are empty, no new tasks will be generated.
+00:11:08.635 WORLD        : Frame start
+00:11:08.632 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.631 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.629 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.628 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.627 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.626 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.625 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.623 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.622 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.621 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.620 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.619 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.618 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.617 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.616 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.614 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.613 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.612 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.611 SCRIPT    (W): 'SCR_Faction' trying to get entity list of type 'ITEM' but there is no catalog with that type for faction ''
+00:11:08.587    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:11:08.587   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:11:08.587  ENTITY       : Create entity @"ENTITY:4611686018427388824" ('SCR_AIGroup') at <0.000000 0.000000 0.000000> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.586 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.584    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:11:08.584   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:11:08.584  ENTITY       : Create entity @"ENTITY:4611686018427388821" ('SCR_AIGroup') at <0.000000 0.000000 0.000000> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.584 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.580    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:11:08.580   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:11:08.580  ENTITY       : Create entity @"ENTITY:4611686018427388818" ('SCR_AIGroup') at <0.000000 0.000000 0.000000> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.580 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.573    AI        (E): No AIWorld is present in the map. Move handlers won't be created.
+00:11:08.573   ENTITY       : CreateComponent 'SCR_AIGroupMovementComponent'
+00:11:08.572  ENTITY       : Create entity @"ENTITY:4611686018427388815" ('SCR_AIGroup') at <0.000000 0.000000 0.000000> @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.572 ENTITY       : SpawnEntityPrefab @"{04D3B38E23F51754}Prefabs/AI/Groups/Slave_Group.et"
+00:11:08.464 DEFAULT      : Entered online game state.
+00:11:08.464 BACKEND   (W): [RCON] Init failed... RCON is now turned off.
+00:11:08.463 BACKEND      : [RCON] Init, Ip address=136.243.149.170 and Port=3103
+00:11:08.463 BACKEND   (W): [A2S] Init failed... A2S is now turned off.
+00:11:08.264 BACKEND      : Ping Site: frankfurt
+00:11:08.264 BACKEND      : Direct Join Code: 0275646652
+00:11:08.264 BACKEND      : Server registered with address: 136.243.149.170:3102
+00:11:06.970 DEFAULT      : BattlEye Server: 'Config entry: MasterPort 2001'
+00:11:06.970 DEFAULT      : BattlEye Server: 'Config entry: GameID armar
+'
+00:11:06.970 DEFAULT      : BattlEye Server: Initialized.
+00:11:06.970 DEFAULT      : BattlEye Server: 'Initialized (v1.220, Arma Reforger 1.9.0.42)'
+00:11:06.969 DEFAULT      : BattlEye Server: Loading BattlEye library from path '/ars/battleye/BEServer_x64.so'.
+00:11:06.869 NETWORK      : Starting RPL server, listening on address 0.0.0.0:3102, fastValidation=true
+00:11:06.777 NETWORK      : RPL listen address requested: '0.0.0.0:3102'
+00:11:06.755 PROFILING    : Game::LoadEntities took: 18728.037000 ms
+00:11:06.755  PROFILING    : EOnActivate took: 17.434000 ms
+00:11:06.737   WORLD        : WORLD        : EOnActivate
+00:11:06.737  PROFILING    : CreateEntities took: 18707.735000 ms
+00:11:06.737   PROFILING    : CreateEntities took: 18707.719000 ms
+00:11:06.737    PROFILING    : NotifyEntitiesInitialized took: 90.534000 ms
+00:11:06.737     PROFILING    : SoundWorldInit took: 30.175000 ms
+00:11:06.707      INIT         : INIT         : SoundWorldInit
+00:11:06.707     PROFILING    : WorldVolumesCollection took: 56.660000 ms
+00:11:06.650      DEFAULT      : DEFAULT      : WorldVolumesCollection
+00:11:06.649     PROFILING    : Initializing road networks... took: 2.486000 ms
+00:11:06.647      TERRAIN      : TERRAIN      : Initializing road networks...
+00:11:06.647     WORLD        : WORLD        : NotifyEntitiesInitialized
+00:11:06.643      SCRIPT       : [SHS DriveBy] Config loaded: enabled=1 | wheeled soft=15 armored=15 | tracked soft=15 armored=15 | heli soft=15 armored=15 | other soft=15 armored=15
+00:11:06.643     ENTITY       : Init entity @"ENTITY:2305843009213693953" ('COA_Lobby', COA_Gamemode) at <0.000000 0.000000 0.000000>
+00:11:05.925      SCRIPT       : [AD247 Winter] Native snowfall controller active; invisible rain-mask driver enabled = 1.
+00:11:05.925      SCRIPT       : [AD247 Winter] Invisible rain-mask driver = 0 (no visible rain).
+00:11:05.925     ENTITY       : Init entity @"ENTITY:18" ('TimeAndWeatherManagerEntity') at <0.000000 0.000000 0.000000> @"{D3B9D1746BA699D5}Prefabs/World/Game/Eden/TimeAndWeatherManager_Eden.et"
+00:11:05.924    WORLD        : InitEntities 'world'
+00:11:05.924      SCRIPT    (W): SCR_MapEntity: Cannot get the size from terrain. Using default.
+00:11:05.924     ENTITY       : Init entity @"ENTITY:3" ('SCR_MapEntity1', SCR_MapEntity) at <6400.000000 0.000000 6400.000000> @"{E1B88C66BF6CA1F9}Prefabs/World/Game/Eden/MapEntity_Everon.et"
+00:11:05.924    WORLD        : InitEntities 'world'
+00:11:05.924    PROFILING    : NotifyBeforeEntitiesInitialized took: 0.058000 ms
+00:11:05.924     WORLD        : WORLD        : NotifyBeforeEntitiesInitialized
+00:11:05.381         RESOURCES (E): Failed to open
+00:11:05.381        RESOURCES    : GetResourceObject @"{71E83533561F94FF}wood_pen.gamemat"
+00:11:05.381        RESOURCES (E): Wrong GUID/name for resource @"{71E83533561F94FF}wood_pen.gamemat" in property "UTM_Market_Stall"
+00:11:05.381         RESOURCES (E): Failed to open
+00:11:05.381        RESOURCES    : GetResourceObject @"{7BB150626611860C}metal_pen.gamemat"
+00:11:05.381        RESOURCES (E): Wrong GUID/name for resource @"{7BB150626611860C}metal_pen.gamemat" in property "UTM_Market_Stall"
+00:11:05.380         RESOURCES (E): Failed to open
+00:11:05.380        RESOURCES    : GetResourceObject @"{71E83533561F94FF}wood_pen.gamemat"
+00:11:05.380        RESOURCES (E): Wrong GUID/name for resource @"{71E83533561F94FF}wood_pen.gamemat" in property "UTM_Market_Stall"
+00:11:05.380       RESOURCES    : MeshObjectLoad @"{ABF60007FEA30C25}Assets/Props/Christmas/BI_Christmas_Market_Stall/Market_Stall_02.xob"
+00:11:05.380      RESOURCES    : GetResourceObject @"{ABF60007FEA30C25}Assets/Props/Christmas/BI_Christmas_Market_Stall/Market_Stall_02.xob"
+00:11:05.380     ENTITY       : EntityPrefabUse @"{FB94BD14D9992F8D}Prefabs/Structures/Christmas_Market/Market_Stall_01.et"
+00:11:05.380    ENTITY       : Create entity @"ENTITY:2305843009213693964" ('GenericEntity') at <7455.714844 137.082001 4738.151855>
+00:11:05.274      RESOURCES (E): Failed to open
+00:11:05.274     RESOURCES    : GetResourceObject @"{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et"
+00:11:05.274     RESOURCES (E): Wrong GUID/name for resource @"{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et" in property "<missing-def>"
+00:11:05.274      RESOURCES (E): Failed to open
+00:11:05.274     RESOURCES    : GetResourceObject @"{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et"
+00:11:05.274     RESOURCES (E): Wrong GUID/name for resource @"{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et" in property "<missing-def>"
+00:11:05.274    ENTITY       : Create entity @"ENTITY:2305843009213693954" ('6B1A02A13B75203E', SCR_FactionManager) at <0.000000 0.000000 -1.500000> @"5EA8C932C68D400F"
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 13055(0x32ff)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12936(0x3288)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12806(0x3206)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12685(0x318d)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12565(0x3115)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12447(0x309f)
+00:11:05.147             DEFAULT   (E): Unknown class 'SCR_EmoteBaseCommand' at offset 12328(0x3028)
+00:11:05.147            DEFAULT      : Config load @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147           RESOURCES    : GetResourceObject @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147          DEFAULT      : Config load @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147         RESOURCES    : GetResourceObject @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147        DEFAULT      : Config load @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147       RESOURCES    : GetResourceObject @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147      DEFAULT      : Config load @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147     RESOURCES    : GetResourceObject @"{54764D4E706F348C}Configs/Commanding/Commands.conf"
+00:11:05.147    ENTITY       : Create entity @"ENTITY:2305843009213693953" ('COA_Lobby', COA_Gamemode) at <0.000000 0.000000 0.000000>
+00:11:05.146     SCRIPT       : GRAD_SITM: game mode component ready, waiting for COALITION state GAME.
+00:11:05.145     SCRIPT       : [COA_BandwidthTelemetry] Verbose logging: 0
+00:11:05.145     SCRIPT       : [COA_BandwidthTelemetry] Summary interval: 300 seconds
+00:11:05.145     SCRIPT       : [COA_BandwidthTelemetry] Telemetry system initialized
+00:11:05.145    ENTITY       : Create entity @"ENTITY:2305843009213693953" ('COA_Lobby', COA_Gamemode) at <0.000000 0.000000 0.000000>
+00:11:05.143    PROFILING    : LoadAndSpawnAll took: 3991.889000 ms
+00:11:05.143     ENTITY       : Streaming LoadAll: Spawned 1109844 ProcessedBlocks 625
+00:11:01.158       ENTITY    (E): Tree component MeshObject cannot be combined with component MeshObject
+00:11:01.158      ENTITY       : EntityPrefabUse @"{2FE01B5E743D5205}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_pinus_sylvestris_1s.et"
+00:11:01.157     ENTITY       : Create entity @"ENTITY:1153414085816090687" ('Tree') at <10017.332031 10.804001 245.479996>
+00:11:01.154       ENTITY    (E): Tree component MeshObject cannot be combined with component MeshObject
+00:11:01.154      ENTITY       : EntityPrefabUse @"{053196EF2505964A}PrefabLibrary/DefaultLibrary/Vegetation/Trees/t_picea_abies_0.et"
+00:11:01.154     ENTITY       : Create entity @"ENTITY:1153396493630046208" ('Tree') at <9562.806641 13.451000 226.529984>
+00:11:01.153    WORLD        : LoadAndSpawnAll 'world'
+00:11:01.151     WORLD        : WORLD        : LoadAndSpawnAll 'world'
+00:11:01.151    PROFILING    : Wait for preloading data took: 10.484000 ms
+00:11:01.141     WORLD        : WORLD        : Wait for preloading data
+00:10:57.478      DEFAULT   (W): World doesn't contain RadioManagerEntity to support any BaseRadioComponent.
+00:10:57.478     ENTITY       : CreateComponent 'ScriptedRadioComponent'
+00:10:57.478    ENTITY       : Create entity @"ENTITY:135137" ('StaticModelEntity','Assets/Structures/Infrastructure/Towers/TransmitterTower_01/TransmitterTower_01_small.xob') at <1931.796021 81.777000 5138.725098> @"{6A004A8F0571D456}Prefabs/Structures/Infrastructure/Towers/TransmitterTower_01/TransmitterTower_01_small.et"
+00:10:55.020         WEAPON    (W): Weapon attachment already set !!!
+00:10:55.020        ENTITY       : Create entity @"ENTITY:1511" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:55.020       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:55.020      ENTITY       : Create entity @"ENTITY:1506" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{23D81C023DBF85AC}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_RTO.et"
+00:10:55.020     ENTITY       : SpawnEntityPrefab @"{23D81C023DBF85AC}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_RTO.et"
+00:10:55.016         WEAPON    (W): Weapon attachment already set !!!
+00:10:55.016        ENTITY       : Create entity @"ENTITY:1472" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:55.016       ENTITY       : SpawnEntityPrefab @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:55.016      ENTITY       : Create entity @"ENTITY:1466" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{BF1E43FF39AA526B}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Scout.et"
+00:10:55.015     ENTITY       : SpawnEntityPrefab @"{BF1E43FF39AA526B}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Scout.et"
+00:10:54.996         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.996        ENTITY       : Create entity @"ENTITY:1374" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.996       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.996      ENTITY       : Create entity @"ENTITY:1369" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{066644E57BA1E26E}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Sapper.et"
+00:10:54.996     ENTITY       : SpawnEntityPrefab @"{066644E57BA1E26E}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Sapper.et"
+00:10:54.991         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.991        ENTITY       : Create entity @"ENTITY:1334" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:54.991       ENTITY       : SpawnEntityPrefab @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:54.991      ENTITY       : Create entity @"ENTITY:1328" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{677B515F119222C2}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_SL.et"
+00:10:54.991     ENTITY       : SpawnEntityPrefab @"{677B515F119222C2}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_SL.et"
+00:10:54.986         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.986        ENTITY       : Create entity @"ENTITY:1282" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:54.986       ENTITY       : SpawnEntityPrefab @"{443CEFF17E040B11}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58V.et"
+00:10:54.986      ENTITY       : Create entity @"ENTITY:1277" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{45A02CA25CBA9443}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Medic.et"
+00:10:54.986     ENTITY       : SpawnEntityPrefab @"{45A02CA25CBA9443}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Medic.et"
+00:10:54.981         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.981        ENTITY       : Create entity @"ENTITY:1244" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.981       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.981      ENTITY       : Create entity @"ENTITY:1239" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{FF43925D26526B95}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AAT.et"
+00:10:54.981     ENTITY       : SpawnEntityPrefab @"{FF43925D26526B95}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AAT.et"
+00:10:54.977         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.977        ENTITY       : Create entity @"ENTITY:1203" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.977       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.977      ENTITY       : Create entity @"ENTITY:1198" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{75FC25863194612A}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AMG.et"
+00:10:54.977     ENTITY       : SpawnEntityPrefab @"{75FC25863194612A}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AMG.et"
+00:10:54.957         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.957        ENTITY       : Create entity @"ENTITY:1127" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.957       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.957      ENTITY       : Create entity @"ENTITY:1122" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{C77DFB8546B3F2A2}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_LAT.et"
+00:10:54.957     ENTITY       : SpawnEntityPrefab @"{C77DFB8546B3F2A2}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_LAT.et"
+00:10:54.952          ANIMATION (E): anim controller graph Assets/Weapons/Launchers/workspaces/RPG7.agr doesn't exist
+00:10:54.952           RESOURCES (E): Failed to load
+00:10:54.952            ANIMATION (E): Animation graph is invalid.
+00:10:54.951            ANIMATION (E): ReloadSTM: Expr 'Start Time' - Wrong argument types for function 'GetEventTime' (character 0)
+00:10:54.951            ANIMATION (W): Animation graph {FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr contains errors:
+00:10:54.951           ANIMATION    : AnimGraph load @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:54.951          RESOURCES    : GetResourceObject @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:54.951         ENTITY       : EntityPrefabUse @"{7A82FE978603F137}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7.et"
+00:10:54.951        ENTITY       : Create entity @"ENTITY:1092" ('GenericEntity') at <0.000000 0.000000 0.000000>
+00:10:54.951       ENTITY       : SpawnEntityPrefab @"{7A82FE978603F137}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7.et"
+00:10:54.950         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.950        ENTITY       : Create entity @"ENTITY:1088" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.949       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.949      ENTITY       : Create entity @"ENTITY:1083" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{D25BC9815A9F9E8D}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AT.et"
+00:10:54.949     ENTITY       : SpawnEntityPrefab @"{D25BC9815A9F9E8D}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_AT.et"
+00:10:54.943         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.943        ENTITY       : Create entity @"ENTITY:1054" ('GenericEntity','Assets/Weapons/Rifles/VZ58/VZ58_body.xob') at <0.000000 0.000000 0.000000> @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.943       ENTITY       : SpawnEntityPrefab @"{9C948630078D154D}Prefabs/Weapons/Rifles/VZ58/Rifle_VZ58P.et"
+00:10:54.943      ENTITY       : Create entity @"ENTITY:1049" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{84B40583F4D1B7A3}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Rifleman.et"
+00:10:54.943     ENTITY       : SpawnEntityPrefab @"{84B40583F4D1B7A3}Prefabs/Characters/Factions/INDFOR/FIA/Character_FIA_Rifleman.et"
+00:10:54.929         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.929        ENTITY       : Create entity @"ENTITY:993" ('GenericEntity','Assets/Weapons/Rifles/AK74/AK74_body.xob') at <0.000000 0.000000 0.000000> @"{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et"
+00:10:54.929       ENTITY       : SpawnEntityPrefab @"{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et"
+00:10:54.929      ENTITY       : Create entity @"ENTITY:987" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{5436629450D8387A}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_SL.et"
+00:10:54.929     ENTITY       : SpawnEntityPrefab @"{5436629450D8387A}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_SL.et"
+00:10:54.924         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.924        ENTITY       : Create entity @"ENTITY:948" ('GenericEntity','Assets/Weapons/Rifles/AK74/AK74_body.xob') at <0.000000 0.000000 0.000000> @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.924       ENTITY       : SpawnEntityPrefab @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.924      ENTITY       : Create entity @"ENTITY:942" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+00:10:54.924     ENTITY       : SpawnEntityPrefab @"{DCB41B3746FDD1BE}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Rifleman.et"
+00:10:54.897         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.897        ENTITY       : Create entity @"ENTITY:790" ('GenericEntity','Assets/Weapons/Rifles/AK74/AK74_body.xob') at <0.000000 0.000000 0.000000> @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.897       ENTITY       : SpawnEntityPrefab @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.897      ENTITY       : Create entity @"ENTITY:784" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{AB9726163EC1BD81}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Medic.et"
+00:10:54.897     ENTITY       : SpawnEntityPrefab @"{AB9726163EC1BD81}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_Medic.et"
+00:10:54.890         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.890        ENTITY       : Create entity @"ENTITY:730" ('GenericEntity','Assets/Weapons/Rifles/AK74/AK74_body.xob') at <0.000000 0.000000 0.000000> @"{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et"
+00:10:54.890       ENTITY       : SpawnEntityPrefab @"{63E8322E2ADD4AA7}Prefabs/Weapons/Rifles/AK74/Rifle_AK74_GP25.et"
+00:10:54.890      ENTITY       : Create entity @"ENTITY:724" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{8E0FE664CE7D1CA9}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_GL.et"
+00:10:54.890     ENTITY       : SpawnEntityPrefab @"{8E0FE664CE7D1CA9}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_GL.et"
+00:10:54.881          ANIMATION (E): anim controller graph Assets/Weapons/Launchers/workspaces/RPG7.agr doesn't exist
+00:10:54.881           RESOURCES (E): Failed to load
+00:10:54.881            ANIMATION (E): Animation graph is invalid.
+00:10:54.880            ANIMATION (E): ReloadSTM: Expr 'Start Time' - Wrong argument types for function 'GetEventTime' (character 0)
+00:10:54.880            ANIMATION (W): Animation graph {FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr contains errors:
+00:10:54.880           ANIMATION    : AnimGraph load @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:54.880          RESOURCES    : GetResourceObject @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:54.880         ENTITY       : EntityPrefabUse @"{E8A55396050E1762}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7_PGO7.et"
+00:10:54.880        ENTITY       : Create entity @"ENTITY:682" ('GenericEntity') at <0.000000 0.000000 0.000000>
+00:10:54.880       ENTITY       : SpawnEntityPrefab @"{E8A55396050E1762}Prefabs/Weapons/Launchers/RPG7/Launcher_RPG7_PGO7.et"
+00:10:54.879         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.879        ENTITY       : Create entity @"ENTITY:678" ('GenericEntity','Assets/Weapons/Rifles/AKS74U/AKS74U_body.xob') at <0.000000 0.000000 0.000000> @"{BFEA719491610A45}Prefabs/Weapons/Rifles/AKS74U/Rifle_AKS74U.et"
+00:10:54.879       ENTITY       : SpawnEntityPrefab @"{BFEA719491610A45}Prefabs/Weapons/Rifles/AKS74U/Rifle_AKS74U.et"
+00:10:54.879      ENTITY       : Create entity @"ENTITY:672" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{1C78331E156A3D65}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AT.et"
+00:10:54.879     ENTITY       : SpawnEntityPrefab @"{1C78331E156A3D65}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AT.et"
+00:10:54.829         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.829        ENTITY       : Create entity @"ENTITY:577" ('GenericEntity','Assets/Weapons/Rifles/AK74/AK74_body.xob') at <0.000000 0.000000 0.000000> @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.829       ENTITY       : SpawnEntityPrefab @"{FA5C25BF66A53DCF}Prefabs/Weapons/Rifles/AK74/Rifle_AK74.et"
+00:10:54.829      ENTITY       : Create entity @"ENTITY:571" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{631158F6898738A4}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AAT.et"
+00:10:54.829     ENTITY       : SpawnEntityPrefab @"{631158F6898738A4}Prefabs/Characters/Factions/OPFOR/USSR_Army/Character_USSR_AAT.et"
+00:10:54.815         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.815        ENTITY       : Create entity @"ENTITY:497" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_carbine_body.xob') at <0.000000 0.000000 0.000000> @"{135044000CA7BF85}Prefabs/Weapons/Rifles/M16/Variants/Rifle_M16A2_carbine_M203_OliveGreen_Solid.et"
+00:10:54.815       ENTITY       : SpawnEntityPrefab @"{135044000CA7BF85}Prefabs/Weapons/Rifles/M16/Variants/Rifle_M16A2_carbine_M203_OliveGreen_Solid.et"
+00:10:54.815      ENTITY       : Create entity @"ENTITY:491" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{1CA3D30464EE4674}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Spotter.et"
+00:10:54.815     ENTITY       : SpawnEntityPrefab @"{1CA3D30464EE4674}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Spotter.et"
+00:10:54.808         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.808        ENTITY       : Create entity @"ENTITY:439" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_body.xob') at <0.000000 0.000000 0.000000> @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.808       ENTITY       : SpawnEntityPrefab @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.808      ENTITY       : Create entity @"ENTITY:433" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"
+00:10:54.808     ENTITY       : SpawnEntityPrefab @"{26A9756790131354}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Rifleman.et"
+00:10:54.778         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.778        ENTITY       : Create entity @"ENTITY:254" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_body.xob') at <0.000000 0.000000 0.000000> @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.778       ENTITY       : SpawnEntityPrefab @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.778      ENTITY       : Create entity @"ENTITY:248" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{C9E4FEAF5AAC8D8C}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Medic.et"
+00:10:54.778     ENTITY       : SpawnEntityPrefab @"{C9E4FEAF5AAC8D8C}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_Medic.et"
+00:10:54.770         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.770        ENTITY       : Create entity @"ENTITY:194" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_body.xob') at <0.000000 0.000000 0.000000> @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.770       ENTITY       : SpawnEntityPrefab @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.770      ENTITY       : Create entity @"ENTITY:188" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{27BF1FF235DD6036}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_LAT.et"
+00:10:54.770     ENTITY       : SpawnEntityPrefab @"{27BF1FF235DD6036}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_LAT.et"
+00:10:54.758         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.758        ENTITY       : Create entity @"ENTITY:119" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_body.xob') at <0.000000 0.000000 0.000000> @"{5A987A8A13763769}Prefabs/Weapons/Rifles/M16/Rifle_M16A2_M203.et"
+00:10:54.758       ENTITY       : SpawnEntityPrefab @"{5A987A8A13763769}Prefabs/Weapons/Rifles/M16/Rifle_M16A2_M203.et"
+00:10:54.758      ENTITY       : Create entity @"ENTITY:113" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{84029128FA6F6BB9}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_GL.et"
+00:10:54.758     ENTITY       : SpawnEntityPrefab @"{84029128FA6F6BB9}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_GL.et"
+00:10:54.748         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.748        ENTITY       : Create entity @"ENTITY:71" ('GenericEntity','Assets/Weapons/MachineGuns/M249/M249_body.xob') at <0.000000 0.000000 0.000000> @"{D2B48DEBEF38D7D7}Prefabs/Weapons/MachineGuns/M249/MG_M249.et"
+00:10:54.747       ENTITY       : SpawnEntityPrefab @"{D2B48DEBEF38D7D7}Prefabs/Weapons/MachineGuns/M249/MG_M249.et"
+00:10:54.747      ENTITY       : Create entity @"ENTITY:65" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{5B1996C05B1E51A4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_AR.et"
+00:10:54.747     ENTITY       : SpawnEntityPrefab @"{5B1996C05B1E51A4}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_AR.et"
+00:10:54.698         WEAPON    (W): Weapon attachment already set !!!
+00:10:54.698        ENTITY       : Create entity @"ENTITY:7" ('GenericEntity','Assets/Weapons/Rifles/M16A2/M16A2_body.xob') at <0.000000 0.000000 0.000000> @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.698       ENTITY       : SpawnEntityPrefab @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:54.698      ENTITY       : Create entity @"ENTITY:1" ('SCR_ChimeraCharacter','Assets/Characters/Basebody/Basebody_Male_01.xob') at <0.000000 0.000000 0.000000> @"{6058AB54781A0C52}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_AMG.et"
+00:10:54.698     ENTITY       : SpawnEntityPrefab @"{6058AB54781A0C52}Prefabs/Characters/Factions/BLUFOR/US_Army/Character_US_AMG.et"
+00:10:54.698    ENTITY       : Create entity @"ENTITY:7542" ('PreloadManager1', BasePreloadManager) at <0.033000 0.000000 -0.021000> @"{104F8505FD1871EF}Prefabs/World/Game/PreloadManager.et"
+00:10:54.530     PROFILING    : Terrain load took: 2205.773000 ms
+00:10:52.324      PROFILING    : PROFILING    : Terrain load
+00:10:52.324    ENTITY       : Create entity @"ENTITY:2" ('Eden', GenericTerrainEntity) at <0.000000 0.000000 0.000000> @"{5AD924374E8C7AF6}Prefabs/World/Game/Eden/GenericTerrain_Eden.et"
+00:10:52.212    PROFILING    : Wait for preloading data took: 4172.933000 ms
+00:10:52.077   RESOURCES (E): Failed to open
+00:10:52.077  RESOURCES    : GetResourceObject @"{536BF67B2052B869}material/metal.gamemat"
+00:10:52.077  RESOURCES (E): Wrong GUID/name for resource @"{536BF67B2052B869}material/metal.gamemat" in property "UBX_PRC152"
+00:10:52.076 RESOURCES    : MeshObjectLoad @"{5BA0F088CCC0F41D}assets/ANPRC152/ANPRC152.xob"
+00:10:48.848       RESOURCES (E): Wrong GUID/name for resource @"{FF35BE9795BA3797}system/wbdata/Gizmo3D/sphere.xob" in property "Object"
+00:10:48.848      WORLD        : Entity prefab load @"{58E62C5D17281925}Prefabs/Particles/Blasts/Blast_small_Invisible_Trigger.et"
+00:10:48.848     RESOURCES    : GetResourceObject @"{58E62C5D17281925}Prefabs/Particles/Blasts/Blast_small_Invisible_Trigger.et"
+00:10:48.848    WORLD        : Wait for preloading data
+00:10:48.039     WORLD        : WORLD        : Wait for preloading data
+00:10:48.039    PROFILING    : NotifyBeforeEntitiesCreated took: 9.433000 ms
+00:10:48.039     RESOURCES    : Loaded mission headers from 213 addon(s)!
+00:10:48.031     DEFAULT   (W): Server config tried to enable VONDisableUI or VONDisableDirectSpeechUI, this is not allowed.
+00:10:48.031    WORLD        : NotifyBeforeEntitiesCreated
+00:10:48.031   WORLD        : CreateEntities
+00:10:48.031  WORLD        : CreateEntities
+00:10:48.030     WORLD        : WORLD        : NotifyBeforeEntitiesCreated
+00:10:48.030    WORLD        : WORLD        : CreateEntities
+00:10:48.030   WORLD        : WORLD        : CreateEntities
+00:10:48.029   WORLD     (W): Requesting creation of abstract system SCR_RaceSystem, but abstract systems cannot be created.
+00:10:48.029  WORLD        : Initializing world systems
+00:10:48.029 WORLD        : Game::LoadEntities
+00:10:48.029   NETWORK      : Enabled lag compensation, 29 frames with 100 FPS and 280 ms rewind limits.
+00:10:48.027   WORLD        : WORLD        : Initializing world systems
+00:10:48.027  WORLD        : WORLD        : Game::LoadEntities
+00:10:48.025 PROFILING    : Entities load took: 747.201000 ms
+00:10:48.006                     RESOURCES (E): Wrong GUID/name for resource @"{E72EFE053420B079}Prefabs/Weapons/Grenades/Grenade_M67 fire.et" in property "m_sEntityPrefab"
+00:10:48.006                    DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006                   RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006                  DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006                 RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006                DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006               RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006              DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006             RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006            DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006           RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006          DEFAULT      : Config load @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006         RESOURCES    : GetResourceObject @"{5F7EC52FC40A03E2}Configs/EntityCatalog/US/InventoryItems_EntityCatalog_US.conf"
+00:10:48.006        DEFAULT      : Config load @"{5EB46557DF2AA24F}Configs/Factions/US.conf"
+00:10:48.006       RESOURCES    : GetResourceObject @"{5EB46557DF2AA24F}Configs/Factions/US.conf"
+00:10:48.006      WORLD        : Entity prefab load @"{4A188E44289B9A50}Prefabs/MP/Managers/Factions/FactionManager_Editor.et"
+00:10:48.006     RESOURCES    : GetResourceObject @"{4A188E44289B9A50}Prefabs/MP/Managers/Factions/FactionManager_Editor.et"
+00:10:48.006    WORLD        : Entity prefab load @"{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et"
+00:10:48.006   RESOURCES    : GetResourceObject @"{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et"
+00:10:48.006  WORLD        : Entity layer load @"Worlds/santainthemist_Layers/default.layer"
+00:10:47.483     ANIMATION (E): Animation graph is invalid.
+00:10:47.483     ANIMATION (E): ReloadSTM: Expr 'Start Time' - Wrong argument types for function 'GetEventTime' (character 0)
+00:10:47.483     ANIMATION (W): Animation graph {FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr contains errors:
+00:10:47.483    ANIMATION    : AnimGraph load @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:47.483   RESOURCES    : GetResourceObject @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:47.470     RESOURCES (E): Wrong GUID/name for resource @"{C585FDD39880EA35}Particles/Weapon/Explosion_API_Small.ptc" in property "ParticleEffect"
+00:10:47.470    WORLD        : Entity prefab load @"{3157B65339DC38A1}Prefabs/Weapons/Ammo/Ammo_762x54r_API_7BZ3.et"
+00:10:47.470   RESOURCES    : GetResourceObject @"{3157B65339DC38A1}Prefabs/Weapons/Ammo/Ammo_762x54r_API_7BZ3.et"
+00:10:47.460     ANIMATION (E): Animation graph is invalid.
+00:10:47.460     ANIMATION (E): ReloadSTM: Expr 'Start Time' - Wrong argument types for function 'GetEventTime' (character 0)
+00:10:47.460     ANIMATION (W): Animation graph {FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr contains errors:
+00:10:47.460    ANIMATION    : AnimGraph load @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:47.460   RESOURCES    : GetResourceObject @"{FE135BFFDC05C47D}Assets/Weapons/Launchers/workspaces/RPG7.agr"
+00:10:47.449   RESOURCES (E): Failed to open
+00:10:47.449  RESOURCES    : GetResourceObject @"{536BF67B2052B869}material/metal.gamemat"
+00:10:47.449  RESOURCES (E): Wrong GUID/name for resource @"{536BF67B2052B869}material/metal.gamemat" in property "UBX_R187"
+00:10:47.448 RESOURCES    : MeshObjectLoad @"{5A6B5278D00A75F0}assets/R187/R187.xob"
+00:10:47.447  RESOURCES (E): Wrong GUID/name for resource @"{C6AF2A5BF28B0AA4}anims/p_fast_switch_out.anm" in property "Resource"
+00:10:47.447 ANIMATION    : Load Anim Set Instance @"{32965FEFBB738E5A}anims/workspaces/player/player_main.asi"
+00:10:47.375           WORLD     (E): Unknown keyword/data 'm_sRequiredTypeName' at offset 544(0x220)
+00:10:47.375           WORLD     (E): Unknown keyword/data 'm_sRequiredTypeName' at offset 268(0x10c)
+00:10:47.375          WORLD        : Entity prefab load @"{44FC3E59DFA001A4}Prefabs/Items/Core/ETool_base.et"
+00:10:47.375         RESOURCES    : GetResourceObject @"{44FC3E59DFA001A4}Prefabs/Items/Core/ETool_base.et"
+00:10:47.375        WORLD        : Entity prefab load @"{DC625458E7EA246D}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE_base.et"
+00:10:47.375       RESOURCES    : GetResourceObject @"{DC625458E7EA246D}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE_base.et"
+00:10:47.375      WORLD        : Entity prefab load @"{0619993AE6CDBF85}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE.et"
+00:10:47.375     RESOURCES    : GetResourceObject @"{0619993AE6CDBF85}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE.et"
+00:10:47.375    WORLD        : Entity prefab load @"{6E35D94130954509}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE_FreeRoamBuilding_Gadget.et"
+00:10:47.375   RESOURCES    : GetResourceObject @"{6E35D94130954509}Prefabs/Items/Equipment/Accessories/ETool_ALICE/ETool_ALICE_FreeRoamBuilding_Gadget.et"
+00:10:47.357       RESOURCES (E): Wrong GUID/name for resource @"{7E134FED6221D9A8}Particles/Weapon/Suppressor_Carbine.ptc" in property "m_sFadeoutParticleEffect"
+00:10:47.357       RESOURCES (E): Wrong GUID/name for resource @"{7E134FED6221D9A8}Particles/Weapon/Suppressor_Carbine.ptc" in property "m_sContinuousParticleEffect"
+00:10:47.357      WORLD        : Entity prefab load @"{C63227C0E70EA62E}Prefabs/Weapons/Rifles/M16/Rifle_M16A2_base.et"
+00:10:47.357     RESOURCES    : GetResourceObject @"{C63227C0E70EA62E}Prefabs/Weapons/Rifles/M16/Rifle_M16A2_base.et"
+00:10:47.357    WORLD        : Entity prefab load @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:47.357   RESOURCES    : GetResourceObject @"{3E413771E1834D2F}Prefabs/Weapons/Rifles/M16/Rifle_M16A2.et"
+00:10:47.357  WORLD        : Subscene load @"{853E92315D1D9EFE}worlds/Eden/Eden.ent"
+00:10:47.356 WORLD        : Entities load @"{49426B7EA583D064}Worlds/santainthemist.ent"
+00:10:47.278  WORLD        : WORLD        : Entities load @"{49426B7EA583D064}Worlds/santainthemist.ent"
+00:10:47.276 DEFAULT      : [SaveGameManager] Starting new playthrough nr.0 '' for mission '{5C2A91E04B7D7001}Missions/SantaInTheMist.conf'.
+00:10:47.176  ENGINE       : Game user settings config loaded
+00:10:47.176 PLATFORM     : GameProject user settings load from profile @"ReforgerGameSettings.conf"
+00:10:47.176 PLATFORM     : Save data from container 'sessions' have been loaded
+00:10:47.076 PLATFORM     : Save data from container 'settings' have been loaded
+00:10:47.074 ENGINE       : Game successfully created.
+00:10:47.053   BACKEND      : JSON is Valid
+00:10:47.053  BACKEND      : JSON Schema Validation:
+00:10:47.052  BACKEND      : Server config loaded.
+00:10:47.052 BACKEND      : Loading dedicated server config.
+00:10:47.034 INIT         : Creating game instance(ArmaReforgerScripted), version 1.9.0.42 built 2026-11-12 19:48:40 UTC.
+00:10:47.034 PROFILING    : Compiling Game scripts took: 2440.611000 ms
+00:10:46.990  SCRIPT       : Module: Game; loaded 6608x files; 12658x classes; used 30244K of static memory; defines: "PLATFORM_LINUX,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG,ACE_CORE,ACE_MEDICAL_CORE,ACE_FACEPAINT,ACE_MEDICAL_CIRCULATION,ACE_MEDICAL_BREATHING,ACE_MEDICAL_HITZONES,ACE_TACTICAL_PERISCOPE,ACE_RADIO,ACE_TACTICAL_LADDER,ACE_CAPTIVES,ACE_EXPLOSIVES,ACE_MAGREPACK,ACE_TRENCHES,ACE_FINGER,ACE_COMPASS,ACE_CHOPPING,ACE_CARRYING,ACE_BACKBLAST,CVON_COALITION_VON,CVON_RADIO_LISTEN,COALITION_LOBBY"; CRC32: 4bcb12fc
+00:10:46.839   RESOURCES (E): Failed to load
+00:10:46.839    ENGINE    (W): Can't load prefab Prefabs/Characters/Core/Character_Base.et
+00:10:46.839    WORLD     (E): Unknown class 'SCR_ChimeraCharacter' at offset 21(0x15)
+00:10:46.839   WORLD        : Entity prefab load @"{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et"
+00:10:46.839  RESOURCES    : GetResourceObject @"{37578B1666981FCE}Prefabs/Characters/Core/Character_Base.et"
+00:10:46.812  SCRIPT    (W): @"Scripts/Game/DataCollection/PlayerData/SCR_PlayerData.c,210": 'PlayerData' is obsolete
+00:10:46.729  SCRIPT    (W): @"Scripts/Game/UI/Menu/MainMenuUI.c,645": 'GetNotifyItem' is obsolete: Will be substitued by Notification Api.
+00:10:46.729  SCRIPT    (W): @"Scripts/Game/UI/Menu/MainMenuUI.c,643": 'GetNotifyCount' is obsolete: Will be substitued by Notification Api.
+00:10:46.672  SCRIPT    (W): @"Scripts/Game/Utilities/SCR_PlayerIdentityUtils.c,20": 'GetPlayerIdentityId' is obsolete
+00:10:46.669  SCRIPT    (W): @"Scripts/Game/DataCollection/SCR_DataCollectorComponent.c,483": 'GetOnlineWritePrivilege' is obsolete
+00:10:46.669  SCRIPT    (W): @"Scripts/Game/DataCollection/SCR_DataCollectorComponent.c,481": 'GetStorage' is obsolete
+00:10:46.514  SCRIPT    (W): @"Scripts/Game/UI/Backend/CareerBackend.c,201": 'RoomID' is obsolete
+00:10:46.514  SCRIPT    (W): @"Scripts/Game/UI/Backend/CareerBackend.c,197": 'GetDSSession' is obsolete
+00:10:46.514  SCRIPT    (W): @"Scripts/Game/UI/Backend/CareerBackend.c,162": 'RoomID' is obsolete
+00:10:46.514  SCRIPT    (W): @"Scripts/Game/UI/Backend/CareerBackend.c,159": 'GetDSSession' is obsolete
+00:10:46.491  SCRIPT    (W): @"Scripts/Game/Components/Magazines/SCR_MagazineComponent.c,134": Variable 'prefabPath' is not used
+00:10:46.354  SCRIPT    (W): @"Scripts/Game/Campaign/SCR_PlayerProfileManagerComponent.c,142": 'PlayerData' is obsolete
+00:10:46.312  SCRIPT    (W): @"Scripts/Game/Workshop/SCR_AddonManager.c,876": 'GetRefCount' is obsolete: Will be removed
+00:10:46.240  SCRIPT    (W): @"Scripts/Game/Config/SHS_M_SCR_BaseGameMode.c,91": 'FindId' is obsolete: Use Replication.FindItemId() instead.
+00:10:46.141  SCRIPT    (W): @"Scripts/Game/SHS_ShootingSeatManagerComponent.c,4912": 'FindId' is obsolete: Use Replication.FindItemId() instead.
+00:10:46.141  SCRIPT    (W): @"Scripts/Game/SHS_ShootingSeatManagerComponent.c,4903": 'FindId' is obsolete: Use Replication.FindItemId() instead.
+00:10:46.136  SCRIPT    (W): @"Scripts/Game/SHS_ShootingSeatManagerComponent.c,301": 'FindId' is obsolete: Use Replication.FindItemId() instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2542": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2542": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2542": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2528": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2528": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2528": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2515": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2515": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.946  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2515": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2362": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2362": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2362": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2105": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2105": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2105": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2068": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2068": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2068": 'SCR_JsonSaveContext' is obsolete: Use JsonSaveContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2065": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2065": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.945  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,2065": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1429": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1429": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1429": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1400": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1400": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.944  SCRIPT    (W): @"Scripts/Game/Vanilla Overrides/CVON_SCR_VONController.c,1400": 'SCR_JsonLoadContext' is obsolete: Use JsonLoadContext instead.
+00:10:45.880  SCRIPT    (W): @"Scripts/Game/Editor/Components/EditableEntity/SCR_EditableEntityComponent.c,788": 'GetPlayerPlatformId' is obsolete
+00:10:45.880  SCRIPT    (W): @"Scripts/Game/Editor/Components/EditableEntity/SCR_EditableEntityComponent.c,787": 'GetPlayerPlatformKind' is obsolete
+00:10:45.488  SCRIPT    (W): @"Scripts/Game/UserActions/Vehicle/WCS_PushVehicleUserAction.c,4": Pointer type 'Physics' can only be used with local variables
+00:10:45.488 SCRIPT       : Compiling Game scripts
+00:10:44.594  SCRIPT       : SCRIPT       : Compiling Game scripts
+00:10:44.594 PROFILING    : Compiling GameLib scripts took: 41.923000 ms
+00:10:44.593  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 700K of static memory; defines: "PLATFORM_LINUX,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+00:10:44.552  SCRIPT       : SCRIPT       : Compiling GameLib scripts
+00:10:44.552 PROFILING    : Loading StringTable took: 36.173000 ms
+00:10:44.516  INIT         : INIT         : Loading StringTable
+00:10:44.516 GUI          : Loading 'en_us' localization file.
+00:10:44.516 GUI          : Using default language (en_us)
+00:10:44.515  PHYSICS   (W): Multiple 'Physics Settings' are not supported. Using the first available settings.
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'VideoUserSettings' in configuration 'PS5'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'VideoUserSettings' in configuration 'PS4'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'VideoUserSettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'ResourceManagerUserSettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'PipelineUserSettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'GrassMaterialSettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'GraphicsQualitySettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'DisplayUserSettings' in configuration 'XBOX_SERIES'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'VideoUserSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'TerrainGenMaterialSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'PostprocessUserSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'PipelineUserSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'MaterialSystemUserSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'GrassMaterialSettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'GraphicsQualitySettings' in configuration 'XBOX_ONE'
+00:10:44.515  ENGINE    (E): Addon 'Santa' tries to modify non-moddable default settings module 'DisplayUserSettings' in configuration 'XBOX_ONE'
+00:10:44.514   RESOURCES (E): Wrong GUID/name for resource @"{A67E8112DED7DDAF}Language/AD247Winter_localization.st" in property "StringTableSource"
+00:10:44.514  INIT         : GameProject load project data @"/ars/arsa/repo//addons/WinterEveron_6A5518CA38D53144/addon.gproj"
+00:10:44.513   RESOURCES (E): Wrong GUID/name for resource @"{BD227EAC1A9A9322}Language/CVON_localization.st" in property "StringTableSource"
+00:10:44.513  INIT         : GameProject load project data @"/ars/arsa/repo//addons/CoalitionVON_6624E618B9058265/addon.gproj"
+00:10:44.513   RESOURCES (E): Wrong GUID/name for resource @"{2E272B1D21C4446A}Language/ACE_Carrying_localization.st" in property "StringTableSource"
+00:10:44.513  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACECarryingDev_65AD7C379CBD394D/dev.gproj"
+00:10:44.512   RESOURCES (E): Wrong GUID/name for resource @"{449B115472C3DAC9}Language/ACE_Chopping_localization.st" in property "StringTableSource"
+00:10:44.512  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEChoppingDev_65AD7BCC9F6B3B4E/dev.gproj"
+00:10:44.512   RESOURCES (E): Wrong GUID/name for resource @"{4345D373EA2906AA}Language/ACE_Finger_localization.st" in property "StringTableSource"
+00:10:44.512  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEFingerDev_65AD7D2E9866FA6E/dev.gproj"
+00:10:44.512   RESOURCES (E): Wrong GUID/name for resource @"{959D5DBC2DA78E19}Language/ACE_Trenches_localization.st" in property "StringTableSource"
+00:10:44.512  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACETrenchesDev_65AD7CE59E8DB349/dev.gproj"
+00:10:44.512   RESOURCES (E): Wrong GUID/name for resource @"{AB4674C708AC6E13}Language/ACE_Explosives_Localization.st" in property "StringTableSource"
+00:10:44.512  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEExplosivesDev_65AD7D1E9EEAFA53/dev.gproj"
+00:10:44.511   RESOURCES (E): Wrong GUID/name for resource @"{7DD20CE9F835645B}Language/ACE_Captives_localization.st" in property "StringTableSource"
+00:10:44.511  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACECaptivesDev_65AD7C249E4ECDFB/dev.gproj"
+00:10:44.511   RESOURCES (E): Wrong GUID/name for resource @"{82EA2E3394DB4584}Language/ACE_TacticalLadder_localization.st" in property "StringTableSource"
+00:10:44.511  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACETacticalLadderDev_65AD7CB89F219E38/dev.gproj"
+00:10:44.511   RESOURCES (E): Wrong GUID/name for resource @"{C4D719716B02B0B1}Language/ACE_Radio_language.st" in property "StringTableSource"
+00:10:44.511  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACERadioDev_65AD7C75826B46C6/dev.gproj"
+00:10:44.510   RESOURCES (E): Wrong GUID/name for resource @"{FD20CF2F69D7033E}Language/ACE_TacticalPeriscope_localization.st" in property "StringTableSource"
+00:10:44.510  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACETacticalPeriscopeDev_65AD7CD09CAEC4E2/dev.gproj"
+00:10:44.510   RESOURCES (E): Wrong GUID/name for resource @"{BE8A6751C19A49EC}Language/ACE_Overheating_localization.st" in property "StringTableSource"
+00:10:44.510  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEOverheatingDev_65B8EA178A3E94E3/dev.gproj"
+00:10:44.510   RESOURCES (E): Wrong GUID/name for resource @"{95AF98816BFC4873}Language/ACE_Weather_localization.st" in property "StringTableSource"
+00:10:44.510  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEWeatherDev_667B230F9505C8BA/dev.gproj"
+00:10:44.510   RESOURCES (E): Wrong GUID/name for resource @"{5A243CDE720B08D7}Language/ACE_Medical_Breathing_localization.st" in property "StringTableSource"
+00:10:44.510  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEMedicalBreathingDev_671F73D99978B4F2/dev.gproj"
+00:10:44.509   RESOURCES (E): Wrong GUID/name for resource @"{0780D43A82968920}Language/ACE_Medical_Circulation_localization.st" in property "StringTableSource"
+00:10:44.509  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEMedicalCirculationDev_65AD7D4F994EA327/dev.gproj"
+00:10:44.509   RESOURCES (E): Wrong GUID/name for resource @"{6B0176644119893B}Languages/ACE_Facepaint_Localisation_01.st" in property "StringTableSource"
+00:10:44.509  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEFacepaintDev_68EAA4B96976D557/dev.gproj"
+00:10:44.509   RESOURCES (E): Wrong GUID/name for resource @"{B8CB0ED6EE7E75B6}Language/ACE_Scopes_localization.st" in property "StringTableSource"
+00:10:44.509  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEScopesDev_68FC0EDE9F677A3C/dev.gproj"
+00:10:44.509   RESOURCES (E): Wrong GUID/name for resource @"{DA71C3C62240FAC9}Language/ACE_Ballistics_localization.st" in property "StringTableSource"
+00:10:44.509  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEBallisticsDev_68F77A54920B80AF/dev.gproj"
+00:10:44.508   RESOURCES (E): Wrong GUID/name for resource @"{D393C26C894B1404}Language/ACE_Medical_Core_localization.st" in property "StringTableSource"
+00:10:44.508  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACEMedicalCoreDev_6586079789278413/dev.gproj"
+00:10:44.508   RESOURCES (E): Wrong GUID/name for resource @"{DE0B68C7B4B0E89C}Language/ACE_localization.st" in property "StringTableSource"
+00:10:44.508  INIT         : GameProject load project data @"/ars/arsa/repo//addons/ACECoreDev_65AD7D0D9941A380/dev.gproj"
+00:10:44.508 ENGINE       : GameProject load
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/SantaintheMist_8F4F48B7EB1B28C7/SantaInTheMist.gproj' guid: '8F4F48B7EB1B28C7'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/AmbientCivilians_68D8F6DC0619FF94/addon.gproj' guid: '68D8F6DC0619FF94'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/Santa_D08CE6B99BAF2026/addon.gproj' guid: 'D08CE6B99BAF2026'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/WoolenGlovesVariants_6A70B02BE6B548A2/addon.gproj' guid: '6A70B02BE6B548A2'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ClassicTracksuits_6A5CC0D2C8237AD7/addon.gproj' guid: '6A5CC0D2C8237AD7'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/WinterEveron_6A5518CA38D53144/addon.gproj' guid: '6A5518CA38D53144'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/FingerlessLeatherGloves_69510D60CD88D7E2/addon.gproj' guid: '69510D60CD88D7E2'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasAssetPack_672295EAC56DE2AE/addon.gproj' guid: '672295EAC56DE2AE'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasHat_66EB571E8E689928/addon.gproj' guid: '66EB571E8E689928'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasTrees_5B188C9C9BFEA1D0/addon.gproj' guid: '5B188C9C9BFEA1D0'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasElfClothing_1717A4EC606B4A34/addon.gproj' guid: '1717A4EC606B4A34'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/COALITIONLobby_69EA43E490A50DBE/addon.gproj' guid: '69EA43E490A50DBE'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/WCS_FlipPush_612851D73DF01668/addon.gproj' guid: '612851D73DF01668'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ForceGrassAMPDistantShadows_64A436A4FC556FD9/addon.gproj' guid: '64A436A4FC556FD9'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/NoWeaponDropUnconscious_60612C225328522E/addon.gproj' guid: '60612C225328522E'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/Shrapnel2.1_59BA048FA618471A/addon.gproj' guid: '59BA048FA618471A'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/SHSFly_Drive-by-Dev_698B2BDEB6268D21/addon.gproj' guid: '698B2BDEB6268D21'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ArmaTerrainCore_60B524F7A5AE96A8/addon.gproj' guid: '60B524F7A5AE96A8'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/CoalitionVON_6624E618B9058265/addon.gproj' guid: '6624E618B9058265'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/SquadLeadMapMarker_69293E0F6C1F04F2/addon.gproj' guid: '69293E0F6C1F04F2'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEBackblastDev_65AD7C139EB4C1A1/dev.gproj' guid: '65AD7C139EB4C1A1'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACECarryingDev_65AD7C379CBD394D/dev.gproj' guid: '65AD7C379CBD394D'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEChoppingDev_65AD7BCC9F6B3B4E/dev.gproj' guid: '65AD7BCC9F6B3B4E'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACECompassDev_65AD7CF69FAF1FDD/dev.gproj' guid: '65AD7CF69FAF1FDD'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFingerDev_65AD7D2E9866FA6E/dev.gproj' guid: '65AD7D2E9866FA6E'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACETrenchesDev_65AD7CE59E8DB349/dev.gproj' guid: '65AD7CE59E8DB349'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMagazineRepackDev_65AD7D4099944EBD/dev.gproj' guid: '65AD7D4099944EBD'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEExplosivesDev_65AD7D1E9EEAFA53/dev.gproj' guid: '65AD7D1E9EEAFA53'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACECaptivesDev_65AD7C249E4ECDFB/dev.gproj' guid: '65AD7C249E4ECDFB'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalLadderDev_65AD7CB89F219E38/dev.gproj' guid: '65AD7CB89F219E38'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACERadioDev_65AD7C75826B46C6/dev.gproj' guid: '65AD7C75826B46C6'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalPeriscopeDev_65AD7CD09CAEC4E2/dev.gproj' guid: '65AD7CD09CAEC4E2'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalHitzonesDev_65B343F799FB521B/dev.gproj' guid: '65B343F799FB521B'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEOverheatingDev_65B8EA178A3E94E3/dev.gproj' guid: '65B8EA178A3E94E3'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACECook-OffDev_664AFDC993C9CE1A/dev.gproj' guid: '664AFDC993C9CE1A'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEWeatherDev_667B230F9505C8BA/dev.gproj' guid: '667B230F9505C8BA'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalBreathingDev_671F73D99978B4F2/dev.gproj' guid: '671F73D99978B4F2'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalCirculationDev_65AD7D4F994EA327/dev.gproj' guid: '65AD7D4F994EA327'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFacepaintDev_68EAA4B96976D557/dev.gproj' guid: '68EAA4B96976D557'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEScopesDev_68FC0EDE9F677A3C/dev.gproj' guid: '68FC0EDE9F677A3C'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEBallisticsDev_68F77A54920B80AF/dev.gproj' guid: '68F77A54920B80AF'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalAIDev_6A1AF6DD9938A580/dev.gproj' guid: '6A1AF6DD9938A580'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalCoreDev_6586079789278413/dev.gproj' guid: '6586079789278413'
+00:10:44.507   ENGINE       : gproj: '/ars/arsa/repo//addons/ACECoreDev_65AD7D0D9941A380/dev.gproj' guid: '65AD7D0D9941A380'
+00:10:44.507   ENGINE       : gproj: './addons/rally/RallyDLC.gproj' guid: '6566A2D70498DA6B'
+00:10:44.507   ENGINE       : gproj: './addons/data/ArmaReforger.gproj' guid: '58D0FB3206B6F859'
+00:10:44.507   ENGINE       : gproj: './addons/core/core.gproj' guid: '5614BBCCBB55ED1C'
+00:10:44.507  ENGINE       : Loaded addons:
+00:10:44.507 ENGINE       : GameProject load
+00:10:44.319 RESOURCES    : ResourceDB: loading cache (id=48 name=logs path=/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/logs/logs_2026-12-13_00-10-33/resourceDatabase.rdb)
+00:10:44.319 RESOURCES    : ResourceDB: loading cache (id=47 name=profile path=/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/profile/resourceDatabase.rdb)
+00:10:44.318 RESOURCES    : ResourceDB: loading cache (id=46 name=core path=./addons/core/resourceDatabase.rdb)
+00:10:44.167 RESOURCES    : ResourceDB: loading cache (id=45 name=ArmaReforger path=./addons/data/resourceDatabase.rdb)
+00:10:44.162 RESOURCES    : ResourceDB: loading cache (id=44 name=RallyDLC path=./addons/rally/resourceDatabase.rdb)
+00:10:44.161 RESOURCES    : ResourceDB: loading cache (id=43 name=ACE_Core_Dev path=/ars/arsa/repo//addons/ACECoreDev_65AD7D0D9941A380/resourceDatabase.rdb)
+00:10:44.161 RESOURCES    : ResourceDB: loading cache (id=42 name=ACE_Medical_Core_Dev path=/ars/arsa/repo//addons/ACEMedicalCoreDev_6586079789278413/resourceDatabase.rdb)
+00:10:44.161 RESOURCES    : ResourceDB: loading cache (id=41 name=ACE_Medical_AI_Dev path=/ars/arsa/repo//addons/ACEMedicalAIDev_6A1AF6DD9938A580/resourceDatabase.rdb)
+00:10:44.161 RESOURCES    : ResourceDB: loading cache (id=40 name=ACE_Ballistics_Dev path=/ars/arsa/repo//addons/ACEBallisticsDev_68F77A54920B80AF/resourceDatabase.rdb)
+00:10:44.161 RESOURCES    : ResourceDB: loading cache (id=39 name=ACE_Scopes_Dev path=/ars/arsa/repo//addons/ACEScopesDev_68FC0EDE9F677A3C/resourceDatabase.rdb)
+00:10:44.160 RESOURCES    : ResourceDB: loading cache (id=38 name=ACE_Facepaint_Dev path=/ars/arsa/repo//addons/ACEFacepaintDev_68EAA4B96976D557/resourceDatabase.rdb)
+00:10:44.160 RESOURCES    : ResourceDB: loading cache (id=37 name=ACE_Medical_Circulation_Dev path=/ars/arsa/repo//addons/ACEMedicalCirculationDev_65AD7D4F994EA327/resourceDatabase.rdb)
+00:10:44.160 RESOURCES    : ResourceDB: loading cache (id=36 name=ACE_Medical_Breathing_Dev path=/ars/arsa/repo//addons/ACEMedicalBreathingDev_671F73D99978B4F2/resourceDatabase.rdb)
+00:10:44.160 RESOURCES    : ResourceDB: loading cache (id=35 name=ACE_Weather_Dev path=/ars/arsa/repo//addons/ACEWeatherDev_667B230F9505C8BA/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=34 name=ACE_CookOff_Dev path=/ars/arsa/repo//addons/ACECook-OffDev_664AFDC993C9CE1A/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=33 name=ACE_Overheating_Dev path=/ars/arsa/repo//addons/ACEOverheatingDev_65B8EA178A3E94E3/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=32 name=ACE_Medical_Hitzones_Dev path=/ars/arsa/repo//addons/ACEMedicalHitzonesDev_65B343F799FB521B/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=31 name=ACE_TacticalPeriscope_Dev path=/ars/arsa/repo//addons/ACETacticalPeriscopeDev_65AD7CD09CAEC4E2/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=30 name=ACE_Radio_Dev path=/ars/arsa/repo//addons/ACERadioDev_65AD7C75826B46C6/resourceDatabase.rdb)
+00:10:44.159 RESOURCES    : ResourceDB: loading cache (id=29 name=ACE_TacticalLadder_Dev path=/ars/arsa/repo//addons/ACETacticalLadderDev_65AD7CB89F219E38/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=28 name=ACE_Captives_Dev path=/ars/arsa/repo//addons/ACECaptivesDev_65AD7C249E4ECDFB/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=27 name=ACE_Explosives_Dev path=/ars/arsa/repo//addons/ACEExplosivesDev_65AD7D1E9EEAFA53/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=26 name=ACE_MagRepack_Dev path=/ars/arsa/repo//addons/ACEMagazineRepackDev_65AD7D4099944EBD/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=25 name=ACE_Trenches_Dev path=/ars/arsa/repo//addons/ACETrenchesDev_65AD7CE59E8DB349/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=24 name=ACE_Finger_Dev path=/ars/arsa/repo//addons/ACEFingerDev_65AD7D2E9866FA6E/resourceDatabase.rdb)
+00:10:44.158 RESOURCES    : ResourceDB: loading cache (id=23 name=ACE_Compass_Dev path=/ars/arsa/repo//addons/ACECompassDev_65AD7CF69FAF1FDD/resourceDatabase.rdb)
+00:10:44.157 RESOURCES    : ResourceDB: loading cache (id=22 name=ACE_Chopping_Dev path=/ars/arsa/repo//addons/ACEChoppingDev_65AD7BCC9F6B3B4E/resourceDatabase.rdb)
+00:10:44.157 RESOURCES    : ResourceDB: loading cache (id=21 name=ACE_Carrying_Dev path=/ars/arsa/repo//addons/ACECarryingDev_65AD7C379CBD394D/resourceDatabase.rdb)
+00:10:44.157 RESOURCES    : ResourceDB: loading cache (id=20 name=ACE_Backblast_Dev path=/ars/arsa/repo//addons/ACEBackblastDev_65AD7C139EB4C1A1/resourceDatabase.rdb)
+00:10:44.157 RESOURCES    : ResourceDB: loading cache (id=19 name=WhereIOnSquadLead path=/ars/arsa/repo//addons/SquadLeadMapMarker_69293E0F6C1F04F2/resourceDatabase.rdb)
+00:10:44.157 RESOURCES    : ResourceDB: loading cache (id=18 name=CoalitionVON path=/ars/arsa/repo//addons/CoalitionVON_6624E618B9058265/resourceDatabase.rdb)
+00:10:44.154 RESOURCES    : ResourceDB: loading cache (id=17 name=ArmaTerrainCore path=/ars/arsa/repo//addons/ArmaTerrainCore_60B524F7A5AE96A8/resourceDatabase.rdb)
+00:10:44.154 RESOURCES    : ResourceDB: loading cache (id=16 name=SHSDriveBy path=/ars/arsa/repo//addons/SHSFly_Drive-by-Dev_698B2BDEB6268D21/resourceDatabase.rdb)
+00:10:44.153 RESOURCES    : ResourceDB: loading cache (id=15 name=Shrapnel path=/ars/arsa/repo//addons/Shrapnel2.1_59BA048FA618471A/resourceDatabase.rdb)
+00:10:44.153 RESOURCES    : ResourceDB: loading cache (id=14 name=MaehNoWeapDropUnCon path=/ars/arsa/repo//addons/NoWeaponDropUnconscious_60612C225328522E/resourceDatabase.rdb)
+00:10:44.153 RESOURCES    : ResourceDB: loading cache (id=13 name=ForceGrassAndDistantShadows path=/ars/arsa/repo//addons/ForceGrassAMPDistantShadows_64A436A4FC556FD9/resourceDatabase.rdb)
+00:10:44.153 RESOURCES    : ResourceDB: loading cache (id=12 name=WCSFlipPush path=/ars/arsa/repo//addons/WCS_FlipPush_612851D73DF01668/resourceDatabase.rdb)
+00:10:44.152 RESOURCES    : ResourceDB: loading cache (id=11 name=COALITIONLobby path=/ars/arsa/repo//addons/COALITIONLobby_69EA43E490A50DBE/resourceDatabase.rdb)
+00:10:44.152 RESOURCES    : ResourceDB: loading cache (id=10 name=EveronElfClothing path=/ars/arsa/repo//addons/ChristmasElfClothing_1717A4EC606B4A34/resourceDatabase.rdb)
+00:10:44.152 RESOURCES    : ResourceDB: loading cache (id=9 name=ChristmasTrees path=/ars/arsa/repo//addons/ChristmasTrees_5B188C9C9BFEA1D0/resourceDatabase.rdb)
+00:10:44.152 RESOURCES    : ResourceDB: loading cache (id=8 name=ChristmasHat path=/ars/arsa/repo//addons/ChristmasHat_66EB571E8E689928/resourceDatabase.rdb)
+00:10:44.151 RESOURCES    : ResourceDB: loading cache (id=7 name=BIChristmasAssetPack2025 path=/ars/arsa/repo//addons/ChristmasAssetPack_672295EAC56DE2AE/resourceDatabase.rdb)
+00:10:44.151 RESOURCES    : ResourceDB: loading cache (id=6 name=Fingerlessleathergloves path=/ars/arsa/repo//addons/FingerlessLeatherGloves_69510D60CD88D7E2/resourceDatabase.rdb)
+00:10:44.149 RESOURCES    : ResourceDB: loading cache (id=5 name=WinterEveron path=/ars/arsa/repo//addons/WinterEveron_6A5518CA38D53144/resourceDatabase.rdb)
+00:10:44.149 RESOURCES    : ResourceDB: loading cache (id=4 name=ClassicTracksuits path=/ars/arsa/repo//addons/ClassicTracksuits_6A5CC0D2C8237AD7/resourceDatabase.rdb)
+00:10:44.149 RESOURCES    : ResourceDB: loading cache (id=3 name=WoolenGlovesVariants path=/ars/arsa/repo//addons/WoolenGlovesVariants_6A70B02BE6B548A2/resourceDatabase.rdb)
+00:10:44.148 RESOURCES    : ResourceDB: loading cache (id=2 name=Santa path=/ars/arsa/repo//addons/Santa_D08CE6B99BAF2026/resourceDatabase.rdb)
+00:10:44.148 RESOURCES    : ResourceDB: loading cache (id=1 name=AmbientCivilians path=/ars/arsa/repo//addons/AmbientCivilians_68D8F6DC0619FF94/resourceDatabase.rdb)
+00:10:44.148 RESOURCES    : ResourceDB: loading cache (id=0 name=SantaInTheMist path=/ars/arsa/repo//addons/SantaintheMist_8F4F48B7EB1B28C7/resourceDatabase.rdb)
+00:10:44.147 ENGINE       : FileSystem: Adding package './addons/core/' (pak count: 1) to filesystem under name core
+00:10:44.146 ENGINE       : FileSystem: Adding package './addons/data/' (pak count: 6) to filesystem under name ArmaReforger
+00:10:44.006 ENGINE       : FileSystem: Adding package './addons/rally/' (pak count: 1) to filesystem under name RallyDLC
+00:10:43.990 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACECoreDev_65AD7D0D9941A380/' (pak count: 1) to filesystem under name ACE_Core_Dev
+00:10:43.989 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMedicalCoreDev_6586079789278413/' (pak count: 1) to filesystem under name ACE_Medical_Core_Dev
+00:10:43.989 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMedicalAIDev_6A1AF6DD9938A580/' (pak count: 1) to filesystem under name ACE_Medical_AI_Dev
+00:10:43.989 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEBallisticsDev_68F77A54920B80AF/' (pak count: 1) to filesystem under name ACE_Ballistics_Dev
+00:10:43.988 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEScopesDev_68FC0EDE9F677A3C/' (pak count: 1) to filesystem under name ACE_Scopes_Dev
+00:10:43.988 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEFacepaintDev_68EAA4B96976D557/' (pak count: 1) to filesystem under name ACE_Facepaint_Dev
+00:10:43.988 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMedicalCirculationDev_65AD7D4F994EA327/' (pak count: 1) to filesystem under name ACE_Medical_Circulation_Dev
+00:10:43.988 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMedicalBreathingDev_671F73D99978B4F2/' (pak count: 1) to filesystem under name ACE_Medical_Breathing_Dev
+00:10:43.987 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEWeatherDev_667B230F9505C8BA/' (pak count: 1) to filesystem under name ACE_Weather_Dev
+00:10:43.987 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACECook-OffDev_664AFDC993C9CE1A/' (pak count: 1) to filesystem under name ACE_CookOff_Dev
+00:10:43.987 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEOverheatingDev_65B8EA178A3E94E3/' (pak count: 1) to filesystem under name ACE_Overheating_Dev
+00:10:43.987 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMedicalHitzonesDev_65B343F799FB521B/' (pak count: 1) to filesystem under name ACE_Medical_Hitzones_Dev
+00:10:43.987 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACETacticalPeriscopeDev_65AD7CD09CAEC4E2/' (pak count: 1) to filesystem under name ACE_TacticalPeriscope_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACERadioDev_65AD7C75826B46C6/' (pak count: 1) to filesystem under name ACE_Radio_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACETacticalLadderDev_65AD7CB89F219E38/' (pak count: 1) to filesystem under name ACE_TacticalLadder_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACECaptivesDev_65AD7C249E4ECDFB/' (pak count: 1) to filesystem under name ACE_Captives_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEExplosivesDev_65AD7D1E9EEAFA53/' (pak count: 1) to filesystem under name ACE_Explosives_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEMagazineRepackDev_65AD7D4099944EBD/' (pak count: 1) to filesystem under name ACE_MagRepack_Dev
+00:10:43.986 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACETrenchesDev_65AD7CE59E8DB349/' (pak count: 1) to filesystem under name ACE_Trenches_Dev
+00:10:43.985 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEFingerDev_65AD7D2E9866FA6E/' (pak count: 1) to filesystem under name ACE_Finger_Dev
+00:10:43.985 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACECompassDev_65AD7CF69FAF1FDD/' (pak count: 1) to filesystem under name ACE_Compass_Dev
+00:10:43.985 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEChoppingDev_65AD7BCC9F6B3B4E/' (pak count: 1) to filesystem under name ACE_Chopping_Dev
+00:10:43.985 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACECarryingDev_65AD7C379CBD394D/' (pak count: 1) to filesystem under name ACE_Carrying_Dev
+00:10:43.984 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ACEBackblastDev_65AD7C139EB4C1A1/' (pak count: 1) to filesystem under name ACE_Backblast_Dev
+00:10:43.984 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/SquadLeadMapMarker_69293E0F6C1F04F2/' (pak count: 1) to filesystem under name WhereIOnSquadLead
+00:10:43.984 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/CoalitionVON_6624E618B9058265/' (pak count: 1) to filesystem under name CoalitionVON
+00:10:43.984 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ArmaTerrainCore_60B524F7A5AE96A8/' (pak count: 1) to filesystem under name ArmaTerrainCore
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/SHSFly_Drive-by-Dev_698B2BDEB6268D21/' (pak count: 1) to filesystem under name SHSDriveBy
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/Shrapnel2.1_59BA048FA618471A/' (pak count: 1) to filesystem under name Shrapnel
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/NoWeaponDropUnconscious_60612C225328522E/' (pak count: 1) to filesystem under name MaehNoWeapDropUnCon
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ForceGrassAMPDistantShadows_64A436A4FC556FD9/' (pak count: 1) to filesystem under name ForceGrassAndDistantShadows
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/WCS_FlipPush_612851D73DF01668/' (pak count: 1) to filesystem under name WCSFlipPush
+00:10:43.982 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/COALITIONLobby_69EA43E490A50DBE/' (pak count: 1) to filesystem under name COALITIONLobby
+00:10:43.981 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ChristmasElfClothing_1717A4EC606B4A34/' (pak count: 1) to filesystem under name EveronElfClothing
+00:10:43.981 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ChristmasTrees_5B188C9C9BFEA1D0/' (pak count: 1) to filesystem under name ChristmasTrees
+00:10:43.981 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ChristmasHat_66EB571E8E689928/' (pak count: 1) to filesystem under name ChristmasHat
+00:10:43.980 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ChristmasAssetPack_672295EAC56DE2AE/' (pak count: 1) to filesystem under name BIChristmasAssetPack2025
+00:10:43.980 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/FingerlessLeatherGloves_69510D60CD88D7E2/' (pak count: 1) to filesystem under name Fingerlessleathergloves
+00:10:43.980 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/WinterEveron_6A5518CA38D53144/' (pak count: 1) to filesystem under name WinterEveron
+00:10:43.978 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/ClassicTracksuits_6A5CC0D2C8237AD7/' (pak count: 1) to filesystem under name ClassicTracksuits
+00:10:43.978 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/WoolenGlovesVariants_6A70B02BE6B548A2/' (pak count: 1) to filesystem under name WoolenGlovesVariants
+00:10:43.977 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/Santa_D08CE6B99BAF2026/' (pak count: 1) to filesystem under name Santa
+00:10:43.977 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/AmbientCivilians_68D8F6DC0619FF94/' (pak count: 1) to filesystem under name AmbientCivilians
+00:10:43.977 ENGINE       : FileSystem: Adding package '/ars/arsa/repo//addons/SantaintheMist_8F4F48B7EB1B28C7/' (pak count: 1) to filesystem under name SantaInTheMist
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ALHadra_68957914EA45BA6C/addon.gproj' guid: '68957914EA45BA6C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEChoppingDev_65AD7BCC9F6B3B4E/dev.gproj' guid: '65AD7BCC9F6B3B4E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/MushroomRift_0751D781B4F6F9BB/FungalColossus.gproj' guid: '0751D781B4F6F9BB' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEScopesDev_68FC0EDE9F677A3C/dev.gproj' guid: '68FC0EDE9F677A3C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalPeriscopeDev_65AD7CD09CAEC4E2/dev.gproj' guid: '65AD7CD09CAEC4E2' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CIEProps_62EB4D903D542287/addon.gproj' guid: '62EB4D903D542287' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Integrity-BM-21Grad_68DA62B40A976334/addon.gproj' guid: '68DA62B40A976334' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/GMTrenches_666947D8218E3B3F/addon.gproj' guid: '666947D8218E3B3F' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEAllinOne_60C4E0B49618CC62/addon.gproj' guid: '60C4E0B49618CC62' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/GMNVG_69B206EAC908B3A4/addon.gproj' guid: '69B206EAC908B3A4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Ruha_653CB36244ADBE0F/addon.gproj' guid: '653CB36244ADBE0F' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ShootHouse-MODULAR_616313E2836844FF/addon.gproj' guid: '616313E2836844FF' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/2HGZ-AutoArsenal_69BB770D6E49A3CF/addon.gproj' guid: '69BB770D6E49A3CF' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ZeliksCharacter_5D0551624969C92E/ZEL_Character.gproj' guid: '5D0551624969C92E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ArmaTerrainCore_60B524F7A5AE96A8/addon.gproj' guid: '60B524F7A5AE96A8' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BotNames-GameMaster_107A454EED6F9354/addon.gproj' guid: '107A454EED6F9354' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/AmbientCivilians_68D8F6DC0619FF94/addon.gproj' guid: '68D8F6DC0619FF94' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMagazineRepackDev_65AD7D4099944EBD/dev.gproj' guid: '65AD7D4099944EBD' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WinterEveron_6A5518CA38D53144/addon.gproj' guid: '6A5518CA38D53144' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BundeswehrMod_59673B087BFF710C/addon.gproj' guid: '59673B087BFF710C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFacepaint_68EAA4976497C46A/addon.gproj' guid: '68EAA4976497C46A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEWeatherDev_667B230F9505C8BA/dev.gproj' guid: '667B230F9505C8BA' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ATGM_6A4545CCB3516E86/addon.gproj' guid: '6A4545CCB3516E86' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEExplosives_61B7763A8AEB53B7/addon.gproj' guid: '61B7763A8AEB53B7' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RHS-ContentPack02_BADC0DEDABBEDA5E/addon.gproj' guid: 'BADC0DEDABBEDA5E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/GRAD_Cam_697354181B090387/addon.gproj' guid: '697354181B090387' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/KunarProvince_5C9691EA7FD7A79F/addon.gproj' guid: '5C9691EA7FD7A79F' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WaroftheWorldsSFX_6A1D3E1868B0A79B/addon.gproj' guid: '6A1D3E1868B0A79B' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/TraceVehCore_632F64CB7D65D1FC/addon.gproj' guid: '632F64CB7D65D1FC' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ThermalProfileFix_6A2D225741ADFDB4/addon.gproj' guid: '6A2D225741ADFDB4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEChopping_5EB744C5F42E0800/addon.gproj' guid: '5EB744C5F42E0800' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/UnlimitedGMBudgetByCryneX_6A2ACE0A596BB7B8/addon.gproj' guid: '6A2ACE0A596BB7B8' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SF-Fpv_6A3ABC0D1437D7AA/addon.gproj' guid: '6A3ABC0D1437D7AA' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RayziUtils_6632F94B46173164/addon.gproj' guid: '6632F94B46173164' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Motorbike_61B84088181A8FA4/addon.gproj' guid: '61B84088181A8FA4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECompassDev_65AD7CF69FAF1FDD/dev.gproj' guid: '65AD7CF69FAF1FDD' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/XM8_XL8_61E30D12C6CF9174/addon.gproj' guid: '61E30D12C6CF9174' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETrenchesDev_65AD7CE59E8DB349/dev.gproj' guid: '65AD7CE59E8DB349' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/IntegrityScriptSystem_69231459DC470DF9/addon.gproj' guid: '69231459DC470DF9' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Endgame_6AD3266E1A154C66/addon.gproj' guid: '6AD3266E1A154C66' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/VampireUAVAMPFPVdrones_65B007413A813417/addon.gproj' guid: '65B007413A813417' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Santa_D08CE6B99BAF2026/addon.gproj' guid: 'D08CE6B99BAF2026' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/UlupsAssets_68D6FA70573ED4FE/addon.gproj' guid: '68D6FA70573ED4FE' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RHS-StatusQuo_595F2BF2F44836FB/addon.gproj' guid: '595F2BF2F44836FB' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalLadderDev_65AD7CB89F219E38/dev.gproj' guid: '65AD7CB89F219E38' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/EoH-AmbientParticles_69092575B69619CA/addon.gproj' guid: '69092575B69619CA' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersLivonian_65FB5234B4A8E20B/addon.gproj' guid: '65FB5234B4A8E20B' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/AttachmentFramework_645F08FA9E7CDEDE/addon.gproj' guid: '645F08FA9E7CDEDE' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalDEVNoInstantDeath_6A3D04E9980DED91/addon.gproj' guid: '6A3D04E9980DED91' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CIET72B_6618D00B1C61A18A/addon.gproj' guid: '6618D00B1C61A18A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SquadLeadMapMarker_69293E0F6C1F04F2/addon.gproj' guid: '69293E0F6C1F04F2' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasElfClothing_1717A4EC606B4A34/addon.gproj' guid: '1717A4EC606B4A34' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BarrettM107A1_6518DE54280F22C2/addon.gproj' guid: '6518DE54280F22C2' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CIETrackedCore_68CD35053063C6D5/addon.gproj' guid: '68CD35053063C6D5' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/MiddleEastInsurgents_64CEC8E005828E5D/addon.gproj' guid: '64CEC8E005828E5D' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/JTFBronzeProps_434DB1DB3BF700C4/addon.gproj' guid: '434DB1DB3BF700C4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/MilsimCreatorFramework-Intel_6A50E40BA3B94B03/addon.gproj' guid: '6A50E40BA3B94B03' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/OSP-BM21_697F5B059D33BABA/addon.gproj' guid: '697F5B059D33BABA' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/InsurgencyAdvanced_78926100260C48E5/addon.gproj' guid: '78926100260C48E5' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACERadioDev_65AD7C75826B46C6/dev.gproj' guid: '65AD7C75826B46C6' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/HORRORPROPS-ByCaraDoCafe_64D6B51E4CA6CF65/addon.gproj' guid: '64D6B51E4CA6CF65' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECore_60C4CE4888FF4621/addon.gproj' guid: '60C4CE4888FF4621' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SKYFIREMODERNWARFARE_C794A798BB739321/TochkaU_Development.gproj' guid: 'C794A798BB739321' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CDFEditableGMIntel_6A0E08DE7C033041/addon.gproj' guid: '6A0E08DE7C033041' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/COALITIONSquadInterface_5B0D1E4380971EBD/addon.gproj' guid: '5B0D1E4380971EBD' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/NestedAttachments-Core_6A3CCEC67529CE12/addon.gproj' guid: '6A3CCEC67529CE12' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/UFOAnomaliesAMPEncounters_C30FAEF532EDA2D0/addon.gproj' guid: 'C30FAEF532EDA2D0' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/JASPER_GMC_69A81357BE644584/addon.gproj' guid: '69A81357BE644584' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ProjectOutbreakZombies_F1D4B9B5245B36ED/ProjectOutbreak.gproj' guid: 'F1D4B9B5245B36ED' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ProjectOutbreakVariety_384E32C2A832444E/ProjectOutbreakVariety.gproj' guid: '384E32C2A832444E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersAll_62AB03B09CC4344F/addon.gproj' guid: '62AB03B09CC4344F' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/EoHGameMasterEffects_69EAB31DA05D8713/addon.gproj' guid: '69EAB31DA05D8713' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECarryingDev_65AD7C379CBD394D/dev.gproj' guid: '65AD7C379CBD394D' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ProjectOutbreakInfection_7B763100BAFA1F9A/ProjectOutbreakInfection.gproj' guid: '7B763100BAFA1F9A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BCBelleauWood_6A3CDEF957B7458C/addon.gproj' guid: '6A3CDEF957B7458C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CongosDynamicLights_6A273E0A8061B51B/addon.gproj' guid: '6A273E0A8061B51B' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RealisticCombatDrones_65AD60E204191D37/addon.gproj' guid: '65AD60E204191D37' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/T-72MainBattleTank_5E0AB16BEB16D6A4/addon.gproj' guid: '5E0AB16BEB16D6A4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/DeadGlenwood_688239728B763003/addon.gproj' guid: '688239728B763003' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BelleauWood_629EDC37CDE3AD35/addon.gproj' guid: '629EDC37CDE3AD35' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/MilsimCreatorFramework-AI_6A50E40BA3B94B06/addon.gproj' guid: '6A50E40BA3B94B06' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WCS_Mi-24V_628933A0D3A0D700/addon.gproj' guid: '628933A0D3A0D700' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/GMCopyPaste_6AE154B835197EE7/addon.gproj' guid: '6AE154B835197EE7' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WCS_Armaments_629B2BA37EFFD577/addon.gproj' guid: '629B2BA37EFFD577' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/OPRBM-21Grad_69E249CBB2FA3E10/addon.gproj' guid: '69E249CBB2FA3E10' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEBackblast_60E573C9B04CC408/addon.gproj' guid: '60E573C9B04CC408' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CreatureMeleeAI_4FD4A1BD550793F4/CreatureMeleeAI.gproj' guid: '4FD4A1BD550793F4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BMP-1IFV_5E524E4FEECCA92B/addon.gproj' guid: '5E524E4FEECCA92B' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CRXEnfusionA.I._5F268647F8A1A1F4/addon.gproj' guid: '5F268647F8A1A1F4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WCS_Suppression_685EDA5A6ACD53C5/addon.gproj' guid: '685EDA5A6ACD53C5' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ForceGrassAMPDistantShadows_64A436A4FC556FD9/addon.gproj' guid: '64A436A4FC556FD9' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECompass_60C53A9372ED3964/addon.gproj' guid: '60C53A9372ED3964' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/BreachableDoors_646B350F36C6D3E4/addon.gproj' guid: '646B350F36C6D3E4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasAssetPack_672295EAC56DE2AE/addon.gproj' guid: '672295EAC56DE2AE' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalPeriscope_62F802951CC8A37E/addon.gproj' guid: '62F802951CC8A37E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CIE_Thermal_68F8A813D7EF1E30/addon.gproj' guid: '68F8A813D7EF1E30' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/FPVUltraRealism_46505655524D3031/addon.gproj' guid: '46505655524D3031' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/GMAxisPlacement_27B99420DC33D91A/addon.gproj' guid: '27B99420DC33D91A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/InsurgencyReforged_E55A9FA78E5FCFE4/InsurgencyReforged.gproj' guid: 'E55A9FA78E5FCFE4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalAIDev_6A1AF6DD9938A580/dev.gproj' guid: '6A1AF6DD9938A580' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ARGH_Fauna_6A9AAD0C3019E083/addon.gproj' guid: '6A9AAD0C3019E083' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECaptivesDev_65AD7C249E4ECDFB/dev.gproj' guid: '65AD7C249E4ECDFB' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SantaintheMist_8F4F48B7EB1B28C7/SantaInTheMist.gproj' guid: '8F4F48B7EB1B28C7' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/NoWeaponDropUnconscious_60612C225328522E/addon.gproj' guid: '60612C225328522E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/UFOAgentsMisc_5D70A4B2B564E303/addon.gproj' guid: '5D70A4B2B564E303' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SpaceCore_5E389BB9F58B79A6/addon.gproj' guid: '5E389BB9F58B79A6' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACMMRZR_6ABA1499A06A4917/addon.gproj' guid: '6ABA1499A06A4917' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEBallisticsDev_68F77A54920B80AF/dev.gproj' guid: '68F77A54920B80AF' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Glenwood_66330AEF351F0EEE/addon.gproj' guid: '66330AEF351F0EEE' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECoreDev_65AD7D0D9941A380/dev.gproj' guid: '65AD7D0D9941A380' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECook-OffDev_664AFDC993C9CE1A/dev.gproj' guid: '664AFDC993C9CE1A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/DisableGarbageSystem_68AF62C7F64F0242/addon.gproj' guid: '68AF62C7F64F0242' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/FPV-CatalogueGameMaster_465056474D433031/addon.gproj' guid: '465056474D433031' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/MilsimCreatorFramework-Core_6A50E40BA3B94A4F/addon.gproj' guid: '6A50E40BA3B94A4F' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalCoreDev_6586079789278413/dev.gproj' guid: '6586079789278413' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ProjectOutbreakBreach_6209E38AB237098E/ProjectOutbreakStructures.gproj' guid: '6209E38AB237098E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECaptives_646D52AF8BB3FF15/addon.gproj' guid: '646D52AF8BB3FF15' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasHat_66EB571E8E689928/addon.gproj' guid: '66EB571E8E689928' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RHS-ContentPack01_1337C0DE5DABBEEF/addon.gproj' guid: '1337C0DE5DABBEEF' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ML_Eastern_European_Assets_5E8EB849F3CF691C/addon.gproj' guid: '5E8EB849F3CF691C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/DestructionEffects_6AB2C761BB07A8A6/addon.gproj' guid: '6AB2C761BB07A8A6' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/HmmwvVariants_69F415A5B15EC350/addon.gproj' guid: '69F415A5B15EC350' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Zagoria89T80U_672EBE927A8B6D96/addon.gproj' guid: '672EBE927A8B6D96' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/FingerlessLeatherGloves_69510D60CD88D7E2/addon.gproj' guid: '69510D60CD88D7E2' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFacepaintDev_68EAA4B96976D557/dev.gproj' guid: '68EAA4B96976D557' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/TornadoAndEarthquake_69E70AC1B8CCA0CB/addon.gproj' guid: '69E70AC1B8CCA0CB' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/HTL-Insurgency_6AB1F0A3C2D4E5F6/addon.gproj' guid: '6AB1F0A3C2D4E5F6' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RailEnfusionRedux_5DE612963E4B005A/addon.gproj' guid: '5DE612963E4B005A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/SandCruiser_69880EA63E93488C/addon.gproj' guid: '69880EA63E93488C' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/KeepGunWhenUncon_6088A3044B7ECBFD/addon.gproj' guid: '6088A3044B7ECBFD' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RailwayGenerator_5F0D245931200FD1/addon.gproj' guid: '5F0D245931200FD1' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/OutbreakZombieSoundFix_6A3D393B23B1C9F6/addon.gproj' guid: '6A3D393B23B1C9F6' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalHitzonesDev_65B343F799FB521B/dev.gproj' guid: '65B343F799FB521B' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/Shrapnel2.1_59BA048FA618471A/addon.gproj' guid: '59BA048FA618471A' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ARGHBlastDoor_297D5362913D2653/addon.gproj' guid: '297D5362913D2653' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersCore_64C912EF952E1075/addon.gproj' guid: '64C912EF952E1075' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersPersian_65FB762EB503CCF9/addon.gproj' guid: '65FB762EB503CCF9' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/M58mineclearingline_69D8BA8B9C554C43/addon.gproj' guid: '69D8BA8B9C554C43' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/HoldTheLine-AlHadra_6AB1F0A3C2D4A1D0/addon.gproj' guid: '6AB1F0A3C2D4A1D0' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEAllinOneDev_65AD7BE594439A52/dev.gproj' guid: '65AD7BE594439A52' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/CDFGameMasterSave_6A1876F37D65AB09/addon.gproj' guid: '6A1876F37D65AB09' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ZBK_5B1CD0C293D38C98/addon.gproj' guid: '5B1CD0C293D38C98' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/LanternplusTorch_671D6E8FFD659756/addon.gproj' guid: '671D6E8FFD659756' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WCS_FlipPush_612851D73DF01668/addon.gproj' guid: '612851D73DF01668' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETrenches_60EAEA0389DB3CC2/addon.gproj' guid: '60EAEA0389DB3CC2' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersMan_596330D9AF34AF38/addon.gproj' guid: '596330D9AF34AF38' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersAsian_65FB5184A09FE8A1/addon.gproj' guid: '65FB5184A09FE8A1' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/disarmmed2500_69A95C171C6124CD/addon.gproj' guid: '69A95C171C6124CD' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACERadio_64475DC102F2BDA4/addon.gproj' guid: '64475DC102F2BDA4' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersGreek_65FB51CDA61F1071/addon.gproj' guid: '65FB51CDA61F1071' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFingerDev_65AD7D2E9866FA6E/dev.gproj' guid: '65AD7D2E9866FA6E' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/RayzisOptics_628F720BC527C143/addon.gproj' guid: '628F720BC527C143' (packed)
+00:10:43.976  ENGINE       : gproj: '/ars/arsa/repo//addons/WhereAmI_5965550F24A0C152/addon.gproj' guid: '5965550F24A0C152' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/AnarchyMapMarkersAMPDrawings_69A510CE600D1126/addon.gproj' guid: '69A510CE600D1126' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalBreathingDev_671F73D99978B4F2/dev.gproj' guid: '671F73D99978B4F2' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Zagoria89T-80U2.0_6ACACBE70343E8BD/addon.gproj' guid: '6ACACBE70343E8BD' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/WolfsBuildingPack_5D84C738432BFE6A/addon.gproj' guid: '5D84C738432BFE6A' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/2HGZ-LoadoutManager_69D1538F69517FE3/addon.gproj' guid: '69D1538F69517FE3' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/AKI_Core_62CCD69DD17E4F2F/addon.gproj' guid: '62CCD69DD17E4F2F' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalHitzones_65860252A17554C7/addon.gproj' guid: '65860252A17554C7' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Mogadishu_5F1D02080409E128/addon.gproj' guid: '5F1D02080409E128' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/AdvancedZeroingSystem_6738DB574AAA1CB4/addon.gproj' guid: '6738DB574AAA1CB4' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACECarrying_5DBD560C5148E1DA/addon.gproj' guid: '5DBD560C5148E1DA' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/BakhmutCity_65F173E7EA1B5A98/addon.gproj' guid: '65F173E7EA1B5A98' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/walkersofmarz_6A9D391E11EC88D6/addon.gproj' guid: '6A9D391E11EC88D6' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ProjectOutbreakDeadwoodLite_0B4FB11C20129701/OutbreakGlenwoodLight.gproj' guid: '0B4FB11C20129701' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/MES-MiddleEastStructures2_68A2C605FC3B76A6/addon.gproj' guid: '68A2C605FC3B76A6' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/COALITIONLobby_69EA43E490A50DBE/addon.gproj' guid: '69EA43E490A50DBE' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/GameMasterEnhanced_5964E0B3BB7410CE/addon.gproj' guid: '5964E0B3BB7410CE' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/M777HowitzerArtillery_686AC479236F235D/addon.gproj' guid: '686AC479236F235D' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Harlequin_A129104B9AA1D58B/HarlequinCreature.gproj' guid: 'A129104B9AA1D58B' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/BM21Grad_69DD67D292D30E69/addon.gproj' guid: '69DD67D292D30E69' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/AttachmentFramework-Core_687CD82F6E41D627/addon.gproj' guid: '687CD82F6E41D627' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/MilsimCreatorFramework-ID_6A50E40BA3B94B09/addon.gproj' guid: '6A50E40BA3B94B09' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEOverheatingDev_65B8EA178A3E94E3/dev.gproj' guid: '65B8EA178A3E94E3' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/UFOEncountersVehiclePack_70D8DE289039EEDA/addon.gproj' guid: '70D8DE289039EEDA' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/WorthyIslands_596CB4A0AE84C08E/addon.gproj' guid: '596CB4A0AE84C08E' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/GameMasterFX_5994AD5A9F33BE57/addon.gproj' guid: '5994AD5A9F33BE57' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/REAPER_AiHelicopters-WCS_69A4D664A6284E06/addon.gproj' guid: '69A4D664A6284E06' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMagazineRepack_611CB1D409001EB0/addon.gproj' guid: '611CB1D409001EB0' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Anizay_6266DCA9193C705E/addon.gproj' guid: '6266DCA9193C705E' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/RealisticDroneOpsPack_6A66FB702789762C/addon.gproj' guid: '6A66FB702789762C' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalCore_60C4C12DAE90727B/addon.gproj' guid: '60C4C12DAE90727B' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersEuropean_65FB4A6CFFC4079C/addon.gproj' guid: '65FB4A6CFFC4079C' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/MES-MiddleEastStructures_662D4D48EBB10146/addon.gproj' guid: '662D4D48EBB10146' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/CoalitionVON_6624E618B9058265/addon.gproj' guid: '6624E618B9058265' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEBackblastDev_65AD7C139EB4C1A1/dev.gproj' guid: '65AD7C139EB4C1A1' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/UkraineTrenches_646518DA09B1E283/addon.gproj' guid: '646518DA09B1E283' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersRussian_65FB5265B4F72F4B/addon.gproj' guid: '65FB5265B4F72F4B' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/GRADTraffic_68675E351689D92E/addon.gproj' guid: '68675E351689D92E' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEFinger_606C369BAC3F6CC3/addon.gproj' guid: '606C369BAC3F6CC3' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEMedicalCirculationDev_65AD7D4F994EA327/dev.gproj' guid: '65AD7D4F994EA327' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/BkRealistictracers_6AB7404F51C08899/addon.gproj' guid: '6AB7404F51C08899' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ArsenalTrailer_69EF4A701D8422F5/addon.gproj' guid: '69EF4A701D8422F5' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ClassicTracksuits_6A5CC0D2C8237AD7/addon.gproj' guid: '6A5CC0D2C8237AD7' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/TALOS_696AFA6207142000/addon.gproj' guid: '696AFA6207142000' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/PlaceablesforGMbyHeine_61110CC4F1FF9C8A/addon.gproj' guid: '61110CC4F1FF9C8A' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersTanoan_65FB52DAABB24B05/addon.gproj' guid: '65FB52DAABB24B05' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACEExplosivesDev_65AD7D1E9EEAFA53/dev.gproj' guid: '65AD7D1E9EEAFA53' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Prypiat_671AACDB084380E8/addon.gproj' guid: '671AACDB084380E8' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ChristmasTrees_5B188C9C9BFEA1D0/addon.gproj' guid: '5B188C9C9BFEA1D0' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/NestedAttachments-Content_6A46D7D65A7A5C9A/addon.gproj' guid: '6A46D7D65A7A5C9A' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/SHSFly_Drive-by-Dev_698B2BDEB6268D21/addon.gproj' guid: '698B2BDEB6268D21' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ACETacticalLadder_61226BB18D360BDD/addon.gproj' guid: '61226BB18D360BDD' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/ToHReCharactersAfrican_65FB50F7FA33DECA/addon.gproj' guid: '65FB50F7FA33DECA' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/WoolenGlovesVariants_6A70B02BE6B548A2/addon.gproj' guid: '6A70B02BE6B548A2' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/SpecialZombiesandCreatures_297640FBAC0C46C3/ProjectOutbreakSpecialZombiesAndCreatures.gproj' guid: '297640FBAC0C46C3' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/GhostGM_69AF406C834B50A6/addon.gproj' guid: '69AF406C834B50A6' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/Bystrany_6626CB89B6B9C913/addon.gproj' guid: '6626CB89B6B9C913' (packed)
+00:10:43.975  ENGINE       : gproj: '/ars/arsa/repo//addons/BreakingContact_5E94F8A105D69A62/addon.gproj' guid: '5E94F8A105D69A62' (packed)
+00:10:43.975  ENGINE       : gproj: './addons/rally/RallyDLC.gproj' guid: '6566A2D70498DA6B' (packed)
+00:10:43.975  ENGINE       : gproj: './addons/data/ArmaReforger.gproj' guid: '58D0FB3206B6F859' (packed)
+00:10:43.975  ENGINE       : gproj: './addons/core/core.gproj' guid: '5614BBCCBB55ED1C' (packed)
+00:10:43.975 ENGINE       : Available addons:
+00:10:43.975  ENGINE       : dir: '/ars/arsa/repo//addons/'
+00:10:43.975  ENGINE       : dir: '/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/addons'
+00:10:43.975  ENGINE       : dir: './addons'
+00:10:43.975 ENGINE       : Addon dirs:
+00:10:43.753 ENGINE       : Game destroyed.
+00:10:43.521 BACKEND      : Required addons are ready to use.
+00:10:37.637 BACKEND      : Updating 8F4F48B7EB1B28C7 from 1.0.3 to 1.0.4
+00:10:37.637 BACKEND      : Addon Download started 8F4F48B7EB1B28C7 - Santa in the Mist
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{75033D4FB2FE793E}worlds/Rally_Everon_NorthernForest.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{E2E68042222F8D5D}Missions/RallyNorthernForest.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{E2E68042222F8D5D}Missions/RallyNorthernForest.conf"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{DC896591E44FBC92}worlds/Rally_Everon_Montfront.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{ABE206E6DDE54856}Missions/RallyMontford.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{ABE206E6DDE54856}Missions/RallyMontford.conf"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{8D7E7DB9E63DE59C}worlds/Rally_Cain_MineralyDescent.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{4EF2F4E9F7A9C03C}Missions/RallyCainMineralyDescent.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{4EF2F4E9F7A9C03C}Missions/RallyCainMineralyDescent.conf"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{1A128D63484B1F5A}worlds/Rally_Cain_CoastToCoast.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{B2C3D4E5F6071829}Missions/RallyCainCoastToCoast.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{B2C3D4E5F6071829}Missions/RallyCainCoastToCoast.conf"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{DD52D70DCA9A5E82}worlds/Rally_Arland_ArlandLighthouse.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{0E0E4D2C2DA6CD7C}Missions/RallyLighthouse.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{0E0E4D2C2DA6CD7C}Missions/RallyLighthouse.conf"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{6A58ADD30913F600}Configs/Systems/RallySystems.conf" in property "SystemsConfig"
+00:10:36.942   RESOURCES (E): Wrong GUID/name for resource @"{F54981E40A49B531}worlds/Rally_Arland_AirportRun.ent" in property "World"
+00:10:36.942  DEFAULT      : Config load @"{904C0051711396ED}Missions/RallyAirport.conf"
+00:10:36.942 RESOURCES    : GetResourceObject @"{904C0051711396ED}Missions/RallyAirport.conf"
+00:10:36.353 NETWORK      : Starting dedicated server using command line args.
+00:10:36.353  ENGINE       : Game user settings config loaded
+00:10:36.353 PLATFORM     : GameProject user settings load from profile @"ReforgerGameSettings.conf"
+00:10:36.344 PLATFORM     : Save data from container 'sessions' have been loaded
+00:10:36.245 PLATFORM     : Save data from container 'settings' have been loaded
+00:10:36.223 ENGINE       : Game successfully created.
+00:10:36.208   BACKEND      : JSON is Valid
+00:10:36.208  BACKEND      : JSON Schema Validation:
+00:10:36.207  BACKEND      : Server config loaded.
+00:10:36.207 BACKEND      : Loading dedicated server config.
+00:10:36.137 INIT         : Creating game instance(ArmaReforgerScripted), version 1.9.0.42 built 2026-11-12 19:48:40 UTC.
+00:10:36.137 PROFILING    : Compiling Game scripts took: 2363.568000 ms
+00:10:36.098  SCRIPT       : Module: Game; loaded 5728x files; 11099x classes; used 25846K of static memory; defines: "PLATFORM_LINUX,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE,ENABLE_BASE_DESTRUCTION,BUDGET_OPTIMIZATION_CHECKS,DEBUG,RESPAWN_TIMER_COMPONENT_DEBUG,DEBUG_CONFIGURABLE_DIALOGS,DISABLE_WEAPON_SWITCHING,SCRIPTED_AIM_MODIFIER_DEBUG"; CRC32: 6ccc4eb9
+00:10:35.925  SCRIPT    (W): @"scripts/Game/DataCollection/PlayerData/SCR_PlayerData.c,210": 'PlayerData' is obsolete
+00:10:35.839  SCRIPT    (W): @"scripts/Game/UI/Menu/MainMenuUI.c,645": 'GetNotifyItem' is obsolete: Will be substitued by Notification Api.
+00:10:35.839  SCRIPT    (W): @"scripts/Game/UI/Menu/MainMenuUI.c,643": 'GetNotifyCount' is obsolete: Will be substitued by Notification Api.
+00:10:35.776  SCRIPT    (W): @"scripts/Game/Utilities/SCR_PlayerIdentityUtils.c,20": 'GetPlayerIdentityId' is obsolete
+00:10:35.774  SCRIPT    (W): @"scripts/Game/DataCollection/SCR_DataCollectorComponent.c,483": 'GetOnlineWritePrivilege' is obsolete
+00:10:35.774  SCRIPT    (W): @"scripts/Game/DataCollection/SCR_DataCollectorComponent.c,481": 'GetStorage' is obsolete
+00:10:35.648  SCRIPT    (W): @"scripts/Game/UI/Backend/CareerBackend.c,201": 'RoomID' is obsolete
+00:10:35.648  SCRIPT    (W): @"scripts/Game/UI/Backend/CareerBackend.c,197": 'GetDSSession' is obsolete
+00:10:35.648  SCRIPT    (W): @"scripts/Game/UI/Backend/CareerBackend.c,162": 'RoomID' is obsolete
+00:10:35.648  SCRIPT    (W): @"scripts/Game/UI/Backend/CareerBackend.c,159": 'GetDSSession' is obsolete
+00:10:35.621  SCRIPT    (W): @"scripts/Game/Components/Magazines/SCR_MagazineComponent.c,134": Variable 'prefabPath' is not used
+00:10:35.488  SCRIPT    (W): @"scripts/Game/Campaign/SCR_PlayerProfileManagerComponent.c,142": 'PlayerData' is obsolete
+00:10:35.451  SCRIPT    (W): @"scripts/Game/Workshop/SCR_AddonManager.c,876": 'GetRefCount' is obsolete: Will be removed
+00:10:35.073  SCRIPT    (W): @"scripts/Game/Editor/Components/EditableEntity/SCR_EditableEntityComponent.c,788": 'GetPlayerPlatformId' is obsolete
+00:10:35.073  SCRIPT    (W): @"scripts/Game/Editor/Components/EditableEntity/SCR_EditableEntityComponent.c,787": 'GetPlayerPlatformKind' is obsolete
+00:10:35.073 SCRIPT       : Compiling Game scripts
+00:10:33.773  SCRIPT       : SCRIPT       : Compiling Game scripts
+00:10:33.773 PROFILING    : Compiling GameLib scripts took: 47.308000 ms
+00:10:33.772  SCRIPT       : Module: GameLib; loaded 512x files; 664x classes; used 701K of static memory; defines: "PLATFORM_LINUX,ENF_ENABLE_RPLCOMPONENT_IN_GAMECODE"; CRC32: a2fafa86
+00:10:33.726  SCRIPT       : SCRIPT       : Compiling GameLib scripts
+00:10:33.726 PROFILING    : Loading StringTable took: 53.561000 ms
+00:10:33.672  INIT         : INIT         : Loading StringTable
+00:10:33.672 GUI          : Loading 'en_us' localization file.
+00:10:33.671 GUI          : Using default language (en_us)
+00:10:33.562 ENGINE       : Enfusion engine successfully created.
+00:10:33.562 PROFILING    : Initializing scripts took: 22.896000 ms
+00:10:33.539  PROFILING    : ScriptProjectManager init took: 0.012000 ms
+00:10:33.539   SCRIPT       : SCRIPT       : ScriptProjectManager init
+00:10:33.539  SCRIPT       : SCRIPT       : Initializing scripts
+00:10:33.538 NETWORK      : Using new GameRplScheduler.
+00:10:33.538 NETWORK      : Initializing networking.
+00:10:33.536 ENGINE       : Initializing inputs.
+00:10:33.531 PROFILING    : Settings changed took: 0.031000 ms
+00:10:33.515 ENGINE       : Job system settings: coreCount=2, shortJobContextCount=2, shortJobThreadCount=1, longJobThreadCount=1
+00:10:33.515 RENDER       :   Concurrent frames limit 2
+00:10:33.515 RENDER       :    Dummy output (Dummy device for our dummy render.), 1920x1080 (offset 0x0), 60Hz
+00:10:33.515 RENDER       :  * 1 device/s connected to Dummy:
+00:10:33.515 RENDER       : Detected output devices:
+00:10:33.515 RENDER       : GPU_DUMMY (0xFFFF) (Enfusion dummy render) with 1 GPU detected, VRAM 128MB (fast 128MB), shared 128MB, driver version Unknown version
+00:10:33.515 RENDER       :   MSAA                      : none
+00:10:33.515 RENDER       :   Back buffer format	       : TEXFMT_UNKNOWN (0)
+00:10:33.515 RENDER       :   Back buffer width x height: 0x0
+00:10:33.515 RENDER       : Basic screen setup:
+00:10:33.515 PROFILING    : Settings changed took: 0.002000 ms
+00:10:33.515  ENGINE       : Engine user settings config loaded
+00:10:33.515 INIT         : GameProject engine user settings load @"$profile:.save/settings/ReforgerEngineSettings.conf"
+00:10:33.515 ENGINE       : Loading custom engine user config '$profile:.save/settings/ReforgerEngineSettings.conf'
+00:10:33.513   ENGINE       : gproj: './addons/data/ArmaReforger.gproj' guid: '58D0FB3206B6F859'
+00:10:33.513   ENGINE       : gproj: './addons/core/core.gproj' guid: '5614BBCCBB55ED1C'
+00:10:33.513  ENGINE       : Loaded addons:
+00:10:33.513 ENGINE       : GameProject load
+00:10:33.357 RESOURCES    : ResourceDB: loading cache (id=3 name=logs path=/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/logs/logs_2026-12-13_00-10-33/resourceDatabase.rdb)
+00:10:33.357 RESOURCES    : ResourceDB: loading cache (id=2 name=profile path=/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/profile/resourceDatabase.rdb)
+00:10:33.356 RESOURCES    : ResourceDB: loading cache (id=1 name=core path=./addons/core/resourceDatabase.rdb)
+00:10:33.182 RESOURCES    : ResourceDB: loading cache (id=0 name=ArmaReforger path=./addons/data/resourceDatabase.rdb)
+00:10:33.182 ENGINE       : CPU features       : mmx sse sse2 sse3 ssse3 sse4_1 sse4_2 popcnt aesni pclmulqdq osxsave avx avx2
+00:10:33.182 ENGINE       : CPU count physical : 1
+00:10:33.182 ENGINE       : CPU count logical  : 2
+00:10:33.182 ENGINE       : CPU cache info     : Unknown cache
+00:10:33.182 ENGINE       : CPU name           : Intel(R) Core(TM) i7-6700 CPU @ 3.40GHz
+00:10:33.182 ENGINE       : CPU type           : 1
+00:10:33.182 ENGINE       : CPU vendor         : GenuineIntel
+00:10:33.182 ENGINE       : FileSystem: Adding package './addons/core/' (pak count: 1) to filesystem under name core
+00:10:33.181 ENGINE       : FileSystem: Adding package './addons/data/' (pak count: 6) to filesystem under name ArmaReforger
+00:10:33.036  ENGINE       : gproj: './addons/rally/RallyDLC.gproj' guid: '6566A2D70498DA6B' (packed)
+00:10:33.036  ENGINE       : gproj: './addons/data/ArmaReforger.gproj' guid: '58D0FB3206B6F859' (packed)
+00:10:33.036  ENGINE       : gproj: './addons/core/core.gproj' guid: '5614BBCCBB55ED1C' (packed)
+00:10:33.036 ENGINE       : Available addons:
+00:10:33.036  ENGINE       : dir: '/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/addons'
+00:10:33.036  ENGINE       : dir: './addons'
+00:10:33.036 ENGINE       : Addon dirs:
+00:10:33.029 ENGINE       : CLI Params: -config /ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/config/config.json -profile /ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/ -addonDownloadDir /ars/arsa/repo/ -maxFPS 30 -logLevel normal 
+00:10:33.029 ENGINE       : Initializing engine, version 193598
+00:10:33.027 ENGINE       : FileSystem: Current working directory: '/ars/'
+00:10:33.027 ENGINE       : FileSystem: Adding relative directory '/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/profile' to filesystem under name profile
+00:10:33.027 ENGINE       : FileSystem: Adding relative directory '/ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/logs/logs_2026-12-13_00-10-33' to filesystem under name logs
+
+Log /ars/arsa/servers/59975ee3-e5e8-454a-8916-1d8712074393/profiles/logs/logs_2026-12-13_00-10-33/console.log started at 2026-12-13 00:10:33 (2026-12-13 00:10:33 UTC)
+---------------------------------------------

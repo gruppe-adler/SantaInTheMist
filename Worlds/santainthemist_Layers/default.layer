@@ -1,0 +1,250 @@
+COA_Gamemode COA_Lobby : "{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et" {
+ components {
+  GRAD_SITM_GameModeComponent "{5C2A91E04B7D3F19}" {
+  }
+ }
+ coords 0 0 0
+ m_bRespawnEnabled 0
+ m_bWaveRespawn 0
+ m_iTimeToRespawn 60
+ m_iTimeLimitMinutes 60
+ m_bLockUnusedSlots 0
+ m_bUseSafestartTimeLimit 1
+ m_iSafestartTimeLimit 3
+ m_bUseCVON 0
+ m_aMissionDescriptors {
+  COA_MissionDescriptor "{5C2A91E04B7D4001}" {
+   m_sTitle "Santa in the Mist"
+   m_sTextData "Test world for Santa in the Mist."
+   m_aFactionKeys {
+   }
+   m_bShowForAnyFaction 1
+  }
+ }
+ m_BLUFORSlots {
+  COA_SlottingGroup "{5C2A91E04B7D4201}" {
+   m_sCallsign "Special-Forces"
+   m_FlagType INFANTRY
+   m_aSlots {
+    TEAM_LEAD
+    MEDIC
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+   }
+   m_eRespawnPoolType PER_SLOT
+   m_iGroupRespawns 0
+  }
+ }
+ m_OPFORSlots {
+  COA_SlottingGroup "{5C2A91E04B7D4301}" {
+   m_sCallsign "Mafia"
+   m_FlagType INFANTRY
+   m_aSlots {
+    TEAM_LEAD
+    MEDIC
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+   }
+   m_eRespawnPoolType PER_SLOT
+   m_iGroupRespawns 0
+  }
+ }
+ m_INDFORSlots {
+  COA_SlottingGroup "{5C2A91E04B7D4401}" {
+   m_sCallsign "Rebels"
+   m_FlagType INFANTRY
+   m_aSlots {
+    TEAM_LEAD
+    MEDIC
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+    RIFLEMAN
+   }
+   m_eRespawnPoolType PER_SLOT
+   m_iGroupRespawns 0
+  }
+ }
+ m_CIVSlots {
+  COA_SlottingGroup "{5C2A91E04B7D4101}" {
+   m_sCallsign "Santa"
+   m_FlagType INFANTRY
+   m_aSlots {
+    UNARMED
+    RIFLEMAN
+   }
+   m_eRespawnPoolType PER_SLOT
+   m_iGroupRespawns 0
+  }
+ }
+ m_iBLUFORTickets -1
+ m_iOPFORTickets -1
+ m_iINDFORTickets -1
+ m_iCIVTickets -1
+ m_BLUFORGearScriptSettings COA_GearScriptContainer "{5C2A91E04B7D4501}" {
+  m_rGearScript "{BC7078CCC3B7D655}Configs/Gearscripts/SITM_GS_US.conf"
+  m_bEnableBFT 1
+  m_bEnableLeadershipRadios 0
+  m_bEnableGIRadios 0
+  m_bEnableRTORadios 0
+ }
+ m_OPFORGearScriptSettings COA_GearScriptContainer "{5C2A91E04B7D4502}" {
+  m_rGearScript "{3EFD48E06BBAC990}Configs/Gearscripts/SITM_GS_MAFIA.conf"
+  m_bEnableBFT 1
+  m_bEnableLeadershipRadios 0
+  m_bEnableGIRadios 0
+  m_bEnableRTORadios 0
+ }
+ m_INDFORGearScriptSettings COA_GearScriptContainer "{5C2A91E04B7D4503}" {
+  m_rGearScript "{212A958415ECA20E}Configs/Gearscripts/SITM_GS_FIA.conf"
+  m_bEnableBFT 1
+  m_bEnableLeadershipRadios 0
+  m_bEnableGIRadios 0
+  m_bEnableRTORadios 0
+ }
+ m_CIVILIANGearScriptSettings COA_GearScriptContainer "{5C2A91E04B7D4504}" {
+  m_rGearScript "{A1BB573E1B095DCB}Configs/Gearscripts/SITM_GS_CIV.conf"
+  m_bEnableBFT 1
+  m_bEnableLeadershipRadios 0
+  m_bEnableGIRadios 0
+  m_bEnableRTORadios 0
+ }
+ {
+  SCR_FactionManager {
+   ID "632A77473B3CC3A8"
+   Factions {
+    SCR_Faction "{607AA5C7A94496DA}" {
+     m_aFriendlyFactionsIds {
+     }
+    }
+    SCR_Faction "{623962205CE2B89C}" {
+     m_aFriendlyFactionsIds {
+     }
+    }
+    SCR_Faction "{61500924662B6062}" {
+     m_aFriendlyFactionsIds {
+     }
+    }
+    SCR_Faction "{628B22E9B4056C88}" {
+     m_aFriendlyFactionsIds {
+     }
+    }
+   }
+  }
+ }
+}
+COA_StaticSpawnPoint SpawnOpfor : "{0B3312C6940005B9}PrefabsMissionMaking/SpawnPoints/SpawnPoints/OPFOR_Spawn.et" {
+ Flags 0 0x1
+ coords 3070.931 118.555 5222.228
+}
+GenericEntity Exfil2 : "{0DA859C2C3F6F7ED}Prefabs/Objectives/GRAD_SITM_Exfil_Mafia.et" {
+ coords 4915.431 28.594 11764.741
+}
+$grp GenericEntity : "{1DC2953A7E080C39}Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Final.et" {
+ DropPoint13 {
+  coords 7455.715 137.082 4738.152
+  angles 0 -163.201 0
+ }
+ DropPoint14 {
+  coords 1293.057 37.601 6030.737
+ }
+}
+Vehicle SpawnVehicleSanta : "{54483CA4A26F8632}Prefabs/Vehicles/Wheeled/T601/T601_white.et" {
+ coords 5076.397 123.279 6662.696
+ angles 7.935 0.749 5.408
+}
+COA_StaticSpawnPoint SpawnBlufor : "{62865C82AB534D91}PrefabsMissionMaking/SpawnPoints/SpawnPoints/BLUFOR_Spawn.et" {
+ Flags 0 0x1
+ coords 5268.75 25.954 9374.916
+}
+$grp GenericEntity : "{73D40E221B0E7637}Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Side.et" {
+ DropPoint1 {
+  coords 5756.898 217.699 7064.706
+  angles 0 -75 0
+ }
+ DropPoint2 {
+  coords 2855.429 86.715 6344.267
+  angles 0 -99.491 0
+ }
+ DropPoint3 {
+  coords 4509.875 13.684 9443.842
+  angles 0 -90 0
+ }
+ DropPoint5 {
+  coords 5520.709 95.702 6019.78
+  angles 0 -64.118 0
+ }
+ DropPoint6 {
+  coords 6356.742 5.773 9647.638
+  angles 0 -157.176 0
+ }
+ DropPoint7 {
+  coords 7575.287 80.61 5553.468
+  angles 0 -44.313 0
+ }
+ DropPoint8 {
+  coords 7090.88 117.233 5990.9
+  angles 0 -44.527 0
+ }
+ DropPoint9 {
+  coords 4479.427 56.282 6167.975
+ }
+ DropPoint4 {
+  coords 4881.762 35.361 9119.371
+  {
+   GenericEntity {
+    ID "5C2A91E04B7D3F40"
+    coords 0.219 -0.018 -2.485
+    angles 0 131.155 0
+   }
+  }
+ }
+ DropPoint10 {
+  coords 5165.677 14.053 3968.018
+  angles 0 -169.533 0
+ }
+ DropPoint11 {
+  coords 2612.759 92.088 5381.47
+  angles 0 -130.707 0
+ }
+ DropPoint12 {
+  coords 4152.682 40.202 7749.145
+  angles 0 -100.343 0
+ }
+}
+COA_StaticSpawnPoint SpawnSanta : "{91AC884B31EDEE23}PrefabsMissionMaking/SpawnPoints/SpawnPoints/CIVILIAN_Spawn.et" {
+ Flags 0 0x1
+ coords 5071.249 124.171 6661.92
+}
+GenericEntity Exfil1 : "{952B1C9F4FB8126F}Prefabs/Objectives/GRAD_SITM_Exfil_Rebels.et" {
+ coords 4293.378 1.125 9527.696
+}
+Vehicle SpawnVehicleBlufor : "{9A40C9D2689EE151}Prefabs/Vehicles/Wheeled/T601/T601_green.et" {
+ coords 5278.75 26.036 9374.916
+}
+COA_StaticSpawnPoint SpawnIndfor : "{A8C13E34C9597EA4}PrefabsMissionMaking/SpawnPoints/SpawnPoints/INDFOR_Spawn.et" {
+ Flags 0 0x1
+ coords 7549.837 88.161 5367.934
+}
+$grp GenericEntity : "{C37208709A88D251}Prefabs/Objectives/GRAD_SITM_Exfil_SpecialForces.et" {
+ Exfil3 {
+  coords 9982.485 2.531 1517.184
+ }
+ Exfil4 {
+  coords 7784.183 2.344 5877.181
+ }
+ Exfil5 {
+  coords 4960.692 2.082 3842.342
+ }
+}
+Vehicle SpawnVehicleIndfor : "{D6D6234A989BE564}Prefabs/Vehicles/Wheeled/T601/T601_orange.et" {
+ coords 7549.99 87.801 5376.909
+ angles 0 -63.872 0
+}
+Vehicle SpawnVehicleOpfor : "{F69FB3BEBCF96315}Prefabs/Vehicles/Wheeled/T601/T601_grey.et" {
+ coords 3080.931 118.41 5222.228
+}

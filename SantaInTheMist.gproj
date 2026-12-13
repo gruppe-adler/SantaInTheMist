@@ -1,0 +1,23 @@
+GameProject {
+ ID "SantaInTheMist"
+ GUID "8F4F48B7EB1B28C7"
+ TITLE "Santa in the Mist"
+ Dependencies {
+  "58D0FB3206B6F859" "69EA43E490A50DBE" "6624E618B9058265" "6A5518CA38D53144" "672295EAC56DE2AE" "1717A4EC606B4A34" "66EB571E8E689928" "" "5B188C9C9BFEA1D0" "6A70B02BE6B548A2" "69510D60CD88D7E2" "6A5CC0D2C8237AD7" "D08CE6B99BAF2026"
+ }
+ Configurations {
+  GameProjectConfig PC {
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+   PlatformHardware PS5
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
+}

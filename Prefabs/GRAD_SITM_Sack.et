@@ -1,0 +1,48 @@
+GenericEntity : "{81C4C1CAA8FEFC37}Prefabs/Props/Civilian/SantasSack.et" {
+ ID "5C2A91E04B7D3F30"
+ components {
+  GRAD_SITM_SackComponent "{5C2A91E04B7D3F31}" {
+  }
+  MeshObject "{5872F0EB7FA40561}" {
+   Materials {
+    MaterialAssignClass "{6B190B8D34B6036F}" {
+     SourceMaterial "SackUniversal_01"
+     AssignedMaterial "{B895AF326B35CD7B}Assets/Props/Civilian/SackUniversal_01/Data/SITM_SackUniversal_01.emat"
+    }
+   }
+  }
+  ActionsManagerComponent "{5C2A91E04B7D3F40}" {
+   ActionContexts {
+    UserActionContext "{5C2A91E04B7D3F41}" {
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F42}" {
+      Name "Santa's sack"
+     }
+     ContextName "world"
+     Position PointInfo "{5C2A91E04B7D3F43}" {
+      Offset 0 0.3 0
+     }
+     Radius 2
+    }
+   }
+   additionalActions {
+    GRAD_SITM_PickupSackAction "{5C2A91E04B7D3F44}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F45}" {
+      Name "Pick up sack"
+     }
+    }
+    GRAD_SITM_TakeSackAction "{5C2A91E04B7D3F46}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F47}" {
+      Name "Take sack"
+     }
+    }
+   }
+  }
+ }
+ scale 2
+}
