@@ -11,6 +11,8 @@ class GRAD_SITM_Config
 	static const int   MATCH_SECONDS             = 3600;  //!< 60 min, starts with HUNT (proposed)
 	static const int   HEAD_START_MOVE_ALERT_M   = 100;   //!< hunters moving further are announced
 	static const int   LAST_SIDE_ALIVE_SECONDS   = 10;
+	static const int   WAKE_UP_MIN_SECONDS       = 10;    //!< unconscious players wake up by themselves ...
+	static const int   WAKE_UP_MAX_SECONDS       = 30;    //!< ... after a random time in this range
 	static const int   WARN_MINUTES_A            = 10;    //!< (proposed) "10 minutes left"
 	static const int   WARN_MINUTES_B            = 5;     //!< (proposed) "5 minutes left"
 

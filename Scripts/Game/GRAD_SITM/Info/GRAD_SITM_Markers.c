@@ -10,6 +10,9 @@ class GRAD_SITM_SignalData
 	string m_sLabel;        //!< marker text with the time stamp
 	int m_iRemainingS;      //!< seconds until the marker disappears
 
+	static const string LABEL_SHOUT = "Santa's shout";   //!< gives Santa's position
+	static const string LABEL_SACK = "Sack signal";      //!< gives a hunter carrier's position
+
 	//------------------------------------------------------------------------------------------------
 	void GRAD_SITM_SignalData(int id, vector pos, float radius, string label, int remainingS)
 	{
@@ -18,6 +21,12 @@ class GRAD_SITM_SignalData
 		m_fRadius = radius;
 		m_sLabel = label;
 		m_iRemainingS = remainingS;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool IsShout()
+	{
+		return m_sLabel.StartsWith(LABEL_SHOUT);
 	}
 }
 
@@ -156,7 +165,7 @@ class GRAD_SITM_Markers
 	{
 		if (!Replication.IsServer())
 			return;
-		GetInstance().CreateSignal(santaPos, GRAD_SITM_Config.SHOUT_MARKER_RADIUS_M, "Santa's shout", false);
+		GetInstance().CreateSignal(santaPos, GRAD_SITM_Config.SHOUT_MARKER_RADIUS_M, GRAD_SITM_SignalData.LABEL_SHOUT, false);
 	}
 
 	//! Server: send a player all markers that are still alive (join, reconnect, respawn).
@@ -274,7 +283,7 @@ class GRAD_SITM_Markers
 	//------------------------------------------------------------------------------------------------
 	//! Server: a signal for the real sack position. The marker goes to a random point inside the
 	//! radius (uniform over the disc), so the sack is somewhere inside the circle around the marker.
-	protected void CreateSignal(vector sackPos, float radius, string labelText = "Sack signal", bool announce = true)
+	protected void CreateSignal(vector sackPos, float radius, string labelText = GRAD_SITM_SignalData.LABEL_SACK, bool announce = true)
 	{
 		float angle = Math.RandomFloat(0, Math.PI2);
 		float distance = radius * Math.Sqrt(Math.RandomFloat(0, 1));

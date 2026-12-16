@@ -1,7 +1,8 @@
 //------------------------------------------------------------------------------------------------
 //! Client: draws a circle on the map for every live sack signal (GRAD_SITM_Markers keeps the list).
 //! The circle is centred on the signal's marker and has the signal's radius, so the real sack is
-//! somewhere inside it.
+//! somewhere inside it. The newest shout circle and the newest sack signal circle are red (the current
+//! positions), older ones gray.
 //!
 //! No map config entry and no layout are needed: the class listens to SCR_MapEntity's static
 //! open / close events (same as GRAD_BC GRAD_IconMarkerUI), creates one CanvasWidget in the map
@@ -23,6 +24,8 @@ class GRAD_SITM_SignalCircles
 	protected static const int SEGMENTS = 48;
 	protected static const int FILL_COLOR = 0x28FF5030;   //!< ARGB, faint orange-red
 	protected static const int RING_COLOR = 0xFFFF5030;
+	protected static const int OLD_FILL_COLOR = 0x20808080;   //!< outdated positions
+	protected static const int OLD_RING_COLOR = 0xC0909090;
 	protected static const float RING_WIDTH = 2;
 
 	protected bool m_bSubscribed;
@@ -124,27 +127,48 @@ class GRAD_SITM_SignalCircles
 			return;
 		}
 
+		// The current positions: the newest shout and the newest sack signal (ids count up).
+		int newestShout = -1;
+		int newestSack = -1;
+		foreach (GRAD_SITM_SignalData data : signals)
+		{
+			if (data.IsShout())
+				newestShout = Math.Max(newestShout, data.m_iId);
+			else
+				newestSack = Math.Max(newestSack, data.m_iId);
+		}
+
+		// Gray ones first, so the red ones are drawn on top.
 		m_aCommands.Clear();
-		foreach (GRAD_SITM_SignalData entry : signals)
-			AddCircle(mapEntity, entry.m_vPos, entry.m_fRadius);
+		foreach (GRAD_SITM_SignalData old : signals)
+		{
+			if (old.m_iId != newestShout && old.m_iId != newestSack)
+				AddCircle(mapEntity, old.m_vPos, old.m_fRadius, OLD_FILL_COLOR, OLD_RING_COLOR);
+		}
+
+		foreach (GRAD_SITM_SignalData current : signals)
+		{
+			if (current.m_iId == newestShout || current.m_iId == newestSack)
+				AddCircle(mapEntity, current.m_vPos, current.m_fRadius, FILL_COLOR, RING_COLOR);
+		}
 
 		m_wCanvas.SetDrawCommands(m_aCommands);
 	}
 
 	//------------------------------------------------------------------------------------------------
 	//! A faint filled disc with a ring, in screen coordinates (WorldToScreen, zoom = pixels per metre).
-	protected void AddCircle(notnull SCR_MapEntity mapEntity, vector center, float radiusMeters)
+	protected void AddCircle(notnull SCR_MapEntity mapEntity, vector center, float radiusMeters, int fillColor, int ringColor)
 	{
 		float centerX, centerY;
 		mapEntity.WorldToScreen(center[0], center[2], centerX, centerY, true);
 		float radius = radiusMeters * mapEntity.GetCurrentZoom();
 
 		PolygonDrawCommand fill = new PolygonDrawCommand();
-		fill.m_iColor = FILL_COLOR;
+		fill.m_iColor = fillColor;
 		fill.m_Vertices = new array<float>;
 
 		LineDrawCommand ring = new LineDrawCommand();
-		ring.m_iColor = RING_COLOR;
+		ring.m_iColor = ringColor;
 		ring.m_fWidth = RING_WIDTH;
 		ring.m_bShouldEnclose = true;
 		ring.m_Vertices = new array<float>;

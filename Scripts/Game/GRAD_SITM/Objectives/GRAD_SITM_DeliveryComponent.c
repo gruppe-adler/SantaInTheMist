@@ -42,6 +42,10 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 	protected const float MUSIC_START_M = 320.0;   //!< starts when the local player is this close
 	protected const float MUSIC_STOP_M = 380.0;    //!< stops again beyond this (hysteresis)
 
+	//! Local: the hut's parts are hidden right now, and the physics layers they had before.
+	protected bool m_bPartsHidden;
+	protected ref map<IEntity, int> m_mPhysicsLayers = new map<IEntity, int>();
+
 	//! Server: picked for this match.
 	protected bool m_bSelected;
 
@@ -193,9 +197,8 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: hide the hut (not picked for this match) or show it again. Replicated: clients apply
-	//! the same flags in OnHiddenChanged. The hut is invisible and not traceable; if its mesh has
-	//! physics collision, that stays.
+	//! Server: hide the hut (not picked for this match) or show it again. Replicated: clients do the
+	//! same in OnHiddenChanged (see ApplyHidden).
 	void ServerSetHidden(bool hidden)
 	{
 		if (!Replication.IsServer())
@@ -237,7 +240,13 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 		if (!owner)
 			return;
 
-		bool playing = m_hMusic != AudioHandle.Invalid && AudioSystem.IsSoundPlayed(m_hMusic);
+		// Again every second: a client can receive parts of the hut (or the flag) after the change.
+		if (m_bHidden || m_bPartsHidden)
+			ApplyHidden();
+
+		// IsSoundPlayed is true once a sound has FINISHED. Read the other way round, a new copy of the
+		// looping song was started every second on top of the running ones.
+		bool playing = m_hMusic != AudioHandle.Invalid && !AudioSystem.IsSoundPlayed(m_hMusic);
 
 		// The song of the hut changed (new round): start over with the new one.
 		if (playing && m_iMusicSong != m_iSong)
@@ -296,16 +305,77 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Hide or show every part of the hut. The VISIBLE flag alone is not enough: the lamp in the hut
+	//! keeps shining and the stall keeps its collision, so lights are switched off and the physics
+	//! bodies taken out of every interaction layer as well.
 	protected void ApplyHidden()
 	{
 		IEntity owner = GetOwner();
-		if (!owner)
+		if (!owner || (!m_bHidden && !m_bPartsHidden))
 			return;
 
-		if (m_bHidden)
-			owner.ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
-		else
-			owner.SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, true);
+		array<IEntity> parts = {};
+		CollectParts(owner, parts);
+
+		int lights;
+		int bodies;
+		foreach (IEntity part : parts)
+		{
+			if (m_bHidden)
+				part.ClearFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, false);
+			else
+				part.SetFlags(EntityFlags.VISIBLE | EntityFlags.TRACEABLE, false);
+
+			LightEntity light = LightEntity.Cast(part);
+			if (light)
+			{
+				light.SetEnabled(!m_bHidden);
+				lights++;
+			}
+
+			Physics physics = part.GetPhysics();
+			if (!physics)
+				continue;
+
+			bodies++;
+			if (m_bHidden)
+			{
+				int layer = physics.GetInteractionLayer();
+				if (layer != 0)
+				{
+					m_mPhysicsLayers.Set(part, layer);
+					physics.SetInteractionLayer(0);
+				}
+			}
+			else if (m_mPhysicsLayers.Contains(part))
+			{
+				physics.SetInteractionLayer(m_mPhysicsLayers.Get(part));
+			}
+		}
+
+		if (!m_bHidden)
+			m_mPhysicsLayers.Clear();
+
+		// Once per change. A hut is made of the point, the stall, its decoration, the lamp and the
+		// lamp's light: fewer parts than that means the prefab's children are not attached.
+		if (m_bPartsHidden != m_bHidden)
+			Print(string.Format("GRAD_SITM Delivery: hut at %1 hidden=%2, %3 parts, %4 lights, %5 physics bodies.", owner.GetOrigin(), m_bHidden, parts.Count(), lights, bodies));
+
+		m_bPartsHidden = m_bHidden;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The entity and all its children, depth first.
+	protected void CollectParts(notnull IEntity entity, notnull array<IEntity> parts)
+	{
+		parts.Insert(entity);
+
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			CollectParts(child, parts);
+			child = child.GetSibling();
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------

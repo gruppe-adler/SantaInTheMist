@@ -98,6 +98,14 @@ While the sack lies on the ground and the hunt is running, it shoots a flare str
 - **Debug:** delivery hold is 5 s (`SIDE_HOLD_SECONDS`, `FINAL_HOLD_SECONDS`, and `Duration` in both delivery prefabs). Set back to 20 / 90 for real matches.
 - **Uniforms (same weapons, different look):** BLUFOR (special forces) = US BDU, PASGT helmet, ALICE vest, fingerless leather gloves. OPFOR (mafia slot) = tracksuits (8 jackets x 8 pants from ClassicTracksuits) with flat cap / black beanie / ushanka and wool gloves. INDFOR (rebels slot) = civilian clothes (denim jackets, raincoats, turtlenecks, cotton shirts, work trousers), knitted / trucker / flat caps, wool gloves, no vests. Edit `Configs/Gearscripts/SITM_GS_US|MAFIA|FIA.conf` (`m_DefaultClothing`).
 
+## After the first test session
+- **Music:** the huts started a new copy of the song every second (`IsSoundPlayed` means "finished"). Fixed.
+- **Wake-up:** unconscious players wake up after 10-30 s (`GRAD_SITM_Config.WAKE_UP_*`, `GameMode/GRAD_SITM_WakeUp.c`). Bleeding stops, blood, resilience and ACE vital signs are restored, wounds stay. A downed player can still be killed.
+- **Spectators:** the tasks show as map markers on the spectator map (`Info/GRAD_SITM_SpectatorTasks.c`).
+- **Circles:** the newest shout and the newest sack signal are red, older ones gray.
+- **Unused huts:** hiding now also switches the lamp off and removes the collision (`GRAD_SITM_DeliveryComponent.ApplyHidden`). The delivery prefabs got `Hierarchy` components so the stall and its decoration are attached. The log line "GRAD_SITM Delivery: hut at ... hidden=1, N parts" should show 5 parts and 1 light.
+- **Santa's beard:** put on right after COALITION dresses Santa (`GameMode/GRAD_SITM_SantaBeard.c`).
+
 ## Explainer video, shot in the game
 
 `Scripts/Game/GRAD_SITM/Info/GRAD_SITM_Explainer.c` is a scripted camera that flies the shot list of

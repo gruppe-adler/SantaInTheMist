@@ -40,6 +40,9 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 	//! Server: the spawned sack entity of this match.
 	protected IEntity m_Sack;
 
+	protected ref GRAD_SITM_WakeUp m_WakeUp = new GRAD_SITM_WakeUp();                     //!< server
+	protected ref GRAD_SITM_SpectatorTasks m_SpectatorTasks = new GRAD_SITM_SpectatorTasks();   //!< every machine with a screen
+
 	protected bool m_bFreezeWasActive;   //!< COALITION's safestart has actually switched on
 	protected int m_iFreezeWaitTicks;    //!< seconds spent waiting for it to switch on
 
@@ -93,6 +96,9 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		super.OnPostInit(owner);
 		s_Instance = this;
 
+		if (!System.IsConsoleApp() && GetGame().InPlayMode())
+			m_SpectatorTasks.Start();
+
 		if (!Replication.IsServer())
 			return;
 
@@ -114,6 +120,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		GetGame().GetCallqueue().Remove(EndHeadStart);
 		GetGame().GetCallqueue().Remove(ServerTick);
 		GetGame().GetCallqueue().Remove(AdvanceToAfterAction);
+		m_SpectatorTasks.Stop();
 		if (s_Instance == this)
 			s_Instance = null;
 		super.OnDelete(owner);
@@ -294,6 +301,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		m_iSingleSideTicks = 0;
 		m_mHeadStartPos.Clear();
 		m_aEarlyMoveAnnounced.Clear();
+		m_WakeUp.Reset();
 
 		if (m_Sack)
 			SCR_EntityHelper.DeleteEntityAndChildren(m_Sack);
@@ -416,6 +424,9 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 	//! resolve the same way every time: 1 final delivery, 2 exfil, 3 last side alive, 4 timeout.
 	protected void ServerTick()
 	{
+		if (m_ePhase == GRAD_SITM_EPhase.HEAD_START || m_ePhase == GRAD_SITM_EPhase.HUNT)
+			m_WakeUp.Tick();
+
 		if (m_ePhase == GRAD_SITM_EPhase.HEAD_START)
 		{
 			CheckEarlyMovers();

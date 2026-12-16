@@ -8,6 +8,8 @@ class GRAD_SITM_Assets
 {
 	// --- Sack and deliveries -------------------------------------------------------------------
 	static const ResourceName SACK            = "{81C4C1CAA8FEFC37}Prefabs/Props/Civilian/SantasSack.et";   //!< the base model
+	//! Santa's beard (Santa mod), worn in the mod's facewear slot.
+	static const ResourceName SANTA_BEARD     = "{9B47DB56844972C7}PrefabsEditable/J611/Santa/E_J611_SantaBeard.et";
 	static const ResourceName SACK_PREFAB     = "{B8B4D3CF33B50A1D}Prefabs/GRAD_SITM_Sack.et";               //!< ours, with the sack component. This is what gets spawned.
 	// Santa's shout sounds (Sounds/Santa_*.acp, made from the six recordings: santa_hoho_1..3, santa_hoho_release,
 	// santa_suppress_1..2). One audio project per loudness tier (volume and dullness baked into the sample).

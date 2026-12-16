@@ -1,6 +1,8 @@
 GenericEntity {
  ID "5C2A91E04B7D3F20"
  components {
+  Hierarchy "{5C2A91E04B7D3D01}" {
+  }
   GRAD_SITM_DeliveryComponent "{5C2A91E04B7D3F21}" {
    m_bIsFinal 0
   }
@@ -35,7 +37,20 @@ GenericEntity {
  {
   GenericEntity : "{FB94BD14D9992F8D}Prefabs/Structures/Christmas_Market/Market_Stall_01.et" {
    ID "5C2A91E04B7D3F40"
+   components {
+    Hierarchy "{5C2A91E04B7D3D02}" {
+    }
+   }
    coords 0 0 0
+   {
+    GenericEntity {
+     ID "66E9001B2EC019FD"
+     components {
+      Hierarchy "{5C2A91E04B7D3D03}" {
+      }
+     }
+    }
+   }
   }
  }
 }
