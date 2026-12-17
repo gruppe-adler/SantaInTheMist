@@ -67,9 +67,45 @@ class GRAD_SITM_Sides
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! Server: is the player in the Santa slot (CIV side, UNARMED role) still in the game? A knocked out
+	//! Santa counts as alive.
+	static bool IsSantaAlive()
+	{
+		COA_SlottingManager slottingManager = COA_SlottingManager.GetInstance();
+		if (!slottingManager)
+			return false;
+
+		array<int> slotIds = slottingManager.GetAllSlotIds();
+		foreach (int slotId : slotIds)
+		{
+			COA_SlotData slotData = slottingManager.GetSlotData(slotId);
+			if (!slotData || slotData.GetSlotFactionKey() != "CIV" || slotData.GetSlotRole() != COA_EGearRole.UNARMED)
+				continue;
+
+			int playerId = slotData.GetSlotCurrentPlayerId();
+			return playerId > 0 && GetGame().GetPlayerManager().IsPlayerConnected(playerId) && !slottingManager.IsPlayerConsideredDead(playerId);
+		}
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	static bool IsHunter(GRAD_SITM_ESide side)
 	{
 		return side == GRAD_SITM_ESide.SPECIAL_FORCES || side == GRAD_SITM_ESide.MAFIA || side == GRAD_SITM_ESide.REBELS;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The team's name for on-screen text.
+	static string DisplayName(GRAD_SITM_ESide side)
+	{
+		switch (side)
+		{
+			case GRAD_SITM_ESide.SANTA: return "Santa team";
+			case GRAD_SITM_ESide.SPECIAL_FORCES: return "Special forces";
+			case GRAD_SITM_ESide.MAFIA: return "Mafia";
+			case GRAD_SITM_ESide.REBELS: return "Rebels";
+		}
+		return "nobody";
 	}
 
 	//------------------------------------------------------------------------------------------------

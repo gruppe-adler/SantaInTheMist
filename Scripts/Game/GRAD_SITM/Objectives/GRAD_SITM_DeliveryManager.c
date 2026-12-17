@@ -348,6 +348,7 @@ class GRAD_SITM_DeliveryManager
 
 		GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.DELIVERY_DONE, m_iDeliveriesDone);
 		m_OnDelivery.Invoke(m_iDeliveriesDone, false);
+		GRAD_SITM_Alliance.ServerOpenPick();
 
 		if (m_iDeliveriesDone >= GRAD_SITM_Config.SIDE_DELIVERIES_NEEDED)
 			OpenFinal();

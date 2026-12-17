@@ -122,14 +122,16 @@ class GRAD_SITM_Config
 	static const float  SACK_FLARE_INTERVAL_S    = 20;
 
 	// --- Sack signals: [min, max] interval in seconds, radius in metres ------------------------
-	static const int   SIGNAL_SANTA_INTERVAL_MIN = 120;
-	static const int   SIGNAL_SANTA_INTERVAL_MAX = 180;
 	static const int   SIGNAL_SANTA_RADIUS_M     = 300;
-	static const int   SIGNAL_HUNTER_INTERVAL_MIN = 60;
-	static const int   SIGNAL_HUNTER_INTERVAL_MAX = 90;
+	//! A hunter carrier gives signals this often while Santa lives ...
+	static const int   SIGNAL_HUNTER_INTERVAL_MIN = 120;
+	static const int   SIGNAL_HUNTER_INTERVAL_MAX = 180;
+	//! ... and this often once Santa is dead: the reason not to kill him (proposed).
+	static const int   SIGNAL_NO_SANTA_INTERVAL_MIN = 60;
+	static const int   SIGNAL_NO_SANTA_INTERVAL_MAX = 90;
 	static const int   SIGNAL_HUNTER_RADIUS_M    = 240;
 	static const float SIGNAL_VEHICLE_INTERVAL_FACTOR = 0.5;  //!< (proposed) halved ...
-	static const int   SIGNAL_VEHICLE_INTERVAL_FLOOR  = 60;   //!< ... but never below this
+	static const int   SIGNAL_VEHICLE_INTERVAL_FLOOR  = 30;   //!< ... but never below this
 	static const float SIGNAL_VEHICLE_RADIUS_FACTOR   = 0.8;
 	static const int   SIGNAL_MARKER_LIFETIME_S  = 150;   //!< (proposed)
 	//! Decided: timed signals stop while the dropped-sack task shows (exact position instead).

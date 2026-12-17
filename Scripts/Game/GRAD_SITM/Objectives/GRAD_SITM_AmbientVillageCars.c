@@ -82,6 +82,15 @@ class GRAD_SITM_AmbientVillageCars
 		m_iSingles = 0;
 		m_mCellCount.Clear();
 		m_aBag.Clear();
+
+		// The road network is only reachable through the AIWorld: without one no spot is ever found.
+		if (!SCR_AIWorld.Cast(GetGame().GetAIWorld()))
+		{
+			Print("GRAD_SITM Village cars: the world has no SCR_AIWorld, so no roads and no cars. Add SCR_AIWorld_Eden.et to the world.", LogLevel.ERROR);
+			m_bStarted = false;
+			return;
+		}
+
 		Print(string.Format("GRAD_SITM Village cars: looking for villages, target %1 cars.", m_iTarget));
 		GetGame().GetCallqueue().CallLater(Step, BATCH_DELAY_MS, false);
 	}

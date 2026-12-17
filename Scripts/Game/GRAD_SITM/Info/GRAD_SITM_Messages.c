@@ -1,5 +1,6 @@
 //------------------------------------------------------------------------------------------------
-//! Everything the mode announces to players. Messages never name a player or a side.
+//! Everything the mode announces to players. Messages never name a player or a side (except who won
+//! together with Santa, at the end).
 //! One enum so every system sends the same way: GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.X, arg).
 //! Server only. Goes to EVERY connected player (dead, spectating, any side) as a popup line.
 //!
@@ -24,7 +25,9 @@ enum GRAD_SITM_EMessage
 	EXFIL_STARTED,      //!< everyone, without the location
 	EXFIL_RESET,
 	MINUTES_LEFT,       //!< arg = minutes left (10, 5)
-	MATCH_END           //!< arg = GRAD_SITM_EWinReason
+	MATCH_END,          //!< arg = GRAD_SITM_EWinReason
+	SANTA_WINS_ALONE,   //!< after MATCH_END
+	SANTA_WINS_SHARED   //!< after MATCH_END, arg = the GRAD_SITM_ESide that shares the win
 }
 
 //------------------------------------------------------------------------------------------------
@@ -108,6 +111,15 @@ class GRAD_SITM_Messages
 						return "The match is over: time is up.";
 				}
 				return "The match is over.";
+			}
+
+			case GRAD_SITM_EMessage.SANTA_WINS_ALONE:
+				return "Santa wins alone. A glorious Christmas!";
+
+			case GRAD_SITM_EMessage.SANTA_WINS_SHARED:
+			{
+				GRAD_SITM_ESide side = arg;
+				return string.Format("Santa wins, and the %1 share the victory.", GRAD_SITM_Sides.DisplayName(side));
 			}
 		}
 

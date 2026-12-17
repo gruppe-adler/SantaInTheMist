@@ -248,3 +248,6 @@ Vehicle SpawnVehicleIndfor : "{D6D6234A989BE564}Prefabs/Vehicles/Wheeled/T601/T6
 Vehicle SpawnVehicleOpfor : "{F69FB3BEBCF96315}Prefabs/Vehicles/Wheeled/T601/T601_grey.et" {
  coords 3080.931 118.41 5222.228
 }
+SCR_AIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ coords 6944.629 107.291 6498.12
+}

@@ -36,6 +36,11 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 	[RplProp()]
 	protected int m_iSong = -1;
 
+	//! Replicated: the name tag on the present. -1 = no present, else the current partner
+	//! (GRAD_SITM_ESide, NONE = no team named). The same on every present.
+	[RplProp()]
+	protected int m_iNameTag = -1;
+
 	//! Local (every machine with sound): the music of this hut.
 	protected AudioHandle m_hMusic = AudioHandle.Invalid;
 	protected int m_iMusicSong = -1;
@@ -412,6 +417,36 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 		m_bDelivered = true;
 		ServerSetOpen(false);
 		SpawnPresent();
+
+		// The final delivery ends the match, only side presents get a name tag.
+		if (!m_bIsFinal)
+			ServerSetNameTag(GRAD_SITM_Alliance.GetPartner());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: write on the present's name tag.
+	void ServerSetNameTag(int side)
+	{
+		if (!Replication.IsServer() || m_iNameTag == side)
+			return;
+
+		m_iNameTag = side;
+		Replication.BumpMe();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	bool HasNameTag()
+	{
+		return m_iNameTag >= 0;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	string GetNameTagText()
+	{
+		GRAD_SITM_ESide side = m_iNameTag;
+		if (side == GRAD_SITM_ESide.NONE)
+			return "The name tag reads: no team named.";
+		return string.Format("The name tag reads: \"For the %1\".", GRAD_SITM_Sides.DisplayName(side));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -426,6 +461,7 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 		m_iPickIndex = -1;
 		ServerSetOpen(false);
 		ServerSetHidden(false);
+		ServerSetNameTag(-1);
 
 		if (m_Present)
 			SCR_EntityHelper.DeleteEntityAndChildren(m_Present);

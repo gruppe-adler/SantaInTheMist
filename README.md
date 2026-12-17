@@ -41,6 +41,7 @@ Who is friendly to whom is set in the faction manager inside the lobby prefab (W
 | `Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Side.et` | at least 10 | each match picks 6; keep them 1-2 km apart (code minimum 800 m) |
 | `Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Final.et` | at least 2 | each match picks 1 |
 | `Prefabs/Objectives/GRAD_SITM_Exfil_SpecialForces.et`, `_Mafia.et`, `_Rebels.et` | 1 each | 1.5-2 km from the delivery area centre |
+| `Prefabs/AI/SCR_AIWorld_Eden.et` (vanilla) | 1 (already in the layer) | needed for the road network; without it no village cars spawn |
 | `Prefabs/Objectives/GRAD_SITM_AmbientCarSpot.et` | about 20 | inside garages only (floor level, rotated the way the car should face); one random civilian car spawns on each at head start |
 | COALITION spawn points | 4 (already in the layer) | hunter starts at least 1.5 km apart, 1.5-2.5 km from the delivery area |
 | Team cars (`T601`: white Santa, green special forces, grey mafia, orange rebels) | 4 (already in the layer) | next to each spawn point, move as needed |
@@ -54,7 +55,7 @@ Win conditions are checked once a second in this order: final delivery, exfil, o
 
 - One life, then spectator. 60 minutes from the start of the hunt. Head start 60 s.
 - 4 of 6 side deliveries (hold 20 s), then the final one (hold 90 s). Everyone sees all points.
-- Sack signals every 2-3 min, 300 m circle. Hunters carrying: 60-90 s, 240 m. Vehicle: halved, x0.8.
+- Sack signals every 2-3 min, 300 m circle. Hunters carrying: 120-180 s while Santa lives, 60-90 s once he is dead, 240 m. In a vehicle the interval is halved (60-90 s, or 30-45 s with Santa dead) and the circle x0.8.
 - Dropped sack: task for all sides at its exact position; timed signals pause while it shows.
 - Hunter win: hold the exfil for 300 s. An exfil running at minute 60 may finish.
 - Timeout: last hunter side to carry the sack wins; if none ever did, all three share.
@@ -89,6 +90,14 @@ While the sack lies on the ground and the hunt is running, it shoots a flare str
 - Sounds: `Sounds/Santa_*.wav|acp` are made from `santa_hoho_1..3`, `santa_hoho_release` and `santa_suppress_1..2` (mono, with quieter and duller Mid and Far copies). To change a recording, replace the Near wav and regenerate the Mid and Far copies (quieter, low-passed).
 - Tuning: `GRAD_SITM_Config.SHOUT_*`.
 
+
+## Santa's partner
+- After every side delivery Santa may name one hunter side or nobody. Only the named side is told; a replaced side is not.
+- A dialog with buttons opens by itself (`Configs/UI/GRAD_SITM_PartnerDialog.conf`). After "Later", the action "Choose your partner" at a present opens it again. Keys also work while the dialog is closed: **Num 1** special forces, **Num 2** mafia, **Num 3** rebels, **Num 0** nobody.
+- The latest choice counts. The choice stays open until the next delivery and does not add up; not choosing keeps the current partner.
+- If Santa's team wins, the partner shares the win, otherwise Santa wins alone.
+- Every present has a name tag anyone can read (action "Read the name tag"). All of them show the current partner, or "no team named".
+- Code: `GameMode/GRAD_SITM_Alliance.c`, `Objectives/GRAD_SITM_NameTagAction.c`.
 
 ## Music, ambient cars, gear (latest changes)
 - **Music at the huts:** every hut that is in use plays one of three Christmas songs (random per hut and match, `GRAD_SITM_DeliveryComponent.m_iSong`, replicated). The songs are `Sounds/Music/Santa_Song1-3` (Peace of Christmas, Room by the Fire, More Than Santa Knows; mono 32 kHz wav converted from the mp3s). Each `.acp` loops forever, is 3D and fades out towards 300 m (`innerRange 30`, `outerRange 300`, `volume_dB -4`). Every client starts a song when the local player is within 320 m and stops it beyond 380 m. Hidden huts are silent. Delete `resourceDatabase.rdb` / reload Workbench once so the new wav / acp files register.

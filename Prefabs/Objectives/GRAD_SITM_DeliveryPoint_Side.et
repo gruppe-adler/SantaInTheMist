@@ -31,6 +31,23 @@ GenericEntity {
      }
      Duration 5
     }
+    GRAD_SITM_ReadNameTagAction "{5C2A91E04B7D3F67}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F68}" {
+      Name "Read the name tag"
+     }
+     Duration 2
+    }
+    GRAD_SITM_ChoosePartnerAction "{5C2A91E04B7D3F69}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F6A}" {
+      Name "Choose your partner"
+     }
+    }
    }
   }
  }

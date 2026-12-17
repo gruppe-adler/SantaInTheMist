@@ -71,11 +71,11 @@ class GRAD_SITM_SantaShout
 	protected TextWidget m_wText;      //!< small caption above the bar
 	protected TextWidget m_wCounter;   //!< seconds left, next to the bar
 
-	protected const int HUD_WIDTH = 340;
-	protected const int HUD_HEIGHT = 44;
+	protected const int HUD_WIDTH = 420;
+	protected const int HUD_HEIGHT = 52;
 	protected const int HUD_BAR_X = 8;
-	protected const int HUD_BAR_Y = 25;
-	protected const int HUD_BAR_WIDTH = 250;
+	protected const int HUD_BAR_Y = 30;
+	protected const int HUD_BAR_WIDTH = 330;
 	protected const int HUD_BAR_HEIGHT = 12;
 
 	//------------------------------------------------------------------------------------------------
@@ -552,7 +552,7 @@ class GRAD_SITM_SantaShout
 		FrameSlot.SetAnchorMax(widget, 0, 0);
 		FrameSlot.SetSizeToContent(widget, false);
 		FrameSlot.SetSize(widget, w, h);
-		FrameSlot.SetOffsets(widget, x, y, 0, 0);
+		FrameSlot.SetPos(widget, x, y);
 		return widget;
 	}
 
@@ -566,7 +566,7 @@ class GRAD_SITM_SantaShout
 		FrameSlot.SetAnchorMax(label, 0, 0);
 		FrameSlot.SetSizeToContent(label, false);
 		FrameSlot.SetSize(label, w, h);
-		FrameSlot.SetOffsets(label, x, y, 0, 0);
+		FrameSlot.SetPos(label, x, y);
 		label.SetExactFontSize(fontSize);
 		return label;
 	}
@@ -596,7 +596,7 @@ class GRAD_SITM_SantaShout
 		FrameSlot.SetAnchorMax(m_wRoot, 0.5, 1);
 		FrameSlot.SetSizeToContent(m_wRoot, false);
 		FrameSlot.SetSize(m_wRoot, HUD_WIDTH, HUD_HEIGHT);
-		FrameSlot.SetOffsets(m_wRoot, -HUD_WIDTH * 0.5, -150, 0, 0);
+		FrameSlot.SetPos(m_wRoot, -HUD_WIDTH * 0.5, -150);
 
 		// Dark panel and the empty track of the bar.
 		CreateRect(workspace, m_wRoot, Color.FromRGBA(8, 8, 10, 200), 0, 0, HUD_WIDTH, HUD_HEIGHT);
@@ -608,8 +608,8 @@ class GRAD_SITM_SantaShout
 		if (m_bHudHidden)
 			m_wRoot.SetVisible(false);
 
-		m_wText = CreateLabel(workspace, m_wRoot, HUD_BAR_X, 4, HUD_BAR_WIDTH, 18, 14);
-		m_wCounter = CreateLabel(workspace, m_wRoot, HUD_BAR_X + HUD_BAR_WIDTH + 10, 12, 70, 28, 22);
+		m_wText = CreateLabel(workspace, m_wRoot, HUD_BAR_X, 4, HUD_WIDTH - HUD_BAR_X * 2, 18, 14);
+		m_wCounter = CreateLabel(workspace, m_wRoot, HUD_BAR_X + HUD_BAR_WIDTH + 10, 22, 66, 28, 22);
 	}
 
 	//------------------------------------------------------------------------------------------------

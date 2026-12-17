@@ -312,6 +312,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		DisconnectObjectiveManagers();
 		GRAD_SITM_Markers.ServerReset();
 		GRAD_SITM_SantaShout.ServerReset();
+		GRAD_SITM_Alliance.ServerReset();
 		GRAD_SITM_DeliveryManager.Reset();
 
 		m_iDeliveries = 0;
@@ -667,6 +668,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		SetPhase(GRAD_SITM_EPhase.ENDED);
 
 		GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.MATCH_END, reason);
+		GRAD_SITM_Alliance.ServerMatchEnded(winner);
 		Print(string.Format("GRAD_SITM: match over, reason %1, winner %2.", typename.EnumToString(GRAD_SITM_EWinReason, reason), typename.EnumToString(GRAD_SITM_ESide, winner)));
 
 		// Winner and reason stay visible for a moment, then COALITION shows its after action screen.

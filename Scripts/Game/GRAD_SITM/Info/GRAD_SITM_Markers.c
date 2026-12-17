@@ -34,9 +34,9 @@ class GRAD_SITM_SignalData
 //! Sack signals: timer on the server, map markers and circles on every client.
 //!
 //! Interval and radius by situation (see GRAD_SITM_Config):
-//!   Santa team, on foot   120-180 s, 300 m
-//!   Hunter carries         60-90 s,  240 m
-//!   In a vehicle           interval x0.5 (min 60 s), radius x0.8   (proposed)
+//!   Santa team carries    no timed signals (Santa's shout instead)
+//!   Hunter carries        120-180 s while Santa lives, 60-90 s once he is dead, 240 m
+//!   In a vehicle           interval x0.5 (min 30 s), radius x0.8   (proposed)
 //!   On the ground          no timed signals, exact task instead    (proposed)
 //! Markers disappear after GRAD_SITM_Config.SIGNAL_MARKER_LIFETIME_S (150 s, proposed).
 //!
@@ -68,7 +68,7 @@ class GRAD_SITM_Markers
 	protected int m_iHuntSeconds;         //!< seconds since ServerStart (the time stamp)
 	protected int m_iNextId;
 	protected float m_fNextSignalIn = -1; //!< seconds until the next signal, < 0 = not scheduled (nobody carries it)
-	protected bool m_bLastSanta;
+	protected bool m_bLastSantaAlive;
 	protected bool m_bLastVehicle;
 
 	// Client
@@ -85,16 +85,12 @@ class GRAD_SITM_Markers
 
 	//------------------------------------------------------------------------------------------------
 	//! Pure helper, no engine API: how long until the next signal, in seconds.
-	//! carrierIsSanta: Santa team vs hunter. inVehicle: halved with a floor.
-	static float NextIntervalSeconds(bool carrierIsSanta, bool inVehicle)
+	//! For a hunter carrier. santaAlive: slower signals. inVehicle: halved with a floor.
+	static float NextIntervalSeconds(bool santaAlive, bool inVehicle)
 	{
-		int minS, maxS;
-		if (carrierIsSanta)
-		{
-			minS = GRAD_SITM_Config.SIGNAL_SANTA_INTERVAL_MIN;
-			maxS = GRAD_SITM_Config.SIGNAL_SANTA_INTERVAL_MAX;
-		}
-		else
+		int minS = GRAD_SITM_Config.SIGNAL_NO_SANTA_INTERVAL_MIN;
+		int maxS = GRAD_SITM_Config.SIGNAL_NO_SANTA_INTERVAL_MAX;
+		if (santaAlive)
 		{
 			minS = GRAD_SITM_Config.SIGNAL_HUNTER_INTERVAL_MIN;
 			maxS = GRAD_SITM_Config.SIGNAL_HUNTER_INTERVAL_MAX;
@@ -256,19 +252,21 @@ class GRAD_SITM_Markers
 			return;
 		}
 
+		bool santaAlive = GRAD_SITM_Sides.IsSantaAlive();
+
 		if (m_fNextSignalIn < 0)
 		{
-			m_fNextSignalIn = NextIntervalSeconds(carrierIsSanta, inVehicle);
-			m_bLastSanta = carrierIsSanta;
+			m_fNextSignalIn = NextIntervalSeconds(santaAlive, inVehicle);
+			m_bLastSantaAlive = santaAlive;
 			m_bLastVehicle = inVehicle;
 			return;
 		}
 
-		// Santa team <-> hunter, or into / out of a vehicle: the new situation may shorten the wait.
-		if (carrierIsSanta != m_bLastSanta || inVehicle != m_bLastVehicle)
+		// Santa died, or into / out of a vehicle: the new situation may shorten the wait.
+		if (santaAlive != m_bLastSantaAlive || inVehicle != m_bLastVehicle)
 		{
-			m_fNextSignalIn = Math.Min(m_fNextSignalIn, NextIntervalSeconds(carrierIsSanta, inVehicle));
-			m_bLastSanta = carrierIsSanta;
+			m_fNextSignalIn = Math.Min(m_fNextSignalIn, NextIntervalSeconds(santaAlive, inVehicle));
+			m_bLastSantaAlive = santaAlive;
 			m_bLastVehicle = inVehicle;
 		}
 
@@ -277,7 +275,7 @@ class GRAD_SITM_Markers
 			return;
 
 		CreateSignal(sack.GetSackPosition(), RadiusMeters(carrierIsSanta, inVehicle));
-		m_fNextSignalIn = NextIntervalSeconds(carrierIsSanta, inVehicle);
+		m_fNextSignalIn = NextIntervalSeconds(santaAlive, inVehicle);
 	}
 
 	//------------------------------------------------------------------------------------------------

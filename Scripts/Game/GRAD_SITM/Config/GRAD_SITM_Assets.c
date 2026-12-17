@@ -203,6 +203,9 @@ class GRAD_SITM_Assets
 			case 4:
 				cars.Insert("{6303FEB76E4B719A}Prefabs/Vehicles/Wheeled/T601/T601_beige.et");
 				cars.Insert("{18DB666895492297}Prefabs/Vehicles/Wheeled/T601/T601_blue.et");
+				cars.Insert("{99EAA21F54EFE595}Prefabs/Vehicles/Wheeled/T601/T601_beige_twoTone.et");
+				cars.Insert("{4A5D95F81DBAC29F}Prefabs/Vehicles/Wheeled/T601/T601_blue_twoTone.et");
+				cars.Insert("{F185576106FA87E7}Prefabs/Vehicles/Wheeled/T601/T601_orange_twoTone.et");
 				break;
 			case 5:
 				cars.Insert("{57A441224AC02CF3}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_Randomized.et");
@@ -229,5 +232,8 @@ class GRAD_SITM_Assets
 		cars.Insert("{02582024FDD52845}Prefabs/Vehicles/Wheeled/V2101/V2101_yellow.et");
 		cars.Insert("{6303FEB76E4B719A}Prefabs/Vehicles/Wheeled/T601/T601_beige.et");
 		cars.Insert("{18DB666895492297}Prefabs/Vehicles/Wheeled/T601/T601_blue.et");
+		cars.Insert("{99EAA21F54EFE595}Prefabs/Vehicles/Wheeled/T601/T601_beige_twoTone.et");
+		cars.Insert("{4A5D95F81DBAC29F}Prefabs/Vehicles/Wheeled/T601/T601_blue_twoTone.et");
+		cars.Insert("{F185576106FA87E7}Prefabs/Vehicles/Wheeled/T601/T601_orange_twoTone.et");
 	}
 }
