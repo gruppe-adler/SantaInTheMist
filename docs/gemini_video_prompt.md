@@ -61,8 +61,8 @@ Narration: "Santa wins by delivering presents: four huts, twenty seconds each, t
 
 **Shot 8 - Stealing the sack, exfil (8 s)**
 Prompt: A hunter in a dark suit grabs the brown sack from the snow and slings it on his back; his team form a circle around a glowing marker in a snowy field at night while a pulsing circle on a map shows his position. Tense, dramatic.
-Caption: TAKE THE SACK - HOLD YOUR EXFIL FOR 300 S
-Narration: "Hunters win by taking the sack and holding their own exfil zone for five minutes, with the most players around it. But the carrier gives away a circle on the map too."
+Caption: TAKE THE SACK - HOLD AN EXFIL FOR 300 S
+Narration: "Hunters win by taking the sack and holding an exfil zone for five minutes, with the most players around it. But the carrier gives away a circle on the map too."
 
 **Shot 9 - Win conditions and call to join (8 s)**
 Prompt: Slow dawn-like blue light over the village, Santa's hat lying in the snow next to a present, a flare falling softly; then the camera pulls up and away over the misty forest. Warm lantern glow fades into the dark.
@@ -71,7 +71,7 @@ Narration: "Santa's team wins by the final delivery. Hunters win with the sack, 
 
 ## 4. NARRATION SCRIPT (about 75 s at a relaxed pace)
 
-One night. One island. And Santa is being hunted. Ten to twenty players, four teams, one life each. Santa and his elf are up against special forces, a mafia crew, and rebels. Santa carries the sack and holds only a pistol. He gets a one-minute head start. But every sixty seconds he gives himself away: a loud HO HO HO, a red flare, and a circle on everyone's map. You can hear it from kilometres away, and the closer you are, the louder it gets. Santa can hold the shout back to stay hidden, but it drains his stamina, and then it comes out anyway. He wins by delivering presents: four huts, twenty seconds each, then one final hut, ninety seconds. Hunters win by taking the sack and holding their own exfil for five minutes, or by being the last side standing. The sack carrier gives away a circle on the map too. Santa in the Mist. Join us: [server name / Discord link].
+One night. One island. And Santa is being hunted. Ten to twenty players, four teams, one life each. Santa and his elf are up against special forces, a mafia crew, and rebels. Santa carries the sack and holds only a pistol. He gets a one-minute head start. But every sixty seconds he gives himself away: a loud HO HO HO, a red flare, and a circle on everyone's map. You can hear it from kilometres away, and the closer you are, the louder it gets. Santa can hold the shout back to stay hidden, but it drains his stamina, and then it comes out anyway. He wins by delivering presents: four huts, twenty seconds each, then one final hut, ninety seconds. Hunters win by taking the sack and holding an exfil for five minutes, or by being the last side standing. The sack carrier gives away a circle on the map too. Santa in the Mist. Join us: [server name / Discord link].
 
 ## 5. Verify before posting
 

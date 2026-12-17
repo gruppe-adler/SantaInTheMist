@@ -9,7 +9,8 @@ class GRAD_SITM_SackComponentClass : ScriptComponentClass
 //!
 //! Rules (from the plan):
 //!  - Pick up: anyone alive, when ON_GROUND.
-//!  - Hand over: a teammate of the carrier. Enemies cannot take it from a living carrier.
+//!  - Hand over: a teammate of the carrier. Enemies cannot take it from a living carrier, unless that
+//!    carrier is tied up (ACE Captives), then anyone may.
 //!  - Drop on purpose: input action GRAD_SITM_DropSack (default K, HUD hint). Forced drops: see GRAD_SITM_EDropReason.
 //!  - Vehicles: lies on the roof (child of the vehicle root) while the carrier sits in it, back on the carrier on exit.
 //!  - Carrier may drive, sprint, aim and swim. The sack only drops on purpose, on death, when unconscious, or on disconnect.
@@ -17,6 +18,8 @@ class GRAD_SITM_SackComponentClass : ScriptComponentClass
 //!    in hands (checked by the server tick, not on the first 3 s), disconnect (game mode event
 //!    SCR_BaseGameMode.GetOnPlayerDisconnected), deep water (sack floats at the surface). A carrier
 //!    in a vehicle drops it beside the vehicle. Positions per reason: ComputeDropPosition.
+//!  - Every drop ends on a reachable spot (FindDropSpot). A floating sack washes ashore after
+//!    SACK_ASHORE_SECONDS. A deleted sack is replaced by the game mode (ServerRestore).
 //!  - Side effects of pickup / drop (server): announcement to everyone (GRAD_SITM_Messages), the
 //!    dropped-sack task (GRAD_SITM_TaskService), the hunter-carried note for the timeout rule.
 //!
@@ -56,6 +59,19 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	[RplProp(onRplName: "OnStateReplicated")]
 	protected bool m_bFloating;
 
+	//! Where the sack was dropped (position and heading), zero before the first drop. The engine does
+	//! not replicate the attachment, so a client takes the sack off and puts it there itself.
+	[RplProp(onRplName: "OnStateReplicated")]
+	protected vector m_vDropPos;
+	[RplProp(onRplName: "OnStateReplicated")]
+	protected float m_fDropYaw;
+
+	//! The carrier is tied up (ACE Captives): anyone may take the sack. Replicated for the HUD hint.
+	[RplProp()]
+	protected bool m_bCarrierTied;
+
+	protected float m_fFloatSeconds;                             //!< server: how long it has been floating
+
 	protected static GRAD_SITM_SackComponent s_Instance;
 
 	protected ref ScriptInvoker m_OnDropped = new ScriptInvoker();     //!< (GRAD_SITM_EDropReason reason, vector pos)
@@ -65,6 +81,7 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	protected SimulationState m_eSavedSimState;      //!< simulation state of the rigid body before it was frozen
 	protected bool m_bSimStateSaved;
 	protected bool m_bPhysicsFrozen;
+	protected int m_iSolidLayer;                     //!< interaction layer while the sack lies on the ground
 
 	//! Server only: forced-drop bookkeeping.
 	protected IEntity m_Carrier;                                  //!< the character that carries it (weak)
@@ -136,7 +153,46 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		if (m_eState == GRAD_SITM_ESackState.ON_GROUND || !m_Carrier)
 			return false;
 
-		return CompartmentAccessComponent.GetVehicleIn(m_Carrier) != null;
+		return GetVehicleOf(m_Carrier) != null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! ACE plays surrender, tied and carried as an invisible "helper compartment" the character sits
+	//! in. Null when the character is in none. Looked up by class name, so no dependency on ACE.
+	static IEntity GetAceHelper(IEntity character)
+	{
+		if (!character)
+			return null;
+
+		IEntity parent = character.GetParent();
+		if (parent && parent.ClassName().Contains("HelperCompartment"))
+			return parent;
+
+		IEntity vehicle = CompartmentAccessComponent.GetVehicleIn(character);
+		if (vehicle && vehicle.ClassName().Contains("HelperCompartment"))
+			return vehicle;
+
+		return null;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The real vehicle the character sits in, null on foot (an ACE helper compartment is not one).
+	static IEntity GetVehicleOf(IEntity character)
+	{
+		if (!character || GetAceHelper(character))
+			return null;
+
+		return CompartmentAccessComponent.GetVehicleIn(character);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Can the sack be taken off its carrier at all right now? From a roof only if the carrier is tied.
+	bool CanBeTakenNow()
+	{
+		if (m_eState == GRAD_SITM_ESackState.CARRIED)
+			return true;
+
+		return m_eState == GRAD_SITM_ESackState.IN_VEHICLE && m_bCarrierTied;
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -255,22 +311,26 @@ class GRAD_SITM_SackComponent : ScriptComponent
 			// Character world transform: [2] is the forward axis, [3] the position (at the feet).
 			vector mat[4];
 			character.GetWorldTransform(mat);
-			pos = mat[3] + mat[2] * GRAD_SITM_Config.SACK_DROP_FORWARD_M + Vector(0, GRAD_SITM_Config.SACK_DROP_HEIGHT_M, 0);
+			vector feet = mat[3];
+			array<vector> wanted = new array<vector>();
+			wanted.Insert(feet + mat[2] * GRAD_SITM_Config.SACK_DROP_FORWARD_M);
+			wanted.Insert(feet);
+			pos = FindDropSpot(feet + Vector(0, GRAD_SITM_Config.SACK_DROP_ANCHOR_M, 0), wanted, character, null);
 		}
 
 		ServerDrop(GRAD_SITM_EDropReason.ON_PURPOSE, pos);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: "take sack" request (hand over). The requester must be alive, within
+	//! Server: "take sack" request (hand over). The requester must be alive and free, within
 	//! SACK_HANDOVER_RANGE_M of the living carrier and in the same COALITION faction as the carrier.
-	//! Enemies can never take the sack from a living carrier.
+	//! Enemies can only take the sack from a carrier who is tied up.
 	void ServerRequestTake(int requesterId)
 	{
 		if (!Replication.IsServer())
 			return;
 
-		if (m_eState != GRAD_SITM_ESackState.CARRIED)
+		if (!CanBeTakenNow())
 			return;
 
 		if (requesterId <= 0 || requesterId == m_iCarrierPlayerId || m_iCarrierPlayerId <= 0)
@@ -282,17 +342,28 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		if (!taker || !carrier)
 			return;
 
-		if (!IsCharacterAlive(taker) || !IsCharacterAlive(carrier))
+		if (!IsCharacterAlive(taker) || !IsCharacterAlive(carrier) || GetAceHelper(taker))
 			return;
 
-		if (vector.Distance(taker.GetOrigin(), carrier.GetOrigin()) > GRAD_SITM_Config.SACK_HANDOVER_RANGE_M)
+		// In a vehicle the sack lies on the roof: measure to the sack, with a bit more reach.
+		vector target = carrier.GetOrigin();
+		float range = GRAD_SITM_Config.SACK_HANDOVER_RANGE_M;
+		if (m_eState == GRAD_SITM_ESackState.IN_VEHICLE)
+		{
+			target = GetOwner().GetOrigin();
+			range = GRAD_SITM_Config.SACK_PICKUP_RANGE_M;
+		}
+
+		if (GRAD_SITM_DeliveryComponent.DistanceOnGround(taker.GetOrigin(), target) > range)
 			return;
 
 		string takerFaction = GetPlayerFactionKey(requesterId);
-		if (takerFaction.IsEmpty() || takerFaction != GetPlayerFactionKey(m_iCarrierPlayerId))
+		bool sameFaction = !takerFaction.IsEmpty() && takerFaction == GetPlayerFactionKey(m_iCarrierPlayerId);
+		if (!sameFaction && !m_bCarrierTied)
 			return;
 
-		ServerSetCarrier(requesterId, true);
+		// Taken from a captive of another side: announced as picked up, not as handed over.
+		ServerSetCarrier(requesterId, sameFaction);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -375,23 +446,24 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	//! \param[in] localCharacter the character the local player controls
 	bool CanLocalPlayerTake(IEntity localCharacter)
 	{
-		if (m_eState != GRAD_SITM_ESackState.CARRIED || !localCharacter)
+		if (!CanBeTakenNow() || !localCharacter)
 			return false;
 
 		int localId = SCR_PlayerController.GetLocalPlayerId();
 		if (localId <= 0 || m_iCarrierPlayerId <= 0 || m_iCarrierPlayerId == localId)
 			return false;
 
-		if (!IsCharacterAlive(localCharacter))
+		if (!IsCharacterAlive(localCharacter) || GetAceHelper(localCharacter))
 			return false;
 
-		vector charPos = localCharacter.GetOrigin();
-		vector sackPos = GetOwner().GetOrigin();
-		float dx = charPos[0] - sackPos[0];
-		float dz = charPos[2] - sackPos[2];
 		float range = GRAD_SITM_Config.SACK_HANDOVER_RANGE_M;
-		if (dx * dx + dz * dz > range * range)
+		if (m_eState == GRAD_SITM_ESackState.IN_VEHICLE)
+			range = GRAD_SITM_Config.SACK_PICKUP_RANGE_M;
+		if (GRAD_SITM_DeliveryComponent.DistanceOnGround(localCharacter.GetOrigin(), GetOwner().GetOrigin()) > range)
 			return false;
+
+		if (m_bCarrierTied)
+			return true;
 
 		string localFaction = GetPlayerFactionKey(localId);
 		string carrierFaction = GetPlayerFactionKey(m_iCarrierPlayerId);
@@ -429,9 +501,9 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	{
 		Print(string.Format("GRAD_SITM Sack: take key pressed (state %1, carrier %2, local player %3).", typename.EnumToString(GRAD_SITM_ESackState, m_eState), m_iCarrierPlayerId, SCR_PlayerController.GetLocalPlayerId()));
 
-		if (m_eState != GRAD_SITM_ESackState.CARRIED)
+		if (!CanBeTakenNow())
 		{
-			Print("GRAD_SITM Sack: take key ignored, nobody carries the sack.");
+			Print("GRAD_SITM Sack: take key ignored, nobody carries the sack (or it is on a roof).");
 			return;
 		}
 
@@ -506,7 +578,8 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		// Deep water: float at the surface instead of sinking.
 		bool floating = false;
 		float waterY;
-		if (IsDeepWaterAt(pos, waterY))
+		// Not for a drop onto a bridge or pier above deep water: only when the spot is in the water.
+		if (IsDeepWaterAt(pos, waterY) && pos[1] < waterY + GRAD_SITM_Config.SACK_FLOAT_MARGIN_M)
 		{
 			pos[1] = waterY;
 			floating = true;
@@ -527,11 +600,16 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		// next to the carrier it depenetrates against the character / vehicle colliders: constant
 		// pushes, vehicles thrown around (1.0.4 playtest). A sack lying still needs no physics.
 		FreezePhysics();
+		SetSolid(true);
 
 		m_iCarrierPlayerId = -1;
 		m_CarrierRplId = RplId.Invalid();
 		m_VehicleRplId = RplId.Invalid();
 		m_bFloating = floating;
+		m_fFloatSeconds = 0;
+		m_bCarrierTied = false;
+		m_vDropPos = pos;
+		m_fDropYaw = angles[1];
 		m_eState = GRAD_SITM_ESackState.ON_GROUND;
 		Replication.BumpMe();
 		m_OnDropped.Invoke(reason, pos);
@@ -566,10 +644,39 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		m_CarrierRplId = carrierId;
 		m_VehicleRplId = RplId.Invalid();
 		m_bFloating = false;
+		m_bCarrierTied = false;
 		m_eState = GRAD_SITM_ESackState.CARRIED;
 		Replication.BumpMe();
 		m_OnPickedUp.Invoke(playerId, handOver);
 		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Solid (on the ground) or not (on a back or a roof). Switching the simulation off leaves the
+	//! collision shape in place, and the sack on a back made vehicle doors "obstructed". Runs on every
+	//! machine, like the simulation state.
+	protected void SetSolid(bool solid)
+	{
+		IEntity owner = GetOwner();
+		if (solid)
+			owner.SetFlags(EntityFlags.TRACEABLE, false);
+		else
+			owner.ClearFlags(EntityFlags.TRACEABLE, false);
+
+		Physics physics = owner.GetPhysics();
+		if (!physics)
+			return;
+
+		int layer = physics.GetInteractionLayer();
+		if (!solid && layer != 0)
+		{
+			m_iSolidLayer = layer;
+			physics.SetInteractionLayer(0);
+		}
+		else if (solid && layer == 0 && m_iSolidLayer != 0)
+		{
+			physics.SetInteractionLayer(m_iSolidLayer);
+		}
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -600,14 +707,16 @@ class GRAD_SITM_SackComponent : ScriptComponent
 
 		// SetLocalTransform may reset the scale: apply it again.
 		ApplySackScale();
+		SetSolid(false);
 
 		// Visible rendering is the default of the prefab; make sure nothing switched it off.
 		owner.SetFlags(EntityFlags.VISIBLE, true);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Make the sack a child of the vehicle root, lying on the roof: centre of the bounding box,
-	//! on top of it, plus GRAD_SITM_Config.SACK_ROOF_OFFSET_*. Needs checking per vehicle type.
+	//! Make the sack a child of the vehicle root, lying on the roof: tipped 90 degrees forward (its
+	//! top points to the front of the vehicle), in the middle of the bounding box, on top of it, plus
+	//! GRAD_SITM_Config.SACK_ROOF_OFFSET_*. Needs checking per vehicle type.
 	protected void AttachToVehicle(notnull IEntity vehicle)
 	{
 		IEntity owner = GetOwner();
@@ -618,16 +727,25 @@ class GRAD_SITM_SackComponent : ScriptComponent
 		TNodeId node = -1;
 		vehicle.AddChild(owner, node, EAddChildFlags.AUTO_TRANSFORM);
 
+		// The sack's own box, to rest it on its front side: tipped forward, that side is at the bottom
+		// (maxs[2] below the origin) and its height runs along the vehicle.
+		vector sackMins, sackMaxs;
+		owner.GetBounds(sackMins, sackMaxs);
+		float scale = GRAD_SITM_Config.SACK_SCALE;
+
 		vector mat[4];
-		Math3D.MatrixIdentity4(mat);
+		mat[0] = "1 0 0";    // right stays right
+		mat[1] = "0 0 1";    // the sack's top points forward
+		mat[2] = "0 -1 0";   // the sack's front faces down
 		mat[3] = Vector(
 			(mins[0] + maxs[0]) * 0.5 + GRAD_SITM_Config.SACK_ROOF_OFFSET_X,
-			maxs[1] + GRAD_SITM_Config.SACK_ROOF_OFFSET_Y,
-			(mins[2] + maxs[2]) * 0.5 + GRAD_SITM_Config.SACK_ROOF_OFFSET_Z);
+			maxs[1] + GRAD_SITM_Config.SACK_ROOF_OFFSET_Y + sackMaxs[2] * scale,
+			(mins[2] + maxs[2]) * 0.5 - (sackMins[1] + sackMaxs[1]) * 0.5 * scale + GRAD_SITM_Config.SACK_ROOF_OFFSET_Z);
 		owner.SetLocalTransform(mat);
 
 		// SetLocalTransform may reset the scale: apply it again.
 		ApplySackScale();
+		SetSolid(false);
 		owner.SetFlags(EntityFlags.VISIBLE, true);
 	}
 
@@ -635,7 +753,7 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	//! Server: the carrier sits in a vehicle now. The sack moves from the back to the vehicle roof.
 	protected void ServerEnterVehicle()
 	{
-		IEntity vehicle = CompartmentAccessComponent.GetVehicleIn(m_Carrier);
+		IEntity vehicle = GetVehicleOf(m_Carrier);
 		if (!vehicle)
 			return;
 
@@ -779,15 +897,23 @@ class GRAD_SITM_SackComponent : ScriptComponent
 
 		if (m_eState == GRAD_SITM_ESackState.ON_GROUND)
 		{
-			// The server detached it (the replicated hierarchy follows). Only the physics (and
-			// the scale) is ours.
-			ApplySackScale();
+			// This machine attached it, so this machine takes it off again.
 			FreezePhysics();
+			DetachFromParent();
+			if (m_vDropPos != vector.Zero)
+			{
+				owner.SetOrigin(m_vDropPos);
+				owner.SetAngles(Vector(0, m_fDropYaw, 0));
+				owner.Update();
+			}
+			ApplySackScale();
+			SetSolid(true);
 			return;
 		}
 
 		// CARRIED or IN_VEHICLE: the body must be off on this machine too.
 		FreezePhysics();
+		SetSolid(false);
 
 		// The thing it hangs on: the vehicle (roof) or the carrier (back).
 		bool onVehicle = m_eState == GRAD_SITM_ESackState.IN_VEHICLE;
@@ -954,30 +1080,32 @@ class GRAD_SITM_SackComponent : ScriptComponent
 	//------------------------------------------------------------------------------------------------
 	//! Server: where the sack lands for a forced drop.
 	//!  - carrier in a vehicle: beside the vehicle (any reason)
-	//!  - dead / unconscious / disconnected: at the body (carrier's origin, a little above the ground)
-	//!  - weapon drawn: at the feet, a step in front (like the drop on purpose)
+	//!  - dead / unconscious / disconnected: at the body, on the first solid surface below it
 	//!  - deep water: at the body, ServerDrop moves it to the surface
-	//! Falls back to where the sack hangs now if the carrier is already gone.
+	//! Falls back to below where the sack hangs now if the carrier is already gone.
 	protected vector ComputeDropPosition(GRAD_SITM_EDropReason reason)
 	{
-		vector pos = GetOwner().GetOrigin();
+		vector anchorUp = Vector(0, GRAD_SITM_Config.SACK_DROP_ANCHOR_M, 0);
 		if (!m_Carrier)
-			return pos;
+		{
+			array<IEntity> ignored = new array<IEntity>();
+			ignored.Insert(GetOwner());
+			return GroundBelow(GetOwner().GetOrigin() + anchorUp, ignored);
+		}
 
-		IEntity vehicle = CompartmentAccessComponent.GetVehicleIn(m_Carrier);
+		IEntity vehicle = GetVehicleOf(m_Carrier);
 		if (vehicle)
-			return PositionBesideVehicle(vehicle);
+			return PositionBesideVehicle(vehicle.GetRootParent());
 
-		// Character world transform: [2] is the forward axis, [3] the position (at the feet).
-		vector mat[4];
-		m_Carrier.GetWorldTransform(mat);
-		pos = mat[3] + Vector(0, GRAD_SITM_Config.SACK_DROP_HEIGHT_M, 0);
-
-		return pos;
+		vector feet = m_Carrier.GetOrigin();
+		array<vector> wanted = new array<vector>();
+		wanted.Insert(feet);
+		return FindDropSpot(feet + anchorUp, wanted, m_Carrier, null);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: a spot on the vehicle's right side, outside its bounding box, on the ground.
+	//! Server: a spot beside the vehicle that can be reached: right, left, behind, in front. Also for
+	//! a vehicle that lies on its side or roof.
 	protected vector PositionBesideVehicle(notnull IEntity vehicle)
 	{
 		vector mat[4];
@@ -985,11 +1113,164 @@ class GRAD_SITM_SackComponent : ScriptComponent
 
 		vector mins, maxs;
 		vehicle.GetBounds(mins, maxs);
+		vector center = vehicle.CoordToParent((mins + maxs) * 0.5);
 
-		// [0] is the right axis of the vehicle.
-		vector pos = mat[3] + mat[0] * (maxs[0] + GRAD_SITM_Config.SACK_BESIDE_VEHICLE_M);
-		pos[1] = GetGame().GetWorld().GetSurfaceY(pos[0], pos[2]) + GRAD_SITM_Config.SACK_DROP_HEIGHT_M;
+		// Level directions: nose up or down, the roof axis says where "forward" is.
+		vector forward = mat[2];
+		forward[1] = 0;
+		if (forward.LengthSq() < 0.1)
+		{
+			forward = mat[1];
+			forward[1] = 0;
+		}
+		forward.Normalize();
+		vector right = Vector(forward[2], 0, -forward[0]);
+
+		float side = (maxs[0] - mins[0]) * 0.5 + GRAD_SITM_Config.SACK_BESIDE_VEHICLE_M;
+		float ahead = (maxs[2] - mins[2]) * 0.5 + GRAD_SITM_Config.SACK_BESIDE_VEHICLE_M;
+		array<vector> wanted = new array<vector>();
+		wanted.Insert(center + right * side);
+		wanted.Insert(center - right * side);
+		wanted.Insert(center - forward * ahead);
+		wanted.Insert(center + forward * ahead);
+
+		vector anchor = center;
+		anchor[1] = Math.Max(center[1], GetGame().GetWorld().GetSurfaceY(center[0], center[2]) + GRAD_SITM_Config.SACK_DROP_ANCHOR_M);
+		return FindDropSpot(anchor, wanted, m_Carrier, vehicle);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the first of the wanted spots the sack can be reached at: nothing between it and the
+	//! anchor (no drop through a wall), then down to the first solid surface (floor, bridge deck,
+	//! ground). Falls back to straight below the anchor.
+	//! \param[in] anchor a point known to be open: above the carrier's feet, middle of the vehicle
+	protected vector FindDropSpot(vector anchor, notnull array<vector> wanted, IEntity carrier, IEntity vehicle)
+	{
+		array<IEntity> ignored = new array<IEntity>();
+		ignored.Insert(GetOwner());
+		if (carrier)
+			ignored.Insert(carrier);
+		AddWithChildren(vehicle, ignored);
+
+		foreach (vector spot : wanted)
+		{
+			vector target = Vector(spot[0], anchor[1], spot[2]);
+			if (vector.Distance(anchor, target) < 0.05 || TraceSolid(anchor, target, ignored) >= 1.0)
+				return GroundBelow(target, ignored);
+		}
+
+		return GroundBelow(anchor, ignored);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Doors, wheels and turrets are child entities and would block the trace from inside.
+	protected void AddWithChildren(IEntity entity, notnull array<IEntity> list)
+	{
+		if (!entity)
+			return;
+
+		list.Insert(entity);
+		IEntity child = entity.GetChildren();
+		while (child)
+		{
+			AddWithChildren(child, list);
+			child = child.GetSibling();
+		}
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How far a line gets before it hits something solid (0..1, 1 = nothing). Characters do not count.
+	protected float TraceSolid(vector start, vector end, notnull array<IEntity> ignored)
+	{
+		TraceParam trace = new TraceParam();
+		trace.Start = start;
+		trace.End = end;
+		trace.Flags = TraceFlags.WORLD | TraceFlags.ENTS;
+		trace.LayerMask = EPhysicsLayerPresets.Projectile;
+		trace.ExcludeArray = ignored;
+		return ChimeraCharacter.TraceMoveWithoutCharacters(GetGame().GetWorld(), trace);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The first solid surface below a point, the terrain if the trace finds none.
+	protected vector GroundBelow(vector from, notnull array<IEntity> ignored)
+	{
+		vector to = from - Vector(0, GRAD_SITM_Config.SACK_DROP_TRACE_M, 0);
+		float hit = TraceSolid(from, to, ignored);
+
+		vector pos = from;
+		if (hit < 1.0)
+			pos[1] = from[1] - GRAD_SITM_Config.SACK_DROP_TRACE_M * hit;
+		else
+			pos[1] = GetGame().GetWorld().GetSurfaceY(from[0], from[2]);
+
+		pos[1] = pos[1] + GRAD_SITM_Config.SACK_DROP_HEIGHT_M;
 		return pos;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: move the lying sack. Clients follow through m_vDropPos, the task through the tick.
+	protected void MoveOnGround(vector pos)
+	{
+		IEntity owner = GetOwner();
+		owner.SetOrigin(pos);
+		owner.Update();
+		m_vDropPos = pos;
+		Replication.BumpMe();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a floating sack comes ashore at the nearest point where the ground reaches the water
+	//! line. Searches rings around it; on open sea it stays where it is.
+	protected void ServerWashAshore()
+	{
+		BaseWorld world = GetGame().GetWorld();
+		vector from = GetOwner().GetOrigin();
+
+		float radius = 3;
+		while (radius <= GRAD_SITM_Config.SACK_ASHORE_MAX_M)
+		{
+			for (int i = 0; i < 32; i++)
+			{
+				float angle = i * Math.PI2 / 32;
+				vector pos = from + Vector(Math.Cos(angle) * radius, 0, Math.Sin(angle) * radius);
+				float groundY = world.GetSurfaceY(pos[0], pos[2]);
+				float waterY;
+				if (groundY < from[1] - 0.2 || IsDeepWaterAt(pos, waterY))
+					continue;
+
+				pos[1] = groundY + GRAD_SITM_Config.SACK_DROP_HEIGHT_M;
+				m_bFloating = false;
+				MoveOnGround(pos);
+				Print(string.Format("GRAD_SITM Sack: washed ashore at %1.", pos.ToString()));
+				return;
+			}
+
+			radius += Math.Max(2.0, radius * 0.1);
+		}
+
+		Print("GRAD_SITM Sack: no shore in reach, the sack stays afloat.", LogLevel.WARNING);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: a freshly spawned sack takes the place of a lost one and lies where that one was last.
+	void ServerRestore(vector pos)
+	{
+		if (!Replication.IsServer() || m_eState != GRAD_SITM_ESackState.ON_GROUND)
+			return;
+
+		array<IEntity> ignored = new array<IEntity>();
+		ignored.Insert(GetOwner());
+		pos = GroundBelow(pos + Vector(0, GRAD_SITM_Config.SACK_DROP_ANCHOR_M, 0), ignored);
+
+		float waterY;
+		m_bFloating = IsDeepWaterAt(pos, waterY) && pos[1] < waterY + GRAD_SITM_Config.SACK_FLOAT_MARGIN_M;
+		if (m_bFloating)
+			pos[1] = waterY;
+
+		FreezePhysics();
+		MoveOnGround(pos);
+		m_OnDropped.Invoke(GRAD_SITM_EDropReason.DISCONNECT, pos);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -1065,6 +1346,19 @@ class GRAD_SITM_SackComponent : ScriptComponent
 			}
 		}
 
+		// Tied up: anyone may take it. A tied carrier who is put into a vehicle stays tied.
+		bool tied = m_bCarrierTied;
+		IEntity helper = GetAceHelper(character);
+		if (helper && helper.ClassName().Contains("Tied"))
+			tied = true;
+		else if (!GetVehicleOf(character))
+			tied = false;
+		if (tied != m_bCarrierTied)
+		{
+			m_bCarrierTied = tied;
+			Replication.BumpMe();
+		}
+
 		// Boarding / leaving a vehicle moves the sack between the back and the roof.
 		bool inVehicle = IsCarrierInVehicle();
 		if (inVehicle && m_eState == GRAD_SITM_ESackState.CARRIED)
@@ -1096,12 +1390,37 @@ class GRAD_SITM_SackComponent : ScriptComponent
 			}
 		}
 
+		if (m_bFloating)
+		{
+			m_fFloatSeconds += tickSeconds;
+			if (m_fFloatSeconds >= GRAD_SITM_Config.SACK_ASHORE_SECONDS)
+			{
+				m_fFloatSeconds = 0;
+				ServerWashAshore();
+			}
+		}
+
 		m_fGroundCheckSeconds += tickSeconds;
 		if (m_fGroundCheckSeconds < 1.0)
 			return;
 		m_fGroundCheckSeconds = 0;
 
 		vector pos = GetOwner().GetOrigin();
+
+		// Safety net: below the terrain with no floor under it (a cellar has one) = fallen through.
+		float surfaceY = GetGame().GetWorld().GetSurfaceY(pos[0], pos[2]);
+		if (!m_bFloating && pos[1] < surfaceY - 2)
+		{
+			array<IEntity> ignored = new array<IEntity>();
+			ignored.Insert(GetOwner());
+			if (TraceSolid(pos + Vector(0, 0.3, 0), pos - Vector(0, 3, 0), ignored) >= 1.0)
+			{
+				pos[1] = surfaceY + GRAD_SITM_Config.SACK_DROP_HEIGHT_M;
+				MoveOnGround(pos);
+				Print("GRAD_SITM Sack: it was under the terrain, lifted back up.", LogLevel.WARNING);
+			}
+		}
+
 		if (vector.Distance(pos, m_vTaskPos) <= GRAD_SITM_Config.SACK_TASK_MOVE_M)
 			return;
 

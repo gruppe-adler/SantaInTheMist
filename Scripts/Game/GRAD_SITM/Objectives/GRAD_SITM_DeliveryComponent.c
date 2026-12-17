@@ -106,9 +106,7 @@ class GRAD_SITM_DeliveryComponent : ScriptComponent
 	//! Hold time of the delivery action in seconds (final or side).
 	float GetHoldSeconds()
 	{
-		if (m_bIsFinal)
-			return GRAD_SITM_Config.FINAL_HOLD_SECONDS;
-		return GRAD_SITM_Config.SIDE_HOLD_SECONDS;
+		return GRAD_SITM_Config.HoldSeconds(m_bIsFinal);
 	}
 
 	//------------------------------------------------------------------------------------------------

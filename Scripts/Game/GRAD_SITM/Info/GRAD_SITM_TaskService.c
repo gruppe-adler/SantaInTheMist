@@ -94,11 +94,11 @@ class GRAD_SITM_TaskService
 	{
 		if (isFinal)
 		{
-			UpsertForAll(DeliveryId(index, true), "Final delivery", string.Format("Santa's team: bring the sack here and hold for %1 s to deliver the last present.", GRAD_SITM_Config.FINAL_HOLD_SECONDS), pos);
+			UpsertForAll(DeliveryId(index, true), "Final delivery", string.Format("Santa's team: bring the sack here and hold for %1 s to deliver the last present.", GRAD_SITM_Config.HoldSeconds(true)), pos);
 			return;
 		}
 
-		UpsertForAll(DeliveryId(index, false), string.Format("Delivery point %1", index + 1), string.Format("Santa's team: bring the sack here and hold for %1 s to deliver a present.", GRAD_SITM_Config.SIDE_HOLD_SECONDS), pos);
+		UpsertForAll(DeliveryId(index, false), string.Format("Delivery point %1", index + 1), string.Format("Santa's team: bring the sack here and hold for %1 s to deliver a present.", GRAD_SITM_Config.HoldSeconds(false)), pos);
 	}
 
 	//! Server: the point was delivered. The task stays, as completed.

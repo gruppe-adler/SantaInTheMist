@@ -39,6 +39,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 
 	//! Server: the spawned sack entity of this match.
 	protected IEntity m_Sack;
+	protected vector m_vLastSackPos;   //!< where the sack was last seen, zero before it was spawned
 
 	protected ref GRAD_SITM_WakeUp m_WakeUp = new GRAD_SITM_WakeUp();                     //!< server
 	protected ref GRAD_SITM_SpectatorTasks m_SpectatorTasks = new GRAD_SITM_SpectatorTasks();   //!< every machine with a screen
@@ -49,6 +50,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 	// Match state (server only)
 	protected int m_iHuntTicks;                 //!< seconds since the hunt began
 	protected bool m_bFinalDelivered;           //!< the Santa team finished the final delivery (win condition 1)
+	protected int m_iFinalDeliveredTicks;       //!< seconds since then, the victory is declared after a moment
 	protected GRAD_SITM_ESide m_eExfilWinner = GRAD_SITM_ESide.NONE;   //!< a hunter side held its exfil (win condition 2)
 	protected bool m_bSidesArmed;               //!< at least two sides had living players when the hunt began
 	protected GRAD_SITM_ESide m_eSingleSide = GRAD_SITM_ESide.NONE;    //!< the only side alive right now
@@ -295,6 +297,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 
 		m_iHuntTicks = 0;
 		m_bFinalDelivered = false;
+		m_iFinalDeliveredTicks = 0;
 		m_eExfilWinner = GRAD_SITM_ESide.NONE;
 		m_bSidesArmed = false;
 		m_eSingleSide = GRAD_SITM_ESide.NONE;
@@ -306,6 +309,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		if (m_Sack)
 			SCR_EntityHelper.DeleteEntityAndChildren(m_Sack);
 		m_Sack = null;
+		m_vLastSackPos = vector.Zero;
 
 		GRAD_SITM_AmbientCarSpotComponent.ServerClear();
 
@@ -334,35 +338,65 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 			return;
 		}
 
-		Resource resource = Resource.Load(GRAD_SITM_Assets.SACK_PREFAB);
-		if (!resource || !resource.IsValid())
-		{
-			Print("GRAD_SITM: sack prefab does not load: " + GRAD_SITM_Assets.SACK_PREFAB, LogLevel.ERROR);
-			return;
-		}
-
-		EntitySpawnParams params = new EntitySpawnParams();
-		params.TransformMode = ETransformMode.WORLD;
-		params.Transform[3] = santa.GetOrigin();
-
-		m_Sack = GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
-		if (!m_Sack)
-		{
-			Print("GRAD_SITM: the sack prefab did not spawn.", LogLevel.ERROR);
-			return;
-		}
-
-		GRAD_SITM_SackComponent sack = GRAD_SITM_SackComponent.Cast(m_Sack.FindComponent(GRAD_SITM_SackComponent));
+		GRAD_SITM_SackComponent sack = SpawnSack(santa.GetOrigin());
 		if (!sack)
-		{
-			Print("GRAD_SITM: the spawned sack has no GRAD_SITM_SackComponent.", LogLevel.ERROR);
 			return;
-		}
 
 		if (sack.ServerGiveToCharacter(santa))
 			Print(string.Format("GRAD_SITM: sack given to player %1 (Santa).", playerId));
 		else
 			Print(string.Format("GRAD_SITM: could not attach the sack to player %1.", playerId), LogLevel.ERROR);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: spawn the sack entity. Null (and logged) if that fails.
+	protected GRAD_SITM_SackComponent SpawnSack(vector pos)
+	{
+		Resource resource = Resource.Load(GRAD_SITM_Assets.SACK_PREFAB);
+		if (!resource || !resource.IsValid())
+		{
+			Print("GRAD_SITM: sack prefab does not load: " + GRAD_SITM_Assets.SACK_PREFAB, LogLevel.ERROR);
+			return null;
+		}
+
+		EntitySpawnParams params = new EntitySpawnParams();
+		params.TransformMode = ETransformMode.WORLD;
+		params.Transform[3] = pos;
+
+		m_Sack = GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
+		if (!m_Sack)
+		{
+			Print("GRAD_SITM: the sack prefab did not spawn.", LogLevel.ERROR);
+			return null;
+		}
+
+		m_vLastSackPos = pos;
+
+		GRAD_SITM_SackComponent sack = GRAD_SITM_SackComponent.Cast(m_Sack.FindComponent(GRAD_SITM_SackComponent));
+		if (!sack)
+			Print("GRAD_SITM: the spawned sack has no GRAD_SITM_SackComponent.", LogLevel.ERROR);
+
+		return sack;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: the sack is deleted together with what it hangs on (a removed character or vehicle).
+	//! A new one then lies where the old one was last seen, so the match cannot lose it.
+	protected void KeepSackAlive()
+	{
+		if (m_Sack)
+		{
+			m_vLastSackPos = m_Sack.GetOrigin();
+			return;
+		}
+
+		if (m_vLastSackPos == vector.Zero)
+			return;
+
+		Print(string.Format("GRAD_SITM: the sack entity is gone, spawning a new one at %1.", m_vLastSackPos.ToString()), LogLevel.WARNING);
+		GRAD_SITM_SackComponent sack = SpawnSack(m_vLastSackPos);
+		if (sack)
+			sack.ServerRestore(m_vLastSackPos);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -426,7 +460,10 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 	protected void ServerTick()
 	{
 		if (m_ePhase == GRAD_SITM_EPhase.HEAD_START || m_ePhase == GRAD_SITM_EPhase.HUNT)
+		{
 			m_WakeUp.Tick();
+			KeepSackAlive();
+		}
 
 		if (m_ePhase == GRAD_SITM_EPhase.HEAD_START)
 		{
@@ -447,7 +484,10 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 
 		if (m_bFinalDelivered)
 		{
-			EndMatch(GRAD_SITM_EWinReason.FINAL_DELIVERY, GRAD_SITM_ESide.SANTA);
+			// The win is certain (nothing else is checked any more), declared a moment later.
+			m_iFinalDeliveredTicks++;
+			if (m_iFinalDeliveredTicks > GRAD_SITM_Config.FINAL_VICTORY_DELAY_SECONDS)
+				EndMatch(GRAD_SITM_EWinReason.FINAL_DELIVERY, GRAD_SITM_ESide.SANTA);
 			return;
 		}
 
@@ -671,14 +711,20 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		GRAD_SITM_Alliance.ServerMatchEnded(winner);
 		Print(string.Format("GRAD_SITM: match over, reason %1, winner %2.", typename.EnumToString(GRAD_SITM_EWinReason, reason), typename.EnumToString(GRAD_SITM_ESide, winner)));
 
-		// Winner and reason stay visible for a moment, then COALITION shows its after action screen.
+		// With the replay on, its manager plays it at once and calls AdvanceToAfterAction() when it
+		// is over. Without it, winner and reason stay visible for a moment before that screen.
+		int delayMs = AFTER_ACTION_DELAY_MS;
+		GRAD_SITM_ReplayManager replayManager = GRAD_SITM_ReplayManager.GetInstance();
+		if (replayManager && replayManager.HandlesAfterAction())
+			delayMs = GRAD_SITM_Config.REPLAY_FALLBACK_SECONDS * 1000;
+
 		GetGame().GetCallqueue().Remove(AdvanceToAfterAction);
-		GetGame().GetCallqueue().CallLater(AdvanceToAfterAction, AFTER_ACTION_DELAY_MS, false);
+		GetGame().GetCallqueue().CallLater(AdvanceToAfterAction, delayMs, false);
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: move COALITION on to its after-action screen (10 s after the match end).
-	protected void AdvanceToAfterAction()
+	//! Server: move COALITION on to its after-action screen (after the replay, or 10 s after the end).
+	void AdvanceToAfterAction()
 	{
 		COA_Gamemode gamemode = COA_Gamemode.Cast(GetOwner());
 		if (gamemode && gamemode.m_GamemodeState == COA_EGamemodeState.GAME)

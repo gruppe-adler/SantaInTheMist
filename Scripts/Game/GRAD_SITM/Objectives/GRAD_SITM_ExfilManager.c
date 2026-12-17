@@ -11,7 +11,8 @@
 //!
 //! Rules:
 //!  - "Holder" = the hunter side that carried the sack last. A pickup by a hunter side makes that
-//!    side the holder (its exfil task appears, for its faction only). A pickup by another side or by
+//!    side the holder (its exfil task appears, for its faction only). All exfil points are shared
+//!    by the hunter sides; the task points to the one nearest the sack. A pickup by another side or by
 //!    Santa's team ends the old holder's progress (task gone, EXFIL_RESET if its timer was running).
 //!    A dropped sack keeps its holder: the side still has the exfil task, and its timer can keep
 //!    running while the sack lies in the radius and the side outnumbers the others.
@@ -116,10 +117,10 @@ class GRAD_SITM_ExfilManager
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The exfil the side uses now. A side may have several exfil points: the one whose timer is
+	//! The exfil that counts now, the same choice for every side: the one whose timer is
 	//! running stays the one; otherwise the one nearest to the sack (or to the world origin if there is
 	//! no sack yet).
-	protected GRAD_SITM_ExfilComponent FindExfil(GRAD_SITM_ESide side)
+	protected GRAD_SITM_ExfilComponent FindExfil()
 	{
 		vector from;
 		if (m_Sack)
@@ -129,9 +130,6 @@ class GRAD_SITM_ExfilManager
 		float bestDistance = float.MAX;
 		foreach (GRAD_SITM_ExfilComponent exfil : GRAD_SITM_ExfilComponent.GetAll())
 		{
-			if (exfil.GetSide() != side)
-				continue;
-
 			if (exfil.IsTimerRunning())
 				return exfil;
 
@@ -146,13 +144,13 @@ class GRAD_SITM_ExfilManager
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! Server: every exfil of the side loses its progress. True if one was running.
-	protected bool ClearSideProgress(GRAD_SITM_ESide side)
+	//! Server: every exfil loses its progress (the holder changed). True if one was running.
+	protected bool ClearProgress()
 	{
 		bool wasRunning;
 		foreach (GRAD_SITM_ExfilComponent exfil : GRAD_SITM_ExfilComponent.GetAll())
 		{
-			if (exfil.GetSide() == side && exfil.ServerClearProgress())
+			if (exfil.ServerClearProgress())
 				wasRunning = true;
 		}
 		return wasRunning;
@@ -205,7 +203,7 @@ class GRAD_SITM_ExfilManager
 		// The old holder loses its exfil task and its progress.
 		if (m_eHolder != GRAD_SITM_ESide.NONE)
 		{
-			if (ClearSideProgress(m_eHolder))
+			if (ClearProgress())
 				GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.EXFIL_RESET);
 
 			GRAD_SITM_TaskService.GetInstance().RemoveExfilTask(m_eHolder);
@@ -217,14 +215,14 @@ class GRAD_SITM_ExfilManager
 		// The new holder gets its own task.
 		if (m_eHolder != GRAD_SITM_ESide.NONE)
 		{
-			GRAD_SITM_ExfilComponent newExfil = FindExfil(m_eHolder);
+			GRAD_SITM_ExfilComponent newExfil = FindExfil();
 			if (newExfil)
 			{
 				m_CurrentExfil = newExfil;
 				GRAD_SITM_TaskService.GetInstance().ShowExfilTask(m_eHolder, newExfil.GetOwner().GetOrigin());
 			}
 			else
-				Print(string.Format("GRAD_SITM Exfil: no exfil point placed for side %1.", typename.EnumToString(GRAD_SITM_ESide, m_eHolder)), LogLevel.ERROR);
+				Print("GRAD_SITM Exfil: no exfil point placed.", LogLevel.ERROR);
 		}
 	}
 
@@ -243,11 +241,11 @@ class GRAD_SITM_ExfilManager
 		if (m_bFinished || m_eHolder == GRAD_SITM_ESide.NONE || !m_Sack)
 			return;
 
-		GRAD_SITM_ExfilComponent exfil = FindExfil(m_eHolder);
+		GRAD_SITM_ExfilComponent exfil = FindExfil();
 		if (!exfil)
 			return;
 
-		// A side with several exfil points: the task follows the one that is meant now.
+		// The task follows the point that counts now.
 		if (exfil != m_CurrentExfil)
 		{
 			m_CurrentExfil = exfil;

@@ -108,7 +108,7 @@ class GRAD_SITM_TakeSackAction : SCR_ScriptedUserAction
 	//! checks in ServerRequestTake).
 	override bool CanBePerformedScript(IEntity user)
 	{
-		if (!m_Sack || m_Sack.GetState() != GRAD_SITM_ESackState.CARRIED)
+		if (!m_Sack || !m_Sack.CanBeTakenNow())
 			return false;
 
 		return GRAD_SITM_SackComponent.IsCharacterAlive(user);

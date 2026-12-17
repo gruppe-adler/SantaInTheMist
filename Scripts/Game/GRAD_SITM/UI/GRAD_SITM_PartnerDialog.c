@@ -14,14 +14,25 @@ class GRAD_SITM_PartnerDialog : SCR_ConfigurableDialogUi
 		super.OnMenuOpen(preset);
 		if (!GetRootWidget() || !Widen(GetRootWidget().GetChildren()))
 			Print("GRAD_SITM Alliance: found no width to widen in the partner dialog.", LogLevel.WARNING);
+
+		// The choices have no keys, so their buttons show the name only.
+		HideKeyHint("specialforces");
+		HideKeyHint("mafia");
+		HideKeyHint("rebels");
+		HideKeyHint("nobody");
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The number keys of the buttons work while the window is open.
-	override void OnMenuUpdate(float tDelta)
+	//! A button without an action would show a placeholder key picture.
+	protected void HideKeyHint(string tag)
 	{
-		super.OnMenuUpdate(tDelta);
-		GetGame().GetInputManager().ActivateContext("GRAD_SITM_PartnerContext");
+		SCR_InputButtonComponent button = FindButton(tag);
+		if (!button || !button.GetRootWidget())
+			return;
+
+		Widget hint = button.GetRootWidget().FindAnyWidget("InputButtonDisplayRoot");
+		if (hint)
+			hint.SetVisible(false);
 	}
 
 	//------------------------------------------------------------------------------------------------

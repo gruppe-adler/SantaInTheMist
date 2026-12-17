@@ -3,8 +3,10 @@
 //! and GRAD_SITM_PickupSackAction:
 //!  - HasLocalEffectOnlyScript false: CanBeShownScript / CanBePerformedScript run on the client,
 //!    PerformAction runs on the server.
-//!  - The hold is the engine's own. Its length is the prefab's Duration (20 s side, 90 s final), so
-//!    keep it in step with GRAD_SITM_Config.SIDE_HOLD_SECONDS / FINAL_HOLD_SECONDS.
+//!  - The hold is the engine's own. Its length is the prefab's Duration, and script cannot set it in
+//!    this game version. So each point has two actions: GRAD_SITM_DeliveryAction (5 s, alone in the
+//!    Workbench) and GRAD_SITM_ServerDeliveryAction (server sessions). Keep their Durations in step
+//!    with GRAD_SITM_Config.WORKBENCH_HOLD_SECONDS and SIDE_HOLD_SECONDS / FINAL_HOLD_SECONDS.
 //!    PerformAction runs once the hold is complete. Letting go early cancels it, so the next try
 //!    starts from zero (HOLD_RESTARTS_ON_RELEASE).
 //!  - Shown only to the current sack carrier while the point is open. Performable only for Santa's
@@ -21,8 +23,6 @@ class GRAD_SITM_DeliveryAction : SCR_ScriptedUserAction
 	{
 		super.Init(pOwnerEntity, pManagerComponent);
 		m_Point = GRAD_SITM_DeliveryComponent.Cast(pOwnerEntity.FindComponent(GRAD_SITM_DeliveryComponent));
-		// The hold length is the prefab's "Duration" (20 s side point, 90 s final point). SetActionDuration
-		// does not exist in this game version, so it is not set from the config in code.
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -40,7 +40,14 @@ class GRAD_SITM_DeliveryAction : SCR_ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override bool CanBeShownScript(IEntity user)
 	{
-		return m_Point && m_Point.IsOpenForDelivery() && m_Point.IsCarrier(user);
+		return IsForThisSession() && m_Point && m_Point.IsOpenForDelivery() && m_Point.IsCarrier(user);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! The quick action is for testing alone in the Workbench.
+	protected bool IsForThisSession()
+	{
+		return !GRAD_SITM_Config.IsServerSession();
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -66,5 +73,15 @@ class GRAD_SITM_DeliveryAction : SCR_ScriptedUserAction
 			return;
 
 		m_Point.ServerTryDeliver(pUserEntity);
+	}
+}
+
+//------------------------------------------------------------------------------------------------
+//! The same action with the server's hold time.
+class GRAD_SITM_ServerDeliveryAction : GRAD_SITM_DeliveryAction
+{
+	override protected bool IsForThisSession()
+	{
+		return GRAD_SITM_Config.IsServerSession();
 	}
 }

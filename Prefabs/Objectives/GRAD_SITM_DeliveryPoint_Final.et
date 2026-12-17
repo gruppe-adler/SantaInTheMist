@@ -31,6 +31,15 @@ GenericEntity {
      }
      Duration 5
     }
+    GRAD_SITM_ServerDeliveryAction "{5C2A91E04B7D3F77}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F78}" {
+      Name "Deliver the last present"
+     }
+     Duration 30
+    }
    }
   }
  }

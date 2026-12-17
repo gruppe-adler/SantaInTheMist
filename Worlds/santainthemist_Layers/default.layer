@@ -1,5 +1,12 @@
+SCR_AIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
+ coords 6944.629 107.291 6498.12
+}
 COA_Gamemode COA_Lobby : "{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et" {
  components {
+  GRAD_SITM_ReplayManager "{5C2A91E04B7D3F1A}" {
+  }
+  GRAD_SITM_ExplosionTracker "{5C2A91E04B7D3F1B}" {
+  }
   GRAD_SITM_GameModeComponent "{5C2A91E04B7D3F19}" {
   }
  }
@@ -114,7 +121,7 @@ COA_Gamemode COA_Lobby : "{6A996BBFCEB37E78}Prefabs/!Systems/!Lobby/COA_Lobby.et
   m_bEnableRTORadios 0
  }
  {
-  SCR_FactionManager {
+  SCR_FactionManager "6B228DAFCF008096" {
    ID "632A77473B3CC3A8"
    Factions {
     SCR_Faction "{607AA5C7A94496DA}" {
@@ -153,9 +160,23 @@ $grp GenericEntity : "{1DC2953A7E080C39}Prefabs/Objectives/GRAD_SITM_DeliveryPoi
   coords 1293.057 37.601 6030.737
  }
 }
-Vehicle SpawnVehicleSanta : "{54483CA4A26F8632}Prefabs/Vehicles/Wheeled/T601/T601_white.et" {
- coords 5076.397 123.279 6662.696
- angles 7.935 0.749 5.408
+$grp Vehicle : "{4477ED1B4762DFCB}Prefabs/Vehicles/Wheeled/V2101/V2101_lightGreen.et" {
+ V2101_lightGreen1 {
+  coords 7546.392 87.771 5375.688
+  angles 0 -82.821 0
+ }
+ V2101_lightGreen2 {
+  coords 7545.336 87.945 5371.383
+  angles 0 -78.445 0
+ }
+ V2101_lightGreen3 {
+  coords 7544.633 88.204 5367.495
+  angles 0 -65.253 0
+ }
+ V2101_lightGreen4 {
+  coords 7545.59 88.881 5362.003
+  angles 0 -51.672 0
+ }
 }
 COA_StaticSpawnPoint SpawnBlufor : "{62865C82AB534D91}PrefabsMissionMaking/SpawnPoints/SpawnPoints/BLUFOR_Spawn.et" {
  Flags 0 0x1
@@ -216,15 +237,47 @@ $grp GenericEntity : "{73D40E221B0E7637}Prefabs/Objectives/GRAD_SITM_DeliveryPoi
   angles 0 -100.343 0
  }
 }
+Vehicle UAZ452_cargo_CIV_randomized1 : "{767D49C35F87DC1A}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_cargo_CIV_randomized.et" {
+ coords 5078.859 122.6 6659.752
+}
+$grp Vehicle : "{85F0BD6AF0F42D6D}Prefabs/Vehicles/Wheeled/S105/S105_red.et" {
+ S105_red1 {
+  coords 3081.159 118.437 5225.629
+  angles 0 152.747 0
+ }
+ S105_red2 {
+  coords 3084.478 118.275 5220.349
+  angles 0 163.803 0
+ }
+ S105_red3 {
+  coords 3087.672 118.073 5210.421
+  angles 0 67.024 0
+ }
+ S105_red4 {
+  coords 3093.2 118.073 5212.765
+  angles 0 67.024 0
+ }
+}
+$grp Vehicle : "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et" {
+ S105_lightblue1 {
+  coords 5280.137 26.579 9371.505
+ }
+ S105_lightblue2 {
+  coords 5280.564 26.667 9363.354
+ }
+ S105_lightblue3 {
+  coords 5281.197 26.719 9357.453
+ }
+ S105_lightblue4 {
+  coords 5281.675 26.749 9350.854
+ }
+}
 COA_StaticSpawnPoint SpawnSanta : "{91AC884B31EDEE23}PrefabsMissionMaking/SpawnPoints/SpawnPoints/CIVILIAN_Spawn.et" {
  Flags 0 0x1
  coords 5071.249 124.171 6661.92
 }
 GenericEntity Exfil1 : "{952B1C9F4FB8126F}Prefabs/Objectives/GRAD_SITM_Exfil_Rebels.et" {
  coords 4293.378 1.125 9527.696
-}
-Vehicle SpawnVehicleBlufor : "{9A40C9D2689EE151}Prefabs/Vehicles/Wheeled/T601/T601_green.et" {
- coords 5278.75 26.036 9374.916
 }
 COA_StaticSpawnPoint SpawnIndfor : "{A8C13E34C9597EA4}PrefabsMissionMaking/SpawnPoints/SpawnPoints/INDFOR_Spawn.et" {
  Flags 0 0x1
@@ -240,14 +293,4 @@ $grp GenericEntity : "{C37208709A88D251}Prefabs/Objectives/GRAD_SITM_Exfil_Speci
  Exfil5 {
   coords 4960.692 2.082 3842.342
  }
-}
-Vehicle SpawnVehicleIndfor : "{D6D6234A989BE564}Prefabs/Vehicles/Wheeled/T601/T601_orange.et" {
- coords 7549.99 87.801 5376.909
- angles 0 -63.872 0
-}
-Vehicle SpawnVehicleOpfor : "{F69FB3BEBCF96315}Prefabs/Vehicles/Wheeled/T601/T601_grey.et" {
- coords 3080.931 118.41 5222.228
-}
-SCR_AIWorld : "{70CCCF16487C927F}Prefabs/AI/SCR_AIWorld_Eden.et" {
- coords 6944.629 107.291 6498.12
 }

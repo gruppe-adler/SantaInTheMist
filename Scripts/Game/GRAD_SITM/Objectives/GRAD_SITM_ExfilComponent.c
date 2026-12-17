@@ -14,8 +14,8 @@ enum GRAD_SITM_EExfilEvent
 }
 
 //------------------------------------------------------------------------------------------------
-//! One fixed exfil per hunter side. Its task shows only to that side, and only while that side holds
-//! the sack. The timer runs while the sack is within 120 m and that side outnumbers all others
+//! One fixed exfil point. All points are shared: every hunter side can use every one. The exfil task
+//! shows only to the side that holds the sack. The timer runs while the sack is within 120 m and that side outnumbers all others
 //! there. 300 s needed, reset after 40 s out of control. If another side takes the sack, progress
 //! is lost and that side gets its own task. An exfil running at minute 60 may still finish.
 //!
@@ -26,14 +26,10 @@ enum GRAD_SITM_EExfilEvent
 //! NOT COMPILED YET (written without Workbench).
 class GRAD_SITM_ExfilComponent : ScriptComponent
 {
-	//! Which hunter side owns this exfil. Set on the placed prefab.
-	[Attribute("0", UIWidgets.ComboBox, "Owning hunter side", "", ParamEnumArray.FromEnum(GRAD_SITM_ESide), category: "Santa in the Mist")]
-	protected GRAD_SITM_ESide m_eSide;
-
 	//! Server: seconds of control collected, 0..EXFIL_HOLD_SECONDS.
 	protected float m_fProgress;
 
-	//! Server: seconds since this side last had control (only counts while the timer was running).
+	//! Server: seconds since the holding side last had control (only counts while the timer was running).
 	protected float m_fLostSeconds;
 
 	//! Server: the timer has started and was not reset since.
@@ -43,12 +39,6 @@ class GRAD_SITM_ExfilComponent : ScriptComponent
 	protected bool m_bCompleted;
 
 	protected static ref array<GRAD_SITM_ExfilComponent> s_aAll = {};
-
-	//------------------------------------------------------------------------------------------------
-	GRAD_SITM_ESide GetSide()
-	{
-		return m_eSide;
-	}
 
 	//------------------------------------------------------------------------------------------------
 	static array<GRAD_SITM_ExfilComponent> GetAll()

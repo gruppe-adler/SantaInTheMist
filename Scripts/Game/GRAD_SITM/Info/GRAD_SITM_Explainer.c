@@ -181,7 +181,7 @@ class GRAD_SITM_Explainer
 		m_aShots.Insert(GRAD_SITM_ExplainerShot.Move(hut, 8, 50, "5 1.7 -6", "2.5 1.4 -3.5", "0 1.1 0", "0 1.2 0", string.Format("4 OF 6 HUTS (HOLD %1 S) - THEN THE FINAL HUT (HOLD %2 S)", GRAD_SITM_Config.SIDE_HOLD_SECONDS, GRAD_SITM_Config.FINAL_HOLD_SECONDS), GRAD_SITM_EExplainerCue.SUPPRESS_OFF));
 
 		// 8 The sack and the exfil
-		m_aShots.Insert(GRAD_SITM_ExplainerShot.Orbit(GRAD_SITM_EExplainerAnchor.EXFIL, 9, 55, 55, 35, 28, 16, 0, 140, 1.0, string.Format("TAKE THE SACK - HOLD YOUR EXFIL FOR %1 S", GRAD_SITM_Config.EXFIL_HOLD_SECONDS)));
+		m_aShots.Insert(GRAD_SITM_ExplainerShot.Orbit(GRAD_SITM_EExplainerAnchor.EXFIL, 9, 55, 55, 35, 28, 16, 0, 140, 1.0, string.Format("TAKE THE SACK - HOLD AN EXFIL FOR %1 S", GRAD_SITM_Config.EXFIL_HOLD_SECONDS)));
 
 		// 9 Outro: pull up and away
 		m_aShots.Insert(GRAD_SITM_ExplainerShot.Move(hut, 8, 55, "-20 8 -40", "-110 90 -300", "0 3 0", "0 3 0", "[server name / Discord link]"));

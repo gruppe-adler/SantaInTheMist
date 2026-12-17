@@ -29,8 +29,12 @@ class GRAD_SITM_Config
 	static const int   SIDE_POINTS_PICKED        = 6;
 	static const int   FINAL_POINTS_PICKED       = 1;
 	static const int   SIDE_DELIVERIES_NEEDED    = 4;     //!< then the final one opens
-	static const int   SIDE_HOLD_SECONDS         = 5;    // DEBUG (real: 20), keep in step with the prefab Duration
-	static const int   FINAL_HOLD_SECONDS        = 5;    // DEBUG (real: 90), keep in step with the prefab Duration
+	//! Hold times on a server: keep in step with the Duration of the delivery prefabs' server action.
+	static const int   SIDE_HOLD_SECONDS         = 30;   // dedicated server testing (real: 20)
+	static const int   FINAL_HOLD_SECONDS        = 30;   // dedicated server testing (real: 90)
+	static const int   WORKBENCH_HOLD_SECONDS    = 5;    //!< alone in the Workbench (the other action)
+	//! The last present is delivered: this long until the match is declared won (s).
+	static const int   FINAL_VICTORY_DELAY_SECONDS = 5;
 	static const bool  HOLD_RESTARTS_ON_RELEASE  = true;  //!< (proposed)
 	static const int   POINT_MIN_SPACING_M       = 800;   //!< code minimum; plan target is 1-2 km
 	static const float DELIVERY_ACTION_RANGE_M   = 8.0;   //!< server check: the carrier must be this close to the point when the hold completes
@@ -89,6 +93,16 @@ class GRAD_SITM_Config
 	static const float  SACK_TASK_MOVE_M         = 3.0;
 	//! Carrier dies / drops while in a vehicle: the sack lands this far (m) beside the vehicle's side.
 	static const float  SACK_BESIDE_VEHICLE_M    = 1.5;
+	//! Safe drop spot: height above the feet the reachability check starts from, and how far down it
+	//! looks for a floor (a drop from a tower or cliff).
+	static const float  SACK_DROP_ANCHOR_M       = 0.6;
+	static const float  SACK_DROP_TRACE_M        = 200.0;
+	//! In deep water the sack only floats if the drop spot is lower than this much above the surface
+	//! (a pier or bridge is higher).
+	static const float  SACK_FLOAT_MARGIN_M      = 0.3;
+	//! A floating sack washes ashore after this long (s), searching this far for a shore (m).
+	static const float  SACK_ASHORE_SECONDS      = 30.0;
+	static const float  SACK_ASHORE_MAX_M        = 600.0;
 	//! Where the sack lies on a vehicle: centre of the vehicle's bounding box, on top of it, plus these (metres, vehicle local).
 	static const float  SACK_ROOF_OFFSET_X       = 0.0;
 	static const float  SACK_ROOF_OFFSET_Y       = -0.2;
@@ -142,7 +156,33 @@ class GRAD_SITM_Config
 	static const int   EXFIL_RESET_AFTER_LOST_S  = 40;
 	static const bool  EXFIL_MAY_FINISH_AFTER_TIMEOUT = true; //!< decided
 
+	// --- Replay --------------------------------------------------------------------------------
+	//! Record the hunt and play it back on the map as soon as somebody has won, then the after
+	//! action screen.
+	static const bool  REPLAY_ENABLED            = true;
+	static const bool  REPLAY_DEBUG              = false;  //!< verbose replay log
+	//! Server: go to the after action screen anyway if the replay never finishes (s).
+	static const int   REPLAY_FALLBACK_SECONDS   = 180;
+
 	// --- Players -------------------------------------------------------------------------------
 	static const int   PLAYERS_MIN               = 10;
 	static const int   PLAYERS_MAX               = 20;
+
+	//------------------------------------------------------------------------------------------------
+	//! In a server session (dedicated or hosted), not alone in the Workbench.
+	static bool IsServerSession()
+	{
+		return RplSession.Mode() != RplMode.None;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! How long a delivery has to be held right now (s).
+	static int HoldSeconds(bool isFinal)
+	{
+		if (!IsServerSession())
+			return WORKBENCH_HOLD_SECONDS;
+		if (isFinal)
+			return FINAL_HOLD_SECONDS;
+		return SIDE_HOLD_SECONDS;
+	}
 }

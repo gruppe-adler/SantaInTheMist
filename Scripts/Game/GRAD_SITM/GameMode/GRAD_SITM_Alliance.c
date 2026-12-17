@@ -24,7 +24,6 @@ class GRAD_SITM_Alliance
 
 	// Client (Santa's own machine)
 	protected bool m_bClientOpen;
-	protected bool m_bListenersAdded;
 	protected Widget m_wRoot;
 	protected GRAD_SITM_ESide m_eClientPartner;
 	protected SCR_ConfigurableDialogUi m_Dialog;
@@ -203,7 +202,6 @@ class GRAD_SITM_Alliance
 			return;
 
 		m_bClientOpen = open;
-		RemoveListeners();
 		ClearHud();
 		CloseDialog();
 		GetGame().GetCallqueue().Remove(ClientTick);
@@ -212,7 +210,6 @@ class GRAD_SITM_Alliance
 			return;
 
 		m_eClientPartner = partnerValue;
-		AddListeners();
 		OpenDialog();
 		GetGame().GetCallqueue().CallLater(ClientTick, 1000, true);
 	}
@@ -236,7 +233,7 @@ class GRAD_SITM_Alliance
 		m_Dialog = SCR_ConfigurableDialogUi.CreateFromPreset(DIALOG_PRESETS, "partner", new GRAD_SITM_PartnerDialog());
 		if (!m_Dialog)
 		{
-			Print("GRAD_SITM Alliance: the partner dialog did not open, only the keys work.", LogLevel.WARNING);
+			Print("GRAD_SITM Alliance: the partner dialog did not open, try the action at a present.", LogLevel.WARNING);
 			ShowHud();
 			return;
 		}
@@ -284,59 +281,7 @@ class GRAD_SITM_Alliance
 	}
 
 	//------------------------------------------------------------------------------------------------
-	protected void AddListeners()
-	{
-		InputManager input = GetGame().GetInputManager();
-		if (!input || m_bListenersAdded)
-			return;
-
-		input.AddActionListener("GRAD_SITM_PartnerNobody", EActionTrigger.DOWN, OnNobodyKey);
-		input.AddActionListener("GRAD_SITM_PartnerSpecialForces", EActionTrigger.DOWN, OnSpecialForcesKey);
-		input.AddActionListener("GRAD_SITM_PartnerMafia", EActionTrigger.DOWN, OnMafiaKey);
-		input.AddActionListener("GRAD_SITM_PartnerRebels", EActionTrigger.DOWN, OnRebelsKey);
-		m_bListenersAdded = true;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void RemoveListeners()
-	{
-		InputManager input = GetGame().GetInputManager();
-		if (!input || !m_bListenersAdded)
-			return;
-
-		input.RemoveActionListener("GRAD_SITM_PartnerNobody", EActionTrigger.DOWN, OnNobodyKey);
-		input.RemoveActionListener("GRAD_SITM_PartnerSpecialForces", EActionTrigger.DOWN, OnSpecialForcesKey);
-		input.RemoveActionListener("GRAD_SITM_PartnerMafia", EActionTrigger.DOWN, OnMafiaKey);
-		input.RemoveActionListener("GRAD_SITM_PartnerRebels", EActionTrigger.DOWN, OnRebelsKey);
-		m_bListenersAdded = false;
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void OnNobodyKey(float value = 0.0, EActionTrigger reason = 0)
-	{
-		Request(GRAD_SITM_ESide.NONE);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void OnSpecialForcesKey(float value = 0.0, EActionTrigger reason = 0)
-	{
-		Request(GRAD_SITM_ESide.SPECIAL_FORCES);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void OnMafiaKey(float value = 0.0, EActionTrigger reason = 0)
-	{
-		Request(GRAD_SITM_ESide.MAFIA);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	protected void OnRebelsKey(float value = 0.0, EActionTrigger reason = 0)
-	{
-		Request(GRAD_SITM_ESide.REBELS);
-	}
-
-	//------------------------------------------------------------------------------------------------
-	//! Client: send the choice (key or dialog button).
+	//! Client: send the choice (dialog button).
 	void Request(GRAD_SITM_ESide side)
 	{
 		if (!m_bClientOpen)
@@ -375,8 +320,8 @@ class GRAD_SITM_Alliance
 		}
 
 		AddLine(workspace, string.Format("WHO SHARES YOUR VICTORY? (now: %1)", PartnerName()), 6);
-		AddLine(workspace, "Num 1 Special forces    Num 2 Mafia    Num 3 Rebels    Num 0 Nobody", 30);
-		AddLine(workspace, "or click: \"Choose your partner\" at a present", 54);
+		AddLine(workspace, "Special forces    Mafia    Rebels    Nobody", 30);
+		AddLine(workspace, "Pick one with \"Choose your partner\" at a present", 54);
 	}
 
 	//------------------------------------------------------------------------------------------------

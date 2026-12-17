@@ -31,6 +31,15 @@ GenericEntity {
      }
      Duration 5
     }
+    GRAD_SITM_ServerDeliveryAction "{5C2A91E04B7D3F6B}" {
+     ParentContextList {
+      "world"
+     }
+     UIInfo SCR_ActionUIInfo "{5C2A91E04B7D3F6C}" {
+      Name "Deliver the present"
+     }
+     Duration 30
+    }
     GRAD_SITM_ReadNameTagAction "{5C2A91E04B7D3F67}" {
      ParentContextList {
       "world"

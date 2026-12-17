@@ -15,7 +15,7 @@ Scripts/Game/GRAD_SITM/
   Sack/      GRAD_SITM_ESackState        carried / in vehicle / on ground, drop reasons
              GRAD_SITM_SackComponent     carrier or ground, drop rules, position
   Objectives GRAD_SITM_DeliveryComponent delivery point and hold action
-             GRAD_SITM_ExfilComponent    exfil point per side
+             GRAD_SITM_ExfilComponent    exfil point, shared by all hunter sides
   Info/      GRAD_SITM_TaskService       vanilla tasks (from Endgame)
              GRAD_SITM_Markers           sack signals and circles
 Prefabs/ PrefabsEditable/ Configs/ Language/ Missions/ UI/ Worlds/   empty, filled from day 1
@@ -40,7 +40,7 @@ Who is friendly to whom is set in the faction manager inside the lobby prefab (W
 |---|---|---|
 | `Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Side.et` | at least 10 | each match picks 6; keep them 1-2 km apart (code minimum 800 m) |
 | `Prefabs/Objectives/GRAD_SITM_DeliveryPoint_Final.et` | at least 2 | each match picks 1 |
-| `Prefabs/Objectives/GRAD_SITM_Exfil_SpecialForces.et`, `_Mafia.et`, `_Rebels.et` | 1 each | 1.5-2 km from the delivery area centre |
+| `Prefabs/Objectives/GRAD_SITM_Exfil_SpecialForces.et`, `_Mafia.et`, `_Rebels.et` | any number (the prefab name no longer assigns a side) | 1.5-2 km from the delivery area centre |
 | `Prefabs/AI/SCR_AIWorld_Eden.et` (vanilla) | 1 (already in the layer) | needed for the road network; without it no village cars spawn |
 | `Prefabs/Objectives/GRAD_SITM_AmbientCarSpot.et` | about 20 | inside garages only (floor level, rotated the way the car should face); one random civilian car spawns on each at head start |
 | COALITION spawn points | 4 (already in the layer) | hunter starts at least 1.5 km apart, 1.5-2.5 km from the delivery area |
@@ -49,6 +49,7 @@ Who is friendly to whom is set in the faction manager inside the lobby prefab (W
 ## Match flow in code
 
 COALITION briefing, slotting and freeze (its own) -> `HEAD_START` (60 s: ambient cars spawn, sack goes to Santa, hunters who move more than 100 m are announced) -> `HUNT` (60 min) -> `ENDED` (10 s later COALITION's after action screen).
+When a side has won, the replay of the hunt plays on the map at once, then COALITION's after action screen (`GRAD_SITM_Config.REPLAY_ENABLED`). Rebels have a green ring, Santa and the elf a gold one, the sack is the brown dot.
 Win conditions are checked once a second in this order: final delivery, exfil, only one side alive for 10 s, timeout (last hunter side to carry the sack; shared by all hunters if none ever did; a running exfil may still finish).
 
 ## Rules in short
@@ -57,9 +58,13 @@ Win conditions are checked once a second in this order: final delivery, exfil, o
 - 4 of 6 side deliveries (hold 20 s), then the final one (hold 90 s). Everyone sees all points.
 - Sack signals every 2-3 min, 300 m circle. Hunters carrying: 120-180 s while Santa lives, 60-90 s once he is dead, 240 m. In a vehicle the interval is halved (60-90 s, or 30-45 s with Santa dead) and the circle x0.8.
 - Dropped sack: task for all sides at its exact position; timed signals pause while it shows.
-- Hunter win: hold the exfil for 300 s. An exfil running at minute 60 may finish.
+- Hunter win: hold any exfil for 300 s. An exfil running at minute 60 may finish.
 - Timeout: last hunter side to carry the sack wins; if none ever did, all three share.
 - Drop and pickup messages go to everyone and name no player or side.
+- Every drop lands where it can be reached: beside a vehicle on the first free side (not through a wall), on the floor, bridge or ground below the carrier.
+- In deep water the sack floats, and after 30 s it washes to the nearest shore (within 600 m). Dropped on a pier or bridge above water, it stays there.
+- A carrier tied up with ACE Captives can be robbed by anyone, also in a vehicle. ACE surrender, tying and escorting leave the sack on the carrier's back.
+- If the sack entity is deleted or falls under the terrain, it comes back at its last position.
 
 Full plan: see the project owner's plan document. Values marked (proposed) there are marked the same in `GRAD_SITM_Config.c`.
 
@@ -93,7 +98,7 @@ While the sack lies on the ground and the hunt is running, it shoots a flare str
 
 ## Santa's partner
 - After every side delivery Santa may name one hunter side or nobody. Only the named side is told; a replaced side is not.
-- A dialog with buttons opens by itself (`Configs/UI/GRAD_SITM_PartnerDialog.conf`). After "Later", the action "Choose your partner" at a present opens it again. Keys also work while the dialog is closed: **Num 1** special forces, **Num 2** mafia, **Num 3** rebels, **Num 0** nobody.
+- A dialog with buttons opens by itself (`Configs/UI/GRAD_SITM_PartnerDialog.conf`). After "Later", the action "Choose your partner" at a present opens it again. There are no hotkeys.
 - The latest choice counts. The choice stays open until the next delivery and does not add up; not choosing keeps the current partner.
 - If Santa's team wins, the partner shares the win, otherwise Santa wins alone.
 - Every present has a name tag anyone can read (action "Read the name tag"). All of them show the current partner, or "no team named".
@@ -103,8 +108,8 @@ While the sack lies on the ground and the hunt is running, it shoots a flare str
 - **Music at the huts:** every hut that is in use plays one of three Christmas songs (random per hut and match, `GRAD_SITM_DeliveryComponent.m_iSong`, replicated). The songs are `Sounds/Music/Santa_Song1-3` (Peace of Christmas, Room by the Fire, More Than Santa Knows; mono 32 kHz wav converted from the mp3s). Each `.acp` loops forever, is 3D and fades out towards 300 m (`innerRange 30`, `outerRange 300`, `volume_dB -4`). Every client starts a song when the local player is within 320 m and stops it beyond 380 m. Hidden huts are silent. Delete `resourceDatabase.rdb` / reload Workbench once so the new wav / acp files register.
 - **Ambient cars:** `GRAD_SITM_AmbientVillageCars` drops `AMBIENT_VILLAGE_CARS` (60) civilian cars at random at the side of roads in villages (a point counts as a village with at least 6 buildings within 80 m of a road point). Every village found gets at least 2 cars. Types are mixed: 6 model families (Skoda 105, S1203, UAZ-452, UAZ-469, V2101 in 9 colours, T601), drawn from a shuffled bag. `AmbientCarSpot` garage spots still work on top. Log: "GRAD_SITM Village cars: ...".
 - **Hunter gear:** US, Mafia and Rebels all carry the same weapons (M16A2 / M16A2 carbine, M9 pistol, 5.56 mags); only the uniforms differ.
-- **Exfils:** a hunter side can have several exfil points; the task points to the one nearest the sack, and an exfil whose timer runs stays the chosen one.
-- **Debug:** delivery hold is 5 s (`SIDE_HOLD_SECONDS`, `FINAL_HOLD_SECONDS`, and `Duration` in both delivery prefabs). Set back to 20 / 90 for real matches.
+- **Exfils:** every hunter side can use every exfil point; the holder's task points to the one nearest the sack, and an exfil whose timer runs stays the chosen one.
+- **Debug:** delivery hold is 30 s on a server (`SIDE_HOLD_SECONDS`, `FINAL_HOLD_SECONDS`, and the `Duration` of `GRAD_SITM_ServerDeliveryAction` in both delivery prefabs; set those back to 20 / 90 for real matches) and 5 s alone in the Workbench. After the final delivery the victory is declared 5 s later.
 - **Uniforms (same weapons, different look):** BLUFOR (special forces) = US BDU, PASGT helmet, ALICE vest, fingerless leather gloves. OPFOR (mafia slot) = tracksuits (8 jackets x 8 pants from ClassicTracksuits) with flat cap / black beanie / ushanka and wool gloves. INDFOR (rebels slot) = civilian clothes (denim jackets, raincoats, turtlenecks, cotton shirts, work trousers), knitted / trucker / flat caps, wool gloves, no vests. Edit `Configs/Gearscripts/SITM_GS_US|MAFIA|FIA.conf` (`m_DefaultClothing`).
 
 ## After the first test session
