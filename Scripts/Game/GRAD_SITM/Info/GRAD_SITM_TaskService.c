@@ -5,7 +5,7 @@
 //!  - After the 4th delivery the other side tasks disappear and the final one opens.
 //!  - Dropped sack: every side gets a task at the exact position. It follows the sack if it
 //!    moves and disappears on pickup. Timed signals pause while it shows.
-//!  - Exfil task: only for the side that holds the sack.
+//!  - Exfil tasks: one per exfil point, only for the side that holds the sack.
 //!
 //! "Every side" means the four COALITION factions CIV, BLUFOR, OPFOR, INDFOR. Each gets its OWN task
 //! (id "grad_sitm_<faction>_<id>"), owned by and visible to that faction only, exactly like Endgame.
@@ -18,8 +18,8 @@
 //!   sack:      ShowSackTask(pos), MoveSackTask(pos), RemoveSackTask()
 //!   delivery:  ShowDeliveryTask(index, isFinal, pos), CompleteDeliveryTask(index, isFinal),
 //!              RemoveDeliveryTask(index, isFinal)
-//!   exfil:     ShowExfilTask(side, pos), SetExfilProgress(side, fraction 0..1),
-//!              CompleteExfilTask(side), RemoveExfilTask(side)
+//!   exfil:     ShowExfilTask(side, index, pos), SetExfilProgress(side, index, fraction 0..1),
+//!              CompleteExfilTask(side, index), RemoveExfilTask(side, index)
 //!   round:     Reset() deletes every task this service made
 //!
 //! NOT COMPILED YET (written without Workbench). The task calls and enum names are copied from
@@ -114,32 +114,32 @@ class GRAD_SITM_TaskService
 	}
 
 	//------------------------------------------------------------------------------------------------
-	// Exfil: one task, for ONE side only
+	// Exfil: one task per point, for ONE side only. index = number of the point (0..).
 	//------------------------------------------------------------------------------------------------
 
-	//! Server: the side holds the sack, its exfil task appears (for that side's faction only).
-	void ShowExfilTask(GRAD_SITM_ESide side, vector pos)
+	//! Server: the side holds the sack, the task of one exfil point appears (for that side's faction only).
+	void ShowExfilTask(GRAD_SITM_ESide side, int index, vector pos)
 	{
-		string description = string.Format("Bring the sack to the exfil. Stay within %1 m with more living players than any other side for %2 s. Progress is lost after %3 s without control.", GRAD_SITM_Config.EXFIL_RADIUS_M, GRAD_SITM_Config.EXFIL_HOLD_SECONDS, GRAD_SITM_Config.EXFIL_RESET_AFTER_LOST_S);
-		Upsert(GRAD_SITM_Sides.ToFactionKey(side), "exfil", "Exfil", description, pos);
+		string description = string.Format("Bring the sack to any one of the exfils. Stay within %1 m with more living players than any other side for %2 s. Progress is lost after %3 s without control.", GRAD_SITM_Config.EXFIL_RADIUS_M, GRAD_SITM_Config.EXFIL_HOLD_SECONDS, GRAD_SITM_Config.EXFIL_RESET_AFTER_LOST_S);
+		Upsert(GRAD_SITM_Sides.ToFactionKey(side), ExfilId(index), string.Format("Exfil %1", index + 1), description, pos);
 	}
 
-	//! Server: progress bar of the side's exfil task, 0..1.
-	void SetExfilProgress(GRAD_SITM_ESide side, float fraction)
+	//! Server: progress bar of one exfil task, 0..1.
+	void SetExfilProgress(GRAD_SITM_ESide side, int index, float fraction)
 	{
-		SetProgress(GRAD_SITM_Sides.ToFactionKey(side), "exfil", fraction);
+		SetProgress(GRAD_SITM_Sides.ToFactionKey(side), ExfilId(index), fraction);
 	}
 
 	//! Server: the exfil is done.
-	void CompleteExfilTask(GRAD_SITM_ESide side)
+	void CompleteExfilTask(GRAD_SITM_ESide side, int index)
 	{
-		SetState(GRAD_SITM_Sides.ToFactionKey(side), "exfil", SCR_ETaskState.COMPLETED);
+		SetState(GRAD_SITM_Sides.ToFactionKey(side), ExfilId(index), SCR_ETaskState.COMPLETED);
 	}
 
-	//! Server: the side lost the sack (or the round ended). Its exfil task disappears.
-	void RemoveExfilTask(GRAD_SITM_ESide side)
+	//! Server: the side lost the sack (or used another point). This exfil task disappears.
+	void RemoveExfilTask(GRAD_SITM_ESide side, int index)
 	{
-		Remove(GRAD_SITM_Sides.ToFactionKey(side), "exfil");
+		Remove(GRAD_SITM_Sides.ToFactionKey(side), ExfilId(index));
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -174,6 +174,13 @@ class GRAD_SITM_TaskService
 		if (isFinal)
 			return "final";
 		return "side_" + index.ToString();
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! "exfil<index>"
+	protected string ExfilId(int index)
+	{
+		return "exfil" + index.ToString();
 	}
 
 	//------------------------------------------------------------------------------------------------

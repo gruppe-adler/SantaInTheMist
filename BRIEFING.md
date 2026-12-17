@@ -3,7 +3,7 @@
 Night, snow, Everon. 10-20 players, one life, 60 minutes.
 
 **Santa** (unarmed) and his **elf** (pistol) carry the sack to the delivery huts.
-**Three hunter sides** (special forces, mafia, rebels) fight each other and Santa. Take the sack, then get it out through an exfil.
+**Three hunter sides** (special forces, mafia, rebels) fight each other and Santa. Take the sack, then get it out through any one of the exfils.
 
 **Santa team:** deliver 4 of 6 side huts (hold 20 s each), then the final hut (hold 90 s). Everyone sees all huts.
 

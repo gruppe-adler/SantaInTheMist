@@ -14,8 +14,8 @@ enum GRAD_SITM_EExfilEvent
 }
 
 //------------------------------------------------------------------------------------------------
-//! One fixed exfil point. All points are shared: every hunter side can use every one. The exfil task
-//! shows only to the side that holds the sack. The timer runs while the sack is within 120 m and that side outnumbers all others
+//! One fixed exfil point. All points are shared: every hunter side can use every one. The exfil tasks
+//! show only to the side that holds the sack. The timer runs while the sack is within 120 m and that side outnumbers all others
 //! there. 300 s needed, reset after 40 s out of control. If another side takes the sack, progress
 //! is lost and that side gets its own task. An exfil running at minute 60 may still finish.
 //!

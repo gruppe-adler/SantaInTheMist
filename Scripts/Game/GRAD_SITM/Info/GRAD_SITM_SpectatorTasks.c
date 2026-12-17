@@ -100,8 +100,8 @@ class GRAD_SITM_SpectatorTasks
 		if (info)
 			text = info.GetTranslatedName();
 
-		// Only the side holding the sack has an exfil task: say which side that is.
-		if (key == "exfil")
+		// Only the side holding the sack has exfil tasks: say which side that is.
+		if (key.StartsWith("exfil"))
 		{
 			key = key + "_" + factionKey;
 			string sideName = "Special forces";

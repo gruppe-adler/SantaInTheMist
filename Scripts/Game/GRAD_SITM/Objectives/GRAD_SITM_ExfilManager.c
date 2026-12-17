@@ -11,12 +11,12 @@
 //!
 //! Rules:
 //!  - "Holder" = the hunter side that carried the sack last. A pickup by a hunter side makes that
-//!    side the holder (its exfil task appears, for its faction only). All exfil points are shared
-//!    by the hunter sides; the task points to the one nearest the sack. A pickup by another side or by
-//!    Santa's team ends the old holder's progress (task gone, EXFIL_RESET if its timer was running).
-//!    A dropped sack keeps its holder: the side still has the exfil task, and its timer can keep
+//!    side the holder. All exfil points are shared by the hunter sides: the holder gets one task per
+//!    point (for its faction only) and may take the sack to any of them. A pickup by another side or by
+//!    Santa's team ends the old holder's progress (tasks gone, EXFIL_RESET if its timer was running).
+//!    A dropped sack keeps its holder: the side still has the exfil tasks, and its timer can keep
 //!    running while the sack lies in the radius and the side outnumbers the others.
-//!  - Each second, for the holder's exfil: control = the sack is within EXFIL_RADIUS_M of the exfil
+//!  - Each second, for the exfil the sack is nearest to: control = the sack is within EXFIL_RADIUS_M of the exfil
 //!    AND the holder has more living players within that radius than every other side (Santa's team
 //!    counts as a side). With control the timer runs (EXFIL_HOLD_SECONDS); without it, it pauses and
 //!    is lost after EXFIL_RESET_AFTER_LOST_S.
@@ -33,7 +33,6 @@ class GRAD_SITM_ExfilManager
 
 	protected GRAD_SITM_SackComponent m_Sack;          //!< the sack whose invokers we are hooked to
 	protected GRAD_SITM_ESide m_eHolder = GRAD_SITM_ESide.NONE;
-	protected GRAD_SITM_ExfilComponent m_CurrentExfil;   //!< the exfil the task points to now
 	protected bool m_bActive;                          //!< ticking
 	protected bool m_bFinished;                        //!< an exfil completed this round
 
@@ -81,7 +80,6 @@ class GRAD_SITM_ExfilManager
 		GetGame().GetCallqueue().Remove(Tick);
 		Unhook();
 		m_eHolder = GRAD_SITM_ESide.NONE;
-		m_CurrentExfil = null;
 		m_bActive = false;
 		m_bFinished = false;
 
@@ -117,7 +115,7 @@ class GRAD_SITM_ExfilManager
 	}
 
 	//------------------------------------------------------------------------------------------------
-	//! The exfil that counts now, the same choice for every side: the one whose timer is
+	//! The exfil the timer counts for now, the same choice for every side: the one whose timer is
 	//! running stays the one; otherwise the one nearest to the sack (or to the world origin if there is
 	//! no sack yet).
 	protected GRAD_SITM_ExfilComponent FindExfil()
@@ -200,29 +198,46 @@ class GRAD_SITM_ExfilManager
 		if (newHolder == m_eHolder)
 			return;
 
-		// The old holder loses its exfil task and its progress.
+		// The old holder loses its exfil tasks and its progress.
 		if (m_eHolder != GRAD_SITM_ESide.NONE)
 		{
 			if (ClearProgress())
 				GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.EXFIL_RESET);
 
-			GRAD_SITM_TaskService.GetInstance().RemoveExfilTask(m_eHolder);
+			RemoveTasks(m_eHolder, -1);
 		}
 
 		m_eHolder = newHolder;
-		m_CurrentExfil = null;
 
-		// The new holder gets its own task.
+		// The new holder gets its own tasks.
 		if (m_eHolder != GRAD_SITM_ESide.NONE)
+			ShowTasks(m_eHolder);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: one task per exfil point for the side, so the carrier can choose where to go.
+	protected void ShowTasks(GRAD_SITM_ESide side)
+	{
+		array<GRAD_SITM_ExfilComponent> exfils = GRAD_SITM_ExfilComponent.GetAll();
+		if (exfils.IsEmpty())
 		{
-			GRAD_SITM_ExfilComponent newExfil = FindExfil();
-			if (newExfil)
-			{
-				m_CurrentExfil = newExfil;
-				GRAD_SITM_TaskService.GetInstance().ShowExfilTask(m_eHolder, newExfil.GetOwner().GetOrigin());
-			}
-			else
-				Print("GRAD_SITM Exfil: no exfil point placed.", LogLevel.ERROR);
+			Print("GRAD_SITM Exfil: no exfil point placed.", LogLevel.ERROR);
+			return;
+		}
+
+		foreach (int index, GRAD_SITM_ExfilComponent exfil : exfils)
+			GRAD_SITM_TaskService.GetInstance().ShowExfilTask(side, index, exfil.GetOwner().GetOrigin());
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Server: remove the side's exfil tasks. keep = number of a task that stays, -1 for none.
+	protected void RemoveTasks(GRAD_SITM_ESide side, int keep)
+	{
+		int count = GRAD_SITM_ExfilComponent.GetAll().Count();
+		for (int index = 0; index < count; index++)
+		{
+			if (index != keep)
+				GRAD_SITM_TaskService.GetInstance().RemoveExfilTask(side, index);
 		}
 	}
 
@@ -245,13 +260,6 @@ class GRAD_SITM_ExfilManager
 		if (!exfil)
 			return;
 
-		// The task follows the point that counts now.
-		if (exfil != m_CurrentExfil)
-		{
-			m_CurrentExfil = exfil;
-			GRAD_SITM_TaskService.GetInstance().ShowExfilTask(m_eHolder, exfil.GetOwner().GetOrigin());
-		}
-
 		vector exfilPos = exfil.GetOwner().GetOrigin();
 		bool inControl = false;
 		if (GRAD_SITM_DeliveryComponent.DistanceOnGround(m_Sack.GetOwner().GetOrigin(), exfilPos) <= GRAD_SITM_Config.EXFIL_RADIUS_M)
@@ -260,7 +268,8 @@ class GRAD_SITM_ExfilManager
 		GRAD_SITM_EExfilEvent result = exfil.ServerStep(TICK_MS * 0.001, inControl);
 
 		GRAD_SITM_TaskService tasks = GRAD_SITM_TaskService.GetInstance();
-		tasks.SetExfilProgress(m_eHolder, exfil.GetProgressFraction());
+		int index = GRAD_SITM_ExfilComponent.GetAll().Find(exfil);
+		tasks.SetExfilProgress(m_eHolder, index, exfil.GetProgressFraction());
 
 		if (result == GRAD_SITM_EExfilEvent.STARTED)
 		{
@@ -276,7 +285,8 @@ class GRAD_SITM_ExfilManager
 		{
 			Print(string.Format("GRAD_SITM Exfil: side %1 completed its exfil.", typename.EnumToString(GRAD_SITM_ESide, m_eHolder)), LogLevel.NORMAL);
 			m_bFinished = true;
-			tasks.CompleteExfilTask(m_eHolder);
+			tasks.CompleteExfilTask(m_eHolder, index);
+			RemoveTasks(m_eHolder, index);
 			GetGame().GetCallqueue().Remove(Tick);
 			m_OnCompleted.Invoke(m_eHolder);
 		}
