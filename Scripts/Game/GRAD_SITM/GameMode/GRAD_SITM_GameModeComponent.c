@@ -229,6 +229,7 @@ class GRAD_SITM_GameModeComponent : ScriptComponent
 		ConnectObjectiveManagers();
 		GRAD_SITM_DeliveryManager.ServerSelectPoints();
 		GRAD_SITM_AmbientCarSpotComponent.ServerSpawnAll();
+		GRAD_SITM_StartAmmo.ServerFill();
 		GiveSackToSanta();
 		RememberHunterStarts();
 		GRAD_SITM_Messages.Send(GRAD_SITM_EMessage.HEAD_START_BEGIN);

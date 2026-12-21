@@ -19,7 +19,7 @@ class GRAD_SITM_Config
 	static const int   FREEZE_WAIT_MAX_SECONDS   = 15;    //!< no COALITION freeze after this long = none
 	//! TEST ONLY. With nobody in the Santa slot (CIV, UNARMED), give the sack to the first slotted
 	//! player instead, so one person can test alone. Set to false before a real match.
-	static const bool  DEBUG_SACK_TO_ANY_PLAYER  = true;
+	static const bool  DEBUG_SACK_TO_ANY_PLAYER  = false;
 	static const int   AMBIENT_VILLAGE_CARS      = 60;    //!< cars dropped randomly in villages (at least 2 per village found), 0 = none
 	static const bool  AMBIENT_CARS_ENABLED      = true;  //!< parked civilian cars on every placed GRAD_SITM_AmbientCarSpot (proposed)
 
@@ -132,6 +132,9 @@ class GRAD_SITM_Config
 	static const float  SHOUT_DIRECTION_CUE_M    = 20;
 	//! Launch speed coefficient of the red flare (1 = the speed the projectile prefab defines).
 	static const float  SHOUT_FLARE_SPEED_COEF   = 1.0;
+	//! Height above Santa / the sack (m) where the flare starts, for the launched projectile and the fallback flare.
+	static const float  FLARE_START_HEIGHT_M     = 80;
+	static const float  FLARE_FALLBACK_HEIGHT_M  = 150;
 	//! A dropped sack shoots a flare up every this many seconds (while the hunt runs), starting one interval after the drop.
 	static const float  SACK_FLARE_INTERVAL_S    = 20;
 

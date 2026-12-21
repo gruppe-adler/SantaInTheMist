@@ -2,7 +2,7 @@
 //! Shoots a flare straight up. Used by Santa's shout (red flare, GRAD_SITM_Assets.SHOUT_FLARE) and by
 //! a dropped sack (GRAD_SITM_Assets.SACK_FLARE, falls back to the shout flare if empty).
 //!
-//! The prefab must be a projectile with a ProjectileMoveComponent. It is spawned 1.8 m above the
+//! The prefab must be a projectile with a ProjectileMoveComponent. It is spawned FLARE_START_HEIGHT_M above the
 //! position and launched upwards with GRAD_SITM_Config.SHOUT_FLARE_SPEED_COEF. Server only; the
 //! projectile replicates by itself.
 //!
@@ -35,7 +35,7 @@ class GRAD_SITM_Flare
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		Math3D.MatrixIdentity4(params.Transform);
-		params.Transform[3] = pos + "0 1.8 0";
+		params.Transform[3] = pos + Vector(0, GRAD_SITM_Config.FLARE_START_HEIGHT_M, 0);
 
 		IEntity flare = GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
 		if (!flare)
@@ -71,7 +71,7 @@ class GRAD_SITM_Flare
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		Math3D.MatrixIdentity4(params.Transform);
-		params.Transform[3] = pos + "0 60 0";
+		params.Transform[3] = pos + Vector(0, GRAD_SITM_Config.FLARE_FALLBACK_HEIGHT_M, 0);
 		GetGame().SpawnEntityPrefab(resource, GetGame().GetWorld(), params);
 	}
 

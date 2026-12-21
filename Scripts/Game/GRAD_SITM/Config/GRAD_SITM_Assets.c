@@ -16,7 +16,7 @@ class GRAD_SITM_Assets
 	static const ResourceName SACK_FLARE  = "";   //!< prefab of the flare a dropped sack shoots every 20 s; empty = the shout flare
 	//! Red 40 mm flare (M126A1 star parachute, red). Found in the game's resource database; if it is not a
 	//! launchable projectile, GRAD_SITM_Flare falls back to SHOUT_FLARE_FALLBACK (the burning red flare
-	//! itself, dropped 60 m above the shooter).
+	//! itself, dropped FLARE_FALLBACK_HEIGHT_M above the shooter).
 	static const ResourceName SHOUT_FLARE = "{E040195686DD8623}Prefabs/Weapons/Ammo/FlareEffect_40mm_M126A1_Red.et";
 	static const ResourceName SHOUT_FLARE_FALLBACK = "{756231FF84F158A4}Prefabs/Weapons/Flares/FlareStarParachute_M126A1_red.et";   //!< prefab of the red flare projectile Santa fires on every loud shout; set it, empty = no flare
 

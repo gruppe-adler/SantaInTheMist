@@ -57,6 +57,7 @@ class GRAD_SITM_SantaShout
 	protected int m_iLastSantaId;
 
 	// Client (Santa's own machine)
+	protected const int CLIENT_STATE_TIMEOUT_MS = 3000;
 	protected bool m_bClientActive;
 	protected bool m_bListenersAdded;
 	protected int m_iClientTimerLeft;
@@ -377,7 +378,26 @@ class GRAD_SITM_SantaShout
 	//! Client: does this machine belong to Santa while a match runs (the server told it so)?
 	bool IsLocalSantaActive()
 	{
+		DropStaleClientState();
 		return m_bClientActive;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Client: the server repeats Santa's state every second. Without it (disconnect, new session, role
+	//! change, death) this machine is not Santa any more; this object outlives the session.
+	protected void DropStaleClientState()
+	{
+		if (!m_bClientActive)
+			return;
+
+		float age = GetGame().GetWorld().GetWorldTime() - m_fClientStateStampMs;
+		if (age >= 0 && age < CLIENT_STATE_TIMEOUT_MS)   // negative: the stamp is from an earlier world
+			return;
+
+		m_bClientActive = false;
+		RemoveListeners();
+		ClearHud();
+		GetGame().GetCallqueue().Remove(ClientTick);
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -393,6 +413,7 @@ class GRAD_SITM_SantaShout
 		if (System.IsConsoleApp())
 			return;
 
+		DropStaleClientState();   // also re-adds the key listeners in a new session
 		m_bClientActive = active;
 		m_iClientTimerLeft = timerLeft;
 		m_iClientInterval = Math.Max(interval, 1);
@@ -490,6 +511,7 @@ class GRAD_SITM_SantaShout
 	//! Client, 5 times a second while Santa's machine is active: smooth bar, stamina drain.
 	protected void ClientTick()
 	{
+		DropStaleClientState();
 		if (!m_bClientActive)
 			return;
 
@@ -724,7 +746,7 @@ class GRAD_SITM_SantaShout
 				soundKind = 1;
 			GRAD_SITM_Assets.GetShoutSound(soundKind, variant, tier, project, eventName);
 
-			if (m_bClientActive)
+			if (IsLocalSantaActive())
 				text = "You shouted HO HO HO!";
 			else
 				text = string.Format("HO HO HO! You hear Santa to the %1.", DirectionName(listener, pos));

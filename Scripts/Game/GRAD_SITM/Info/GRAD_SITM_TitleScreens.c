@@ -45,13 +45,14 @@ modded class COA_Outro
 
 //------------------------------------------------------------------------------------------------
 //! Intro title card. Same steps as COALITION's method, which does not hand out the widget.
+//! The boom is our copy of COALITION's cinematicBoom at a quarter of the volume.
 modded class COA_PlayerMenuManager
 {
 	override void DisplayTitleCard()
 	{
 		Widget titleCard = GetGame().GetWorkspace().CreateWidgets("{4D2AE199F111C14A}UI/layouts/HUD/Intro/COA_Intro.layout");
 		GRAD_SITM_TitleScreens.Apply(titleCard);
-		AudioSystem.PlaySound("{932C08A5A988F96A}Sounds/Intro/cinematicBoom.wav");
+		AudioSystem.PlaySound("{5C2A91E0B00000F1}Sounds/SITM_IntroBoom.wav");
 		GetGame().GetCallqueue().CallLater(RemoveTitleCardWidget, 4000, false, titleCard);
 	}
 }
