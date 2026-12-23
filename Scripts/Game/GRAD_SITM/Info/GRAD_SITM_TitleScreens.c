@@ -56,3 +56,18 @@ modded class COA_PlayerMenuManager
 		GetGame().GetCallqueue().CallLater(RemoveTitleCardWidget, 4000, false, titleCard);
 	}
 }
+
+//------------------------------------------------------------------------------------------------
+//! End of the round. Same steps as COALITION's method, which plays the sound itself.
+//! The sound is our copy of COALITION's outroCrescendo at a quarter of the volume.
+modded class COA_RplBroadcastManager
+{
+	[RplRpc(RplChannel.Reliable, RplRcver.Broadcast)]
+	override void RpcDo_BroadcastOutro(string winningFaction, string resultNote)
+	{
+		m_sOutroWinningFaction = winningFaction;
+		m_sOutroResultNote = resultNote;
+		AudioSystem.PlaySound("{5C2A91E0B00000F2}Sounds/SITM_OutroCrescendo.wav");
+		GetGame().GetCallqueue().CallLater(OpenOutro, 2831, false);
+	}
+}
